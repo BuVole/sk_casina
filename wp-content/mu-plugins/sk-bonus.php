@@ -74,6 +74,7 @@ add_action('wp_footer', static function () {
 	?>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('.skk-code');if(!b||b.closest('#skk'))return;var c=b.getAttribute('data-code');if(!navigator.clipboard)return;navigator.clipboard.writeText(c).then(function(){var em=b.querySelector('em');b.classList.add('is-copied');if(em)em.textContent='Skopírované';setTimeout(function(){b.classList.remove('is-copied');if(em)em.textContent='Kopírovať'},1800)});});
+window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.space-categories-title').forEach(function(u){var a=u.querySelector('li.active');if(a&&u.scrollWidth>u.clientWidth){u.scrollLeft=Math.max(0,a.getBoundingClientRect().left-u.getBoundingClientRect().left+u.scrollLeft-24);}});},150);});
 </script>
 	<?php
 }, 99);
