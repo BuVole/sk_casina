@@ -1,5 +1,6 @@
 <?php
 global $post;
+if (function_exists('sk_bonus_card') && sk_bonus_card()) return;
 $bonus_allowed_html = array(
     'a' => array(
         'href' => true,
