@@ -21,8 +21,8 @@ function sk_kalendar_items(string $cat): array {
 		$cid = (is_array($rel) && !empty($rel[0]->ID)) ? $rel[0]->ID : 0;
 		$url = (string) $f('kalendar_url');
 		if ($url === '' && $cid) $url = (string) get_post_meta($cid, 'casino_external_link', true);
-		$tags = [];
-		foreach ((array) get_the_terms($p->ID, 'casino_subcategory') as $t) if ($t instanceof WP_Term) $tags[] = $t->name;
+		$tags = []; $subs = [];
+		foreach ((array) get_the_terms($p->ID, 'casino_subcategory') as $t) if ($t instanceof WP_Term) { $tags[] = $t->name; $subs[$t->slug] = $t->name; }
 		$casino = $cid ? trim(preg_replace('/\s+(casino\s+)?recenzia$/iu', '', html_entity_decode(get_the_title($cid), ENT_QUOTES, 'UTF-8'))) : '';
 		$out[] = [
 			'title' => html_entity_decode(get_the_title($p), ENT_QUOTES, 'UTF-8'),
@@ -33,6 +33,9 @@ function sk_kalendar_items(string $cat): array {
 			'logo' => $cid ? get_the_post_thumbnail_url($cid, 'mercury-100-100') : '',
 			'casino' => $casino,
 			'tags' => $tags,
+			'subs' => $subs,
+			'cslug' => $cid ? (string) get_post_field('post_name', $cid) : '',
+			'date' => (int) get_post_time('U', true, $p),
 		];
 	}
 	return $out;
@@ -70,6 +73,28 @@ function sk_kalendar_render(): string {
 		echo '<button type="button" data-skk="' . esc_attr($slug) . '">' . esc_html($s[0]) . ' <i>' . count($data[$slug]) . '</i></button>';
 	}
 	echo '</nav></div>';
+	$allsubs = []; $allcas = [];
+	foreach ($data as $items) foreach ($items as $it) {
+		foreach ($it['subs'] as $sl => $nm) $allsubs[$sl] = ($allsubs[$sl] ?? ['n' => $nm, 'c' => 0]) + [];
+		foreach ($it['subs'] as $sl => $nm) $allsubs[$sl]['c'] = ($allsubs[$sl]['c'] ?? 0) + 1;
+		if ($it['cslug'] !== '') $allcas[$it['cslug']] = $it['casino'];
+	}
+	asort($allcas, SORT_NATURAL | SORT_FLAG_CASE);
+	if ($total > 1) {
+		echo '<div class="skk-filters"><div class="skk-fgroup"><span class="skk-flabel">Typ ponuky</span><div class="skk-chips" role="group" aria-label="Typ ponuky">';
+		echo '<button type="button" class="is-on" data-skk-sub="">Všetky</button>';
+		$terms = get_terms(['taxonomy' => 'casino_subcategory', 'hide_empty' => false]);
+		foreach (is_array($terms) ? $terms : [] as $t) if (!isset($allsubs[$t->slug])) $allsubs[$t->slug] = ['n' => $t->name, 'c' => 0];
+		uasort($allsubs, static fn($a, $b) => ($b['c'] <=> $a['c']) ?: strcmp($a['n'], $b['n']));
+		foreach ($allsubs as $sl => $x) echo '<button type="button" data-skk-sub="' . esc_attr($sl) . '"' . ($x['c'] ? '' : ' disabled') . '>' . esc_html($x['n']) . ' <i>' . (int) $x['c'] . '</i></button>';
+		echo '</div></div><div class="skk-selects">';
+		echo '<label class="skk-select"><span>Kasíno</span><select data-skk-casino><option value="">Všetky kasína</option>';
+		foreach ($allcas as $sl => $nm) echo '<option value="' . esc_attr($sl) . '">' . esc_html($nm) . '</option>';
+		echo '</select></label>';
+		echo '<label class="skk-select"><span>Zoradiť</span><select data-skk-sort><option value="top">Odporúčané</option><option value="new">Najnovšie</option><option value="casino">Kasíno A–Z</option><option value="az">Názov A–Z</option></select></label>';
+		echo '</div></div>';
+		echo '<div class="skk-none" hidden><p>Pre zvolený filter dnes nemáme žiadnu ponuku.</p><button type="button" data-skk-reset>Zrušiť filtre</button></div>';
+	}
 	$first = true;
 	foreach ($sections as $slug => $s) {
 		$items = $data[$slug];
@@ -79,7 +104,7 @@ function sk_kalendar_render(): string {
 		$i = 0;
 		foreach ($items as $it) {
 			$hidden = $i >= 6 ? ' skk-more' : '';
-			echo '<li class="skk-item' . ($it['top'] ? ' is-top' : '') . $hidden . '">';
+			echo '<li class="skk-item' . ($it['top'] ? ' is-top' : '') . $hidden . '" data-i="' . $i . '" data-top="' . ($it['top'] ? 1 : 0) . '" data-date="' . (int) $it['date'] . '" data-casino="' . esc_attr($it['cslug']) . '" data-cname="' . esc_attr(mb_strtolower($it['casino'])) . '" data-title="' . esc_attr(mb_strtolower($it['title'])) . '" data-subs="' . esc_attr(implode(' ', array_keys($it['subs']))) . '">';
 			echo $it['logo'] ? '<img class="skk-logo" width="56" height="56" loading="lazy" alt="' . esc_attr($it['casino']) . '" src="' . esc_url($it['logo']) . '">' : '<span class="skk-logo" aria-hidden="true"></span>';
 			echo '<div class="skk-body"><div class="skk-meta">';
 			if ($it['top']) echo '<span class="skk-top">TOP</span>';
@@ -107,10 +132,27 @@ function sk_kalendar_render(): string {
 	?>
 <script>
 (function(){var r=document.getElementById('skk');if(!r)return;
-r.querySelectorAll('[data-skk]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-skk');
-r.querySelectorAll('[data-skk]').forEach(function(x){x.classList.toggle('is-on',x===b)});
-r.querySelectorAll('[data-skk-sec]').forEach(function(s){s.hidden=k!=='all'&&s.getAttribute('data-skk-sec')!==k});
-var bn=r.querySelector('.skk-banner');if(bn)bn.hidden=k!=='all';});});
+var st={tab:'all',sub:'',cas:'',sort:'top'};
+var secs=[].slice.call(r.querySelectorAll('[data-skk-sec]')),bn=r.querySelector('.skk-banner'),none=r.querySelector('.skk-none');
+function cmp(a,b){var d=a.dataset,e=b.dataset;
+ if(st.sort==='new')return (+e.date)-(+d.date)||(+d.i)-(+e.i);
+ if(st.sort==='casino')return d.cname.localeCompare(e.cname,'sk')||(+e.top)-(+d.top)||(+d.i)-(+e.i);
+ if(st.sort==='az')return d.title.localeCompare(e.title,'sk');
+ return (+d.i)-(+e.i);}
+function apply(){var filt=!!(st.sub||st.cas),tot=0,cnt={};
+ r.classList.toggle('is-filtering',filt||st.sort!=='top');
+ secs.forEach(function(s){var k=s.getAttribute('data-skk-sec'),ol=s.querySelector('.skk-list'),its=[].slice.call(ol.children),n=0;
+  its.sort(cmp).forEach(function(li){ol.appendChild(li);var ok=(!st.sub||(' '+li.dataset.subs+' ').indexOf(' '+st.sub+' ')>-1)&&(!st.cas||li.dataset.casino===st.cas);li.hidden=!ok;if(ok)n++;});
+  cnt[k]=n;tot+=n;s.hidden=!n||(st.tab!=='all'&&st.tab!==k);});
+ r.querySelectorAll('[data-skk]').forEach(function(b){var k=b.getAttribute('data-skk'),i=b.querySelector('i');if(i)i.textContent=k==='all'?tot:(cnt[k]||0);b.classList.toggle('is-off',k!=='all'&&!cnt[k]);});
+ if(bn)bn.hidden=filt||st.tab!=='all';
+ if(none)none.hidden=tot>0;}
+r.querySelectorAll('[data-skk]').forEach(function(b){b.addEventListener('click',function(){st.tab=b.getAttribute('data-skk');r.querySelectorAll('[data-skk]').forEach(function(x){x.classList.toggle('is-on',x===b)});apply();});});
+r.querySelectorAll('[data-skk-sub]').forEach(function(b){b.addEventListener('click',function(){st.sub=b.getAttribute('data-skk-sub');r.querySelectorAll('[data-skk-sub]').forEach(function(x){x.classList.toggle('is-on',x===b)});apply();});});
+var cs=r.querySelector('[data-skk-casino]'),ss=r.querySelector('[data-skk-sort]');
+if(cs)cs.addEventListener('change',function(){st.cas=cs.value;cs.closest('.skk-select').classList.toggle('is-set',!!cs.value);apply();});
+if(ss)ss.addEventListener('change',function(){st.sort=ss.value;apply();});
+var rs=r.querySelector('[data-skk-reset]');if(rs)rs.addEventListener('click',function(){st.sub='';st.cas='';if(cs){cs.value='';cs.closest('.skk-select').classList.remove('is-set');}r.querySelectorAll('[data-skk-sub]').forEach(function(x){x.classList.toggle('is-on',x.getAttribute('data-skk-sub')==='')});apply();});
 r.querySelectorAll('[data-skk-more]').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('.skk-more').forEach(function(i){i.classList.remove('skk-more')});b.remove();});});
 r.querySelectorAll('.skk-code').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-code');(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.classList.add('is-copied');b.querySelector('em').textContent='Skopírované';setTimeout(function(){b.classList.remove('is-copied');b.querySelector('em').textContent='Kopírovať'},1800)}).catch(function(){});});});
 })();
