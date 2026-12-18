@@ -611,3 +611,52 @@ body.sk-design #openFilterSidebar{display:inline-flex;align-items:center;gap:10p
 body.sk-design #openFilterSidebar:before{content:"";width:16px;height:12px;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 3px 5px/10px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 6px 10px/4px 2px no-repeat}
 body.sk-design #mobileFilterSidebar{background:#fff!important}
 body.sk-design #closeFilterSidebar{width:44px;height:44px;border-radius:12px!important;border:1px solid var(--edge)!important;background:var(--paper)!important;color:var(--ink)!important;font-size:24px!important}
+
+/* ===== v5: poradie, filtrácia, kalendár ===== */
+/* číslo poradia presne v krúžku */
+body.sk-design [class*=space-organizations-3-archive-item-count]{background:none!important;width:auto!important;height:auto!important;top:-12px!important;left:-12px!important;border-radius:0!important;box-shadow:none!important;z-index:2}
+body.sk-design [class*=space-organizations-3-archive-item-count] span{display:grid!important;place-items:center;width:30px!important;height:30px!important;padding:0!important;margin:0!important;line-height:1!important;font-size:14px!important;font-weight:800!important;border-radius:99px!important;color:var(--ink)!important;box-shadow:0 0 0 3px #fff,0 4px 10px #101d4026!important;position:static!important}
+
+/* Filtrácia – bočný panel ako karta */
+body.sk-design .space-sidebar-section .space-categories-list-box,body.sk-design .mobile-filter-content .space-categories-list-box{background:#fff;border-radius:20px;padding:20px!important;margin:0 0 16px!important;box-shadow:0 0 0 1px var(--edge),var(--shadow)}
+body.sk-design .space-categories-list-box .space-block-title{margin:0 0 14px!important;font-size:13px!important}
+body.sk-design .space-categories-list-box .space-block-title:before{width:8px!important;height:8px!important}
+body.sk-design .space-categories-list-box .space-block-title span{font-size:12.5px!important;text-transform:uppercase!important;letter-spacing:.08em!important;color:#4a5a78!important;font-weight:800!important}
+body.sk-design .space-categories-list-box .space-categories-title{gap:8px!important;padding:0!important;margin:0!important}
+body.sk-design .space-categories-list-box .space-categories-title li :is(a,span){min-height:38px;padding:7px 14px!important;font-size:14px!important;font-weight:650!important;background:var(--paper)!important;border:1px solid transparent!important;color:var(--ink)!important;transition:background .15s,border-color .15s}
+body.sk-design .space-categories-list-box .space-categories-title li a:hover{background:#fff!important;border-color:var(--blue)!important;color:var(--blue)!important}
+body.sk-design .space-categories-list-box .space-categories-title li:is(.active,.current-cat) a,body.sk-design .space-categories-list-box .space-categories-title li.active:not(:has(a)){background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+/* archívy (kasína, hry): filter v jednom riadku */
+body.sk-design .space-archive-section-ins>.space-categories-list-box,body.sk-design .space-organization-archive-ins>.space-categories-list-box{background:#fff;border-radius:20px;padding:16px 18px!important;box-shadow:0 0 0 1px var(--edge),var(--shadow);margin-bottom:22px!important}
+/* mobilný panel filtra */
+body.sk-design #mobileFilterSidebar{background:var(--paper)!important;box-shadow:0 0 40px #101d4033!important;padding:0!important}
+body.sk-design #mobileFilterSidebar .mobile-filter-header{display:flex!important;align-items:center;justify-content:space-between;padding:14px 18px!important;background:#101d40!important;position:sticky;top:0;z-index:2}
+body.sk-design #mobileFilterSidebar .mobile-filter-header:before{content:"Filtrácia";color:#fff;font:800 19px/1 var(--face);letter-spacing:-.02em}
+body.sk-design #closeFilterSidebar{background:#17275a!important;border-color:#2a3a66!important;color:#fff!important;line-height:1!important}
+body.sk-design #mobileFilterSidebar .mobile-filter-content{padding:16px!important}
+
+/* Kalendár – väčšie texty a tlačidlo na celú šírku */
+body.sk-design .space-page-content .kalendar-nabidka :is(.hlavni-nabidka,.hlavni-nabidka b):not(#skx *){font-size:17px!important;line-height:1.3!important;font-weight:780!important;color:var(--ink)!important;margin:0 0 6px!important}
+body.sk-design .space-page-content .kalendar-nabidka .hlavni-nabidka-popis:not(#skx *){font-size:14.5px!important;line-height:1.55!important;color:#4a5a78!important;margin:0!important}
+body.sk-design .space-page-content .kalendar-nabidka .nabidka-tagy p:not(#skx *){font-size:12.5px!important;line-height:1.35!important;margin:0!important}
+body.sk-design .kalendar-nabidka .nabidka-main-cta .box-80,body.sk-design .kalendar-nabidka .nabidka-cta{flex:1 1 auto!important;width:auto!important;min-width:0}
+body.sk-design .kalendar-nabidka .nabidka-cta a{width:100%!important;box-sizing:border-box}
+body.sk-design .kalendar-nabidka .nabidka-cta a{max-width:none!important;justify-content:center!important}
+/* filter: na desktope bez hlavičky mobilného panela */
+@media (min-width:1025px){
+ body.sk-design #mobileFilterSidebar{background:transparent!important;box-shadow:none!important;position:static!important;transform:none!important;width:auto!important;height:auto!important}
+ body.sk-design #mobileFilterSidebar .mobile-filter-header{display:none!important}
+ body.sk-design #mobileFilterSidebar .mobile-filter-content{padding:0!important}
+}
+@media (max-width:1024px){
+ body.sk-design #mobileFilterSidebar{height:100dvh!important;overflow-y:auto!important;width:min(360px,88vw)!important}
+}
+/* odstup bočného panela od obsahu */
+@media (min-width:1025px){
+ body.sk-design .space-sidebar-section.box-25.left{padding-right:24px!important;box-sizing:border-box}
+ body.sk-design .space-sidebar-section.box-25.right{padding-left:24px!important;box-sizing:border-box}
+}
+/* dátum v kalendári ako tmavá dlaždica */
+body.sk-design .kalendar .box-sticky{background:#101d40!important;border-radius:18px!important;padding:14px 8px!important;text-align:center;box-shadow:var(--shadow)!important;top:96px!important}
+body.sk-design .space-page-content .kalendar .box-sticky .kalendarni-den:not(#skx *),body.sk-design .space-page-content .kalendar .box-sticky .kalendarni-den b{color:#fff!important;font-size:34px!important;line-height:1!important;font-weight:800!important;margin:0!important}
+body.sk-design .space-page-content .kalendar .box-sticky .kaledarni-mesic:not(#skx *){color:#a7f4d3!important;font-size:13px!important;font-weight:700!important;margin:6px 0 0!important;line-height:1.2!important}
