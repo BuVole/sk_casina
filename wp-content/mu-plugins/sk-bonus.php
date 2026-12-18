@@ -126,5 +126,5 @@ add_action('wp_footer', static function () {
 	$html = '<a class="skbd-casino" href="' . esc_url(get_permalink($cid)) . '">'
 		. (has_post_thumbnail($cid) ? get_the_post_thumbnail($cid, 'mercury-100-100', ['alt' => esc_attr($name)]) : '')
 		. '<span><small>Bonus od kasína</small><b>' . esc_html($name) . '</b></span><em>Recenzia →</em></a>';
-	echo '<script>(function(){var w=document.querySelector(".space-aces-single-offer-info-ins-wrap");if(!w)return;w.insertAdjacentHTML("afterbegin",' . wp_json_encode($html) . ');})();</script>' . "\n";
+	echo '<script>(function(){var w=document.querySelector(".space-aces-single-offer-info-ins-wrap");if(!w)return;w.insertAdjacentHTML("afterbegin",' . wp_json_encode($html, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ');})();</script>' . "\n";
 }, 97);
