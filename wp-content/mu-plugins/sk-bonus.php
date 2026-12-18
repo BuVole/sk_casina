@@ -6,7 +6,7 @@ defined('ABSPATH') || exit;
  * Vykreslí kartu aktuálneho bonusu v slučke. Volá ju šablóna aces/bonus-item-new.php.
  * Vráti false, ak nový dizajn nie je aktívny – vtedy šablóna pokračuje pôvodnou kartou.
  */
-function sk_bonus_card(): bool {
+function sk_bonus_card(bool $external = true): bool {
 	if (!function_exists('sk_design_active') || !sk_design_active()) return false;
 	$id = get_the_ID();
 	if (!$id) return false;
@@ -27,7 +27,8 @@ function sk_bonus_card(): bool {
 	foreach ((array) get_the_terms($id, 'bonus-category') as $t) {
 		if ($t instanceof WP_Term) $cats[] = $t;
 	}
-	$url = $ext !== '' ? $ext : get_permalink($id);
+	$url = ($external && $ext !== '') ? $ext : get_permalink($id);
+	if (!$external) $ext = '';
 	$date = '';
 	if ($valid !== '' && ($ts = strtotime($valid))) $date = wp_date('j. n. Y', $ts);
 
@@ -78,3 +79,39 @@ window.addEventListener('load',function(){setTimeout(function(){document.querySe
 </script>
 	<?php
 }, 99);
+
+/** Shortcode [aces-bonuses-1] s novou kartou (rovnaký výber bonusov ako pôvodný plugin). */
+add_action('init', static function () {
+	if (!function_exists('sk_design_active') || !sk_design_active() || !shortcode_exists('aces-bonuses-1')) return;
+	remove_shortcode('aces-bonuses-1');
+	add_shortcode('aces-bonuses-1', static function ($atts) {
+		$a = shortcode_atts(['items_number' => 4, 'external_link' => '', 'category' => '', 'items_id' => '', 'parent_id' => '', 'exclude_id' => '', 'columns' => 4, 'order' => '', 'orderby' => '', 'title' => ''], $atts);
+		$exclude = $a['exclude_id'] ? array_map('intval', explode(',', $a['exclude_id'])) : [];
+		$args = ['posts_per_page' => (int) $a['items_number'], 'post_type' => 'bonus', 'no_found_rows' => true, 'post_status' => 'publish'];
+		if ($a['category'] !== '') {
+			$args += ['post__not_in' => $exclude, 'tax_query' => [['taxonomy' => 'bonus-category', 'field' => 'id', 'terms' => array_map('intval', explode(',', $a['category']))]], 'orderby' => $a['orderby'], 'order' => $a['order']];
+		} elseif ($a['items_id'] !== '') {
+			$args += ['post__in' => array_map('intval', explode(',', $a['items_id'])), 'orderby' => 'post__in'];
+		} elseif ($a['parent_id'] !== '') {
+			$args += ['post__not_in' => $exclude, 'meta_query' => [['key' => 'bonus_parent_casino', 'value' => '"' . $a['parent_id'] . '"', 'compare' => 'LIKE']]];
+		} else {
+			$args += ['post__not_in' => $exclude, 'orderby' => $a['orderby'], 'order' => $a['order']];
+		}
+		$q = new WP_Query($args);
+		if (!$q->have_posts()) return '';
+		ob_start();
+		echo '<div class="space-shortcode-wrap space-shortcode-8 relative sk-bonuses"><div class="space-shortcode-wrap-ins relative">';
+		if ($a['title'] !== '') echo '<div class="space-block-title relative"><span>' . esc_html($a['title']) . '</span></div>';
+		echo '<div class="space-offers-archive-items box-100 relative sk-cols-' . (int) $a['columns'] . '">';
+		while ($q->have_posts()) { $q->the_post(); sk_bonus_card((bool) $a['external_link']); }
+		echo '</div></div></div>';
+		wp_reset_postdata();
+		return ob_get_clean();
+	});
+}, 99);
+
+/** V nadpisoch blokov na detaile kasína vynechaj slovo „recenzia“ z názvu. */
+add_action('wp_footer', static function () {
+	if (!function_exists('sk_design_active') || !sk_design_active() || !is_singular('casino')) return;
+	echo "<script>document.querySelectorAll('.space-block-title span,.space-organization-details-title h3').forEach(function(e){if(e.children.length)return;e.textContent=e.textContent.replace(/\\s+recenzia(?=\\s)/i,'');});</script>\n";
+}, 98);

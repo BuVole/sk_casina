@@ -46,6 +46,7 @@ add_filter('gettext', static function ($translation, $text, $domain) {
 		'Email*'       => 'E-mail*',
 		'by'           => 'od',
 		'All'          => 'Všetko',
+		'Details'      => '– detaily',
 		'Enter keyword...' => 'Zadajte hľadaný výraz…',
 		'Search results for: %s' => 'Výsledky hľadania: %s',
 		'Error 404'    => 'Chyba 404',

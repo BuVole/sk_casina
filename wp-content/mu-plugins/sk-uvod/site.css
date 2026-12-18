@@ -856,3 +856,21 @@ body.sk-design .skk-none button{min-height:42px;padding:9px 16px;border-radius:1
 body.sk-design .skk-chips button:disabled{opacity:.45;cursor:not-allowed;background:#f7f9fd;border-style:dashed;color:#6b7a96}
 body.sk-design .skk-chips button:disabled:hover{border-color:#e3eaf4;color:#6b7a96}
 body.sk-design .skk-chips{padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+
+/* ===== Detail kasína v2 ===== */
+body.sk-design .sk-bonuses .space-offers-archive-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))!important;gap:20px!important}
+body.sk-design .space-page-content .sk-bonuses{margin:20px 0 28px}
+body.sk-design .space-organization-details{background:#fff;border-radius:22px;padding:10px 26px 14px!important;box-shadow:0 0 0 1px #e3eaf4,0 2px 6px #101d4008;margin:28px 0!important}
+body.sk-design .space-organization-details-title{padding:14px 0 6px!important;border:0!important}
+body.sk-design .space-organization-details-title h3:not(#skx *){margin:0!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.02em}
+body.sk-design .space-organization-details-item{display:flex!important;gap:18px;align-items:flex-start;padding:16px 0!important;border-top:1px solid #edf1f8!important;border-bottom:0!important;margin:0!important}
+body.sk-design .space-organization-details-item-title{flex:0 0 190px;width:auto!important;padding:6px 0 0!important}
+body.sk-design .space-organization-details-item-title strong{font-size:14px;font-weight:800;color:var(--ink)}
+body.sk-design .space-organization-details-item-links{flex:1;width:auto!important;display:flex;flex-wrap:wrap;gap:8px;padding:0!important}
+body.sk-design .space-organization-details-item-links a{display:inline-flex!important;align-items:center;min-height:34px;padding:6px 12px!important;margin:0!important;border-radius:10px!important;background:#f4f7fc!important;border:1px solid #e3eaf4;color:var(--ink)!important;font-size:13.5px!important;font-weight:650!important;text-decoration:none!important;line-height:1.2!important}
+body.sk-design .space-organization-details-item-links a:hover{border-color:var(--blue);color:var(--blue)!important;background:#fff!important}
+body.sk-design .space-organization-details-item-links a:after{display:none!important}
+@media (max-width:760px){body.sk-design .space-organization-details{padding:6px 16px 10px!important}body.sk-design .space-organization-details-item{flex-direction:column;gap:10px}body.sk-design .space-organization-details-item-title{flex:none;padding:0!important}}
+body.sk-design .space-organization-details-item{border-radius:0!important;background:none!important}
+@media (min-width:1025px){body.sk-design .space-aces-content-meta-ins{position:sticky;top:92px}}
+@media (max-width:560px){body.sk-design .space-units-archive-item .space-organizations-archive-item-button a,body.sk-design .space-units-archive-item a.space-style-2-button{font-size:13.5px!important;padding:10px 8px!important;line-height:1.2!important;min-height:0!important}}
