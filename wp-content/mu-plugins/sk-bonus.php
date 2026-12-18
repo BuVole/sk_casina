@@ -115,3 +115,16 @@ add_action('wp_footer', static function () {
 	if (!function_exists('sk_design_active') || !sk_design_active() || !is_singular('casino')) return;
 	echo "<script>document.querySelectorAll('.space-block-title span,.space-organization-details-title h3').forEach(function(e){if(e.children.length)return;e.textContent=e.textContent.replace(/\\s+recenzia(?=\\s)/i,'');});</script>\n";
 }, 98);
+
+/** Detail bonusu: kasíno s logom nad nadpisom (údaje z bonus_parent_casino). */
+add_action('wp_footer', static function () {
+	if (!function_exists('sk_design_active') || !sk_design_active() || !is_singular('bonus')) return;
+	$casinos = array_filter(array_map('intval', (array) get_post_meta(get_the_ID(), 'bonus_parent_casino', true)));
+	$cid = $casinos ? reset($casinos) : 0;
+	if (!$cid || get_post_status($cid) !== 'publish') return;
+	$name = trim(preg_replace('/\s+(casino\s+)?recenzia$/iu', '', html_entity_decode(get_the_title($cid), ENT_QUOTES, 'UTF-8')));
+	$html = '<a class="skbd-casino" href="' . esc_url(get_permalink($cid)) . '">'
+		. (has_post_thumbnail($cid) ? get_the_post_thumbnail($cid, 'mercury-100-100', ['alt' => esc_attr($name)]) : '')
+		. '<span><small>Bonus od kasína</small><b>' . esc_html($name) . '</b></span><em>Recenzia →</em></a>';
+	echo '<script>(function(){var w=document.querySelector(".space-aces-single-offer-info-ins-wrap");if(!w)return;w.insertAdjacentHTML("afterbegin",' . wp_json_encode($html) . ');})();</script>' . "\n";
+}, 97);

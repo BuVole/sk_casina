@@ -47,6 +47,8 @@ add_filter('gettext', static function ($translation, $text, $domain) {
 		'by'           => 'od',
 		'All'          => 'Všetko',
 		'Details'      => '– detaily',
+		'Bonus Code'   => 'Promo kód',
+		'Valid Until:' => 'Platí do:',
 		'Enter keyword...' => 'Zadajte hľadaný výraz…',
 		'Search results for: %s' => 'Výsledky hľadania: %s',
 		'Error 404'    => 'Chyba 404',

@@ -874,3 +874,19 @@ body.sk-design .space-organization-details-item-links a:after{display:none!impor
 body.sk-design .space-organization-details-item{border-radius:0!important;background:none!important}
 @media (min-width:1025px){body.sk-design .space-aces-content-meta-ins{position:sticky;top:92px}}
 @media (max-width:560px){body.sk-design .space-units-archive-item .space-organizations-archive-item-button a,body.sk-design .space-units-archive-item a.space-style-2-button{font-size:13.5px!important;padding:10px 8px!important;line-height:1.2!important;min-height:0!important}}
+/* ===== Detail bonusu v2 ===== */
+body.sk-design .skbd-casino{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:8px 14px 8px 8px;border-radius:16px;background:#f4f7fc;border:1px solid #e3eaf4;text-decoration:none!important;max-width:420px}
+body.sk-design .skbd-casino img{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}
+body.sk-design .skbd-casino span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+body.sk-design .skbd-casino small{font-size:12px;color:#5b6787;font-weight:600}
+body.sk-design .skbd-casino b{font-size:15.5px;color:var(--ink);font-weight:800}
+body.sk-design .skbd-casino em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+body.sk-design .skbd-casino:hover{border-color:var(--blue)}
+body.sk-design .space-aces-single-offer-info-code-button{padding-top:6px!important;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+body.sk-design .space-aces-single-offer-info-button,body.sk-design .space-aces-single-offer-info-code{width:auto!important;float:none!important;padding:0!important}
+body.sk-design .space-aces-single-offer-info-button-ins{padding:0!important;text-align:left!important}
+body.sk-design .space-aces-single-offer-info-button-ins a{margin:0!important}
+body.sk-design .space-related-items .space-related-items-ins{padding-left:0!important;padding-right:0!important}
+body.sk-design .space-single-offer .space-related-items .space-offers-archive-items{margin:0!important;width:100%!important}
+@media (max-width:640px){body.sk-design .space-aces-single-offer-info-button,body.sk-design .space-aces-single-offer-info-button-ins a{width:100%!important;justify-content:center}body.sk-design .space-aces-single-offer-info-code{width:100%!important}}
+body.sk-design .space-single-offer .space-related-items,body.sk-design .space-single-offer .space-comments{padding-left:15px!important;padding-right:15px!important;box-sizing:border-box}
