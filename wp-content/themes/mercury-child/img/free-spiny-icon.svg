@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="80" viewBox="0 0 80 80">
+
+  <g id="Mask_Group_2" data-name="Mask Group 2" transform="translate(-375 -486)" clip-path="url(#clip-path)">
+    <g id="Group_177" data-name="Group 177" transform="translate(380.445 507.662)">
+      <g id="Group_176" data-name="Group 176" transform="translate(0 0)" clip-path="url(#clip-path-2)">
+        <path id="Path_106" data-name="Path 106" d="M61.894,38.337H6.491A6.5,6.5,0,0,1,0,31.846V6.5A6.5,6.5,0,0,1,6.491,0h55.4a6.5,6.5,0,0,1,6.5,6.5V31.846a6.5,6.5,0,0,1-6.5,6.491M6.491,2.12A4.38,4.38,0,0,0,2.116,6.5V31.846a4.38,4.38,0,0,0,4.375,4.375h55.4a4.381,4.381,0,0,0,4.379-4.375V6.5A4.381,4.381,0,0,0,61.894,2.12Z" transform="translate(0 0)" fill="#980da8"/>
+        <path id="Path_107" data-name="Path 107" d="M16.32,31.985H4.572A3.62,3.62,0,0,1,.953,28.362V4.575A3.62,3.62,0,0,1,4.572.952H16.32a3.623,3.623,0,0,1,3.623,3.623V28.362a3.623,3.623,0,0,1-3.623,3.623" transform="translate(2.701 2.698)" fill="#980da8"/>
+        <path id="Path_108" data-name="Path 108" d="M21.809,31.985H10.061a3.62,3.62,0,0,1-3.619-3.623V4.575A3.62,3.62,0,0,1,10.061.952H21.809a3.623,3.623,0,0,1,3.623,3.623V28.362a3.623,3.623,0,0,1-3.623,3.623" transform="translate(18.257 2.698)" fill="#980da8"/>
+        <path id="Path_109" data-name="Path 109" d="M27.3,31.985H15.554a3.623,3.623,0,0,1-3.623-3.623V4.575A3.623,3.623,0,0,1,15.554.952H27.3a3.623,3.623,0,0,1,3.623,3.623V28.362A3.623,3.623,0,0,1,27.3,31.985" transform="translate(33.814 2.698)" fill="#980da8"/>
+        <path id="Path_110" data-name="Path 110" d="M11.771,17.605H3.3V14.25H5.2A25.233,25.233,0,0,1,9.976,5.892H4.758v2.04H1.844v-5H13.588v2.8Q10.379,11.02,9.861,14.25h1.909Z" transform="translate(5.226 8.31)" fill="#fff"/>
+        <path id="Path_111" data-name="Path 111" d="M17.337,17.5H8.867V14.148h1.9A25.234,25.234,0,0,1,15.542,5.79H10.324V7.83H7.41v-5H19.154v2.8q-3.209,5.285-3.727,8.516h1.909Z" transform="translate(21.001 8.02)" fill="#fff"/>
+        <path id="Path_112" data-name="Path 112" d="M22.98,17.5H14.51V14.148h1.9A25.233,25.233,0,0,1,21.185,5.79H15.967V7.83H13.053v-5H24.8v2.8q-3.209,5.285-3.727,8.516H22.98Z" transform="translate(36.994 8.02)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

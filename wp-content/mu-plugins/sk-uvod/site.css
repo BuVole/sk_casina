@@ -1,0 +1,50 @@
+/* SK • shared public templates */
+body.sk-design{--ink:#101d40;--blue:#174ed7;--mint:#a7f4d3;--paper:#f1f5fb;--edge:#dce5f2;--face:system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);font:16px/1.58 var(--face)}
+body.sk-design :is(.space-box,.space-page-section,.space-archive-section,.space-related-items,.space-page-content-wrap){background-color:var(--paper)}
+body.sk-design :is(h1,h2,h3,h4,h5,p,li,a,button,input,textarea,select,.elementor-heading-title){font-family:var(--face)!important}
+body.sk-design :focus-visible{outline:3px solid #e57900;outline-offset:3px}
+body.sk-design :is(.space-header-wrap,.space-header,.space-header-ins){background:#101d40!important}
+body.sk-design .space-header-wrap{box-shadow:0 4px 16px #101d4014;border-bottom:3px solid var(--mint)}
+body.sk-design .space-header-menu .main-menu>li>a,body.sk-design .space-header :is(.space-header-search,.space-mobile-menu-icon,i){color:#fff!important}
+body.sk-design .space-header-menu .main-menu>li>a{font-weight:650;text-transform:none;letter-spacing:normal}
+body.sk-design .space-header-menu .main-menu>li:is(:hover,.current-menu-item,.current-menu-ancestor)>a{color:var(--mint)!important}
+body.sk-design .space-header-menu .sub-menu{background:white!important;border-radius:14px;box-shadow:0 14px 36px #101d4026;padding-block:8px}
+body.sk-design .space-header-menu .sub-menu li a{background:#fff!important;color:var(--ink)!important;text-transform:none}
+body.sk-design .space-header-menu .sub-menu li a:hover{color:var(--blue)!important;background:var(--paper)!important}
+body.sk-design :is(.space-footer,.space-footer-top,.space-footer-copy,.space-footer-menu){background:var(--ink)!important;color:#e5edfc}
+body.sk-design .space-footer{border-top:5px solid var(--mint)}
+body.sk-design :is(.space-footer-menu,.space-footer-copy,.space-footer .space-block-title) :is(a,span,p){color:white!important}
+body.sk-design .space-footer-menu a:hover{color:var(--mint)!important}
+body.sk-design :is(.space-archive-title-box-h1,.space-title-box-h1,.space-organization-header-title-box,.space-page-content) h1,body.sk-design h1.space-archive-title-box-h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.04em;font-weight:820;overflow-wrap:anywhere}
+body.sk-design :is(.space-page-content,.space-taxonomy-description,.space-aces-content-section) :is(h2,h3,.elementor-heading-title),body.sk-design .space-block-title{font-weight:780;line-height:1.2;letter-spacing:-.025em;text-transform:none}
+body.sk-design .space-page-content :is(h2,h3):not(#skx *){color:var(--ink);text-wrap:balance}
+body.sk-design .space-page-content h2:not(#skx *){font-size:clamp(23px,3vw,32px);margin-block:1.2em .6em}
+body.sk-design :is(.space-page-content,.space-taxonomy-description) p:not(#skx *){line-height:1.7;overflow-wrap:anywhere}
+body.sk-design :is(.space-page-content,.space-taxonomy-description) p>a:not([class]){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+body.sk-design :is(.space-offers-archive-item-ins,.space-organizations-3-archive-item-ins,.space-organizations-4-archive-item-ins,.space-units-archive-item-ins,.space-archive-loop-item-ins,.space-companies-2-archive-item-ins,.space-aces-single-offer-info-ins,.space-organization-content-info,.space-organization-content-rating,.space-news-3-item-ins,.space-comments-wrap){
+ background-color:#fff!important;color:var(--ink);border-radius:18px!important;box-shadow:0 0 0 1px var(--edge),0 6px 18px #101d4008!important;box-sizing:border-box}
+body.sk-design :is(.space-offers-archive-item-wrap,.space-organizations-3-archive-item-logo,.space-archive-loop-item-img,.space-units-archive-item-img,.space-news-3-item-img-ins){border-radius:18px 18px 0 0}
+body.sk-design :is(.space-units-3-archive-item-ins,.space-units-3-archive-item-overlay,.space-units-3-archive-item-img-wrap,.space-page-content img,.space-organization-header-logo-box img,.space-archive-loop-item-img img){border-radius:16px}
+body.sk-design :is(.space-offers-archive-item-title,.space-archive-loop-item-title,.space-units-archive-item-title,.space-companies-2-archive-item-title,.space-aces-single-offer-info-title,.space-organizations-3-title-box,.space-news-3-item-title) :is(a,span,h2,h3){font-weight:760!important;letter-spacing:-.02em;color:var(--ink)!important;line-height:1.25}
+body.sk-design :is(.space-archive-loop-item-title,.space-offers-archive-item-title,.space-news-3-item-title) a:hover{color:var(--blue)!important}
+body.sk-design :is(.space-offers-archive-item-short-desc,.space-archive-loop-item-excerpt,.space-aces-single-offer-info-short-desc){color:#435370;line-height:1.55}
+body.sk-design :is(.space-offers-archive-item-cat,.space-aces-single-offer-info-cat,.space-archive-loop-item-img-category) a,body.sk-design .nabidka-tagy li{background:var(--mint)!important;color:var(--ink)!important;border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;text-transform:none}
+body.sk-design :is(.space-offers-archive-item-button,.space-organizations-3-archive-item-button-ins,.space-organizations-4-archive-item-button-one-ins,.space-organization-content-button,.space-aces-single-offer-info-button-ins,.space-units-archive-item-button,.space-organization-header-button,.space-units-3-archive-item-button1) a,body.sk-design .space-comments input[type=submit]{
+ background:var(--blue)!important;color:white!important;border:0!important;border-radius:12px!important;font-weight:700!important;letter-spacing:normal;text-transform:none;box-shadow:none!important;min-height:44px;box-sizing:border-box}
+body.sk-design :is(.space-offers-archive-item-button,.space-organizations-3-archive-item-button-ins,.space-organization-content-button,.space-aces-single-offer-info-button-ins) a:hover{background:#103ba8!important}
+body.sk-design .kalendar-title{border-radius:14px;background:var(--ink)!important;color:white!important;padding:12px 16px;font-weight:750}
+body.sk-design .kalendar-title :is(span,h2,h3){color:white!important}
+body.sk-design .kalendarni-den{border-radius:14px}
+body.sk-design :is(.space-comments,.space-default-search-form) :is(textarea,input[type=text],input[type=email],input[type=search]){border-radius:12px;border:1px solid #bdcbe1;color:var(--ink);background:#fff}
+body.sk-design .space-archive-navigation .page-numbers{border-radius:12px}
+body.sk-design .space-archive-navigation .current{background:var(--blue);color:#fff}
+body.sk-design .space-page-content table{background:#fff;border-color:var(--edge)}
+body.sk-design .space-page-content table th{background:var(--ink);color:white}
+body.sk-design .space-page-content table td{border-color:var(--edge)}
+@media(max-width:760px){
+ body.sk-design .space-mobile-menu-list li a{font-weight:650;text-transform:none;letter-spacing:normal}
+ body.sk-design :is(.space-archive-loop-item-title,.space-offers-archive-item-title,.space-page-content) a{overflow-wrap:anywhere}
+ body.sk-design .space-page-content table{display:block;max-width:100%;overflow-x:auto}
+ body.sk-design .space-page-content p:not(#skx *){font-size:16px;line-height:1.6}
+ body.sk-design .kalendar-title{padding:10px 12px}
+}

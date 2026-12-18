@@ -1,0 +1,17 @@
+# Nikdy do Gitu
+wp-config.php
+*.sql
+*.sql.gz
+*.tgz
+*.zip
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backups*/
+*.log
+.env
+*.key
+*.pem
+id_*
+.DS_Store
+*.new

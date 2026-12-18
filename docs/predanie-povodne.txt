@@ -1,0 +1,16 @@
+SK-casina.sk – předání redesignu
+Pracuj výhradně na https://dev.sk-casina.sk/. Produkci neměň. WordPress, mercury-child, Elementor, Aces. Texty slovensky. Toto je výřez šesti souborů redesignu, nikoli celý WordPress. Před nasazením porovnej s aktuálním devem, zálohuj soukromě mimo web, ověř php -l. Ochranu sk-staging-safeguards.php, 401 a noindex zachovej. Git zatím nenapojen.
+sk-design.php načítá site.css napříč webem. sk-uvod.php řeší úvod stránky 645 včetně nahrazení původních sekcí Elementoru podle data-id. uvod.css, uvod.js a ikony.svg patří k #skx. Původní verze /?sk_original=1.
+Priorita je dokončit vzdušný design z úvodu na celém webu, potom výkon. Zachovat obsah, menu, slidy, podmínky, promo kódy, CTA a 18+. Hustotu údajů na kartách porovnat s kasinohra.cz. Zkontrolovat vizuálně mobil i desktop, menu, filtry, tabulky, kalendář a detail hry. Odkazy /go/ na devu mají známé omezení přesměrování, neaktivovat tracking.
+Kontrolní URL
+/
+/bonusy/
+/online-kasina/
+/casina/tipsport-casino/
+/novinky/
+/automaty-zadarmo/
+/kalendar-free-spiny-dnes/
+/promo-akcie/free-spiny/
+/bonus/denny-freespin-cashback-v-game-world-bet/
+/hra/frutiki-tribe/
+/vyber-z-online-kasina-neprisiel-co-skontrolovat/

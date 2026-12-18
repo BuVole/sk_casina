@@ -1,0 +1,890 @@
+/*
+Theme Name: Mercury Child
+Theme URI: https://mercurytheme.com/
+Description: Child theme for Mercury theme
+Author: MercuryTheme.com
+Author URI: https://mercurytheme.com/
+Template: mercury
+Version: 3.9.9
+*/
+@import url("../mercury/style.css");
+
+
+/* irp */
+
+.shortcode-news .text-white {
+    color: white;
+}
+
+.shortcode-news .font-size-2 {
+    font-size: 18px;
+}
+
+.shortcode-news .btn-irp:hover {
+    color: #b9b9b9;
+}
+
+.shortcode-news .btn-irp {
+    border-radius: 12px;
+    margin: 10px;
+    border: 2px solid #ffffff !important;
+    padding: 6px 22px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (min-width:992px) {
+    .shortcode-news .text-lg-end {
+        text-align: end;
+    }
+
+    .shortcode-news .bg-featured {
+        position: absolute;
+        left: -5px;
+        top: 0%;
+        bottom: 0;
+        opacity: .5;
+    }
+
+    .shortcode-news .bg-featured img {
+        min-height: 100%;
+        max-height: 70px;
+        min-width: 300px;
+        max-width: 300px;
+        object-fit: cover;
+    }
+
+    .shortcode-news .bg-featured:after {
+        content: " ";
+        position: absolute;
+        width: 70px;
+        height: 100%;
+        background: linear-gradient(270deg, rgb(234 51 179) 0, rgba(0, 212, 255, 0) 100%);
+        margin-left: -70px;
+    }
+
+    .shortcode-news {
+        overflow: hidden;
+        position: relative;
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+        padding-right: 1rem !important;
+        padding-left: 1rem !important;
+        background-color: #ea33b3;
+        border-radius: 10px !important;
+        margin-left: 0;
+        margin-right: 0;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        margin-bottom: 30px;
+    }
+
+    .shortcode-news .shortcode-text {
+        position: relative;
+        z-index: 1
+    }
+
+}
+
+
+
+@media (max-width:991px) {
+
+    .shortcode-news {
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        min-height: 240px;
+        background-color: #ea33b3;
+        margin-top: 10px;
+        margin-bottom: 30px;
+        border-radius: 12px;
+        padding-bottom: 10px;
+    }
+
+    .shortcode-news .shortcode-text {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 10px;
+        margin-top: 10px;
+    }
+
+    .shortcode-news .shortcode-text:last-child {
+        margin-bottom: 0;
+    }
+
+    .shortcode-news .bg-featured {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        opacity: 0.5;
+        width: 100%;
+        z-index: 0;
+        padding: 0;
+        margin: 0;
+        height: 100%;
+        max-height: 100px;
+    }
+
+    .shortcode-news .bg-featured img {
+        width: 100%;
+        object-fit: cover;
+        height: 100%;
+    }
+
+    .shortcode-news .bg-featured:after {
+        content: " ";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(360deg, #ea33b3 0, rgba(0, 212, 255, 0) 100%);
+        left: 0;
+        bottom: -1px;
+    }
+
+}
+
+
+/* kalendar */
+
+.kalendar .kalendar-banner, .kalendar .kalendar-textovy-banner {
+    width: 100%;
+    margin-bottom: 30px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.kalendar .zadny-kalendar-text {
+    width: 100%;
+    font-size: 12px;
+    line-height: 17px;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+.kalendar .box-10 {
+    width: 10%;
+}
+
+.kalendar .hidden-item {
+    display: none !important;
+}
+
+
+
+@media only screen and (max-width: 991px) {
+
+    .kalendar ul.nabidka-tagy {
+        margin-top: 10px !important;
+    }
+
+    .kalendar .hidden-item-mobile {
+        display: none !important;
+    }
+
+    .kalendar .zobraz-vice-pc {
+        display: none;
+    }
+
+    .kalendar .box-90 {
+        width: 100%;
+    }
+
+    .kalendar .nabidka-date-mobile {
+        background: #ffffff;
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0px 0px 20px #00000026;
+        border-radius: 8px;
+    }
+
+    .kalendar .d-pc {
+        display: none;
+    }
+
+    .kalendar .nabidka-row .nabidka-logo {
+        margin-right: 12px;
+        max-width: 60px;
+        min-width: 60px;
+        position: relative;
+    }
+
+    .kalendar .kalendar-box .kalendarni-den {
+        font-size: 21px;
+        margin-bottom: -10px;
+        color: #e81638;
+        padding-bottom: 0;
+    }
+
+    .kalendar .kalendar-box .kaledarni-mesic {
+        font-size: 13px;
+        font-weight: 600;
+        color: black;
+        margin-bottom: 5px;
+    }
+
+    .kalendar .nabidka-main-cta .box-80 {
+        order: 2;
+    }
+
+    .kalendar .kalendar-box .space-offers-archive-items {
+        margin-bottom: 50px;
+    }
+
+    .kalendar-newsletter {
+        margin: 10px;
+    }
+
+    .kalendar .kalendar-newsletter .kalendar-newsletter-bg {
+        padding: 10px;
+        background-position: 120% -10% !important;
+    }
+
+
+    .kalendar .newsletter-sign-up {
+        max-width: 40% !important;
+    }
+
+    .kalendar .zadny-kalendar-text {
+        padding: 10px;
+    }
+
+    .kalendar-newsletter input {
+        font-size: 13px;
+    }
+
+    .kalendar .kalendar-newsletter-title {
+        padding: 10px;
+    }
+
+}
+
+
+@media only screen and (min-width: 992px) {
+
+    .kalendar .hlavni-nabidka-popis {
+        min-height: 55px;
+    }
+
+    .kalendar .kalendar-newsletter-title {
+        padding: 22px 0px 22px 30%;
+    }
+
+    .kalendar-newsletter-form {
+        padding: 12px 30px;
+    }
+
+    .kalendar-newsletter input[type="text"] {
+        width: 100%;
+        max-width: 360px !important;
+    }
+
+    .kalendar .d-mobile {
+        display: none !important;
+    }
+
+    .kalendar .hidden-item-pc {
+        display: none !important;
+    }
+
+    .kalendar .zobraz-vice-mobile {
+        display: none;
+    }
+
+    .kalendar .space-offers-archive-item-wrap .pc-ps {
+        padding-left: 78px;
+        width: 100%;
+    }
+
+    .kalendar .space-offers-archive-item-wrap {
+        width: 100%;
+    }
+
+    .kalendar .nabidka-row .nabidka-logo {
+        margin-right: 18px;
+        max-height: 60px;
+        max-width: 60px;
+        min-width: 60px;
+        position: relative;
+    }
+
+    .kalendar .kalendar-box .kalendarni-den {
+        font-size: 41px;
+        margin-bottom: -15px;
+        margin-top: -10px;
+        color: #e81638;
+        padding-bottom: 0;
+    }
+
+    .kalendar .kalendar-box .kaledarni-mesic {
+        font-size: 13px;
+        font-weight: 600;
+        color: black;
+    }
+
+    .kalendar .nabidka-date-mobile {
+        display: none;
+    }
+
+    .kalendar .box-90 {
+        width: 90%;
+    }
+
+    .kalendar .box-sticky {
+        position: sticky;
+        position: -webkit-sticky;
+        background: #ffffff;
+        width: 100px;
+        height: 100px;
+        top: 70px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0px 0px 20px #00000026;
+        border-radius: 8px;
+    }
+
+}
+
+
+.kalendar .newsletter-sign-up input {
+    padding-left: 40px;
+    background-color: #ea33b3 !important;
+}
+
+.kalendar .newsletter-sign-up img {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+}
+
+.kalendar .newsletter-sign-up {
+    position: relative;
+    margin-left: 20px;
+}
+
+
+.kalendar .nabidka-date-shortcode .kalendarni-den {
+    font-size: 21px;
+    margin-bottom: -10px;
+}
+
+.kalendar .nabidka-date-shortcode {
+    background: #ffffff;
+    display: block;
+    text-align: center;
+    box-shadow: 0px 0px 20px #00000026;
+    border-radius: 8px;
+    margin-top: 24px;
+}
+
+.kalendar .kalendar-nabidka .space-offers-archive-item-ins {
+    width: 100%;
+}
+
+.kalendar .kalendar-free-spiny .space-offers-archive-item-ins {
+    border-top: 6px solid #980da8;
+}
+
+.kalendar .title-free-spins h2 {
+    color: #980da8;
+}
+
+.kalendar .kalendar-souteze .space-offers-archive-item-ins {
+    border-top: 6px solid #1f7e31;
+}
+
+.kalendar .title-souteze h2 {
+    color: #1f7e31;
+}
+
+
+.kalendar .kalendar-bonusy .space-offers-archive-item-ins {
+    border-top: 6px solid orange;
+}
+
+.kalendar .title-bonusy h2 {
+    color: orange;
+}
+
+.kalendar .kalendar-opakujici .space-offers-archive-item-ins {
+    border-top: 6px solid #2bcde6;
+}
+
+.kalendar .title-opakujici h2 {
+    color: #2bcde6;
+}
+
+
+.kalendar .kalendar-title h2 {
+    font-size: 26px;
+
+    font-weight: 700;
+}
+
+
+body.page-id-44677 {
+    overflow: unset !important;
+}
+
+
+.kalendar .kalendar-box {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.kalendar .nabidka-row .nabidka-logo img {
+    border-radius: 8px !important;
+}
+
+.kalendar .nabidka-row {
+    display: flex;
+}
+
+.kalendar .hlavni-nabidka {
+    line-height: 22px;
+    font-size: 20px;
+    padding-bottom: 0.2em;
+}
+
+.kalendar .hlavni-nabidka-popis .promocode {
+    position: relative;
+    padding-left: 4px;
+    background-color: #ffc1075e;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    color: black;
+    padding-right: 6px;
+    word-wrap: break-word;
+    margin-left: 4px;
+    display: inline-block;
+}
+
+.kalendar .hlavni-nabidka-popis .promocode img {
+    width: 20px;
+    margin-bottom: -4px;
+}
+
+.kalendar .hlavni-nabidka:first-letter {
+    text-transform: capitalize;
+}
+
+.kalendar .hlavni-nabidka-popis:first-letter {
+    text-transform: capitalize;
+}
+
+.kalendar .hlavni-nabidka-popis {
+    margin-bottom: 0;
+    font-weight: 400;
+    font-size: 1em;
+    line-height: 1.45em;
+    color: #7f8c8d;
+    padding-bottom: 0 !important;
+}
+
+.kalendar ul.nabidka-tagy li p {
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 8px;
+}
+
+.kalendar ul.nabidka-tagy li {
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.kalendar .tag-bez-vkladu {
+    background-color: #5ab95a !important;
+    color: white !important;
+}
+
+.kalendar .nabidka-tagy li p {
+    background-color: #e5e5e5;
+}
+
+.kalendar ul.nabidka-tagy {
+    margin-top: 0;
+    margin-left: 0px;
+}
+
+.kalendar .nabidka-main-cta .nabidka-cta a img {
+    width: 25px;
+    margin-right: 11px;
+}
+
+.kalendar .nabidka-main-cta .nabidka-cta a {
+    background-color: #ea33b3 !important;
+    display: flex;
+    padding: 10px 20px;
+    align-items: center !important;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.25em;
+    color: #fff;
+    border-radius: 23px;
+    box-shadow: 0px 0px 15px 0px rgba(255, 255, 255, 0);
+    -webkit-transition: all 0.5s ease-in-out;
+    -moz-transition: all 0.5s ease-in-out;
+    -ms-transition: all 0.5s ease-in-out;
+    -o-transition: all 0.5s ease-in-out;
+    transition: all 0.5s ease-in-out;
+    max-width: 170px;
+}
+
+.kalendar .nabidka-main-cta {
+    margin-top: 20px;
+}
+
+.kalendar .nabidka-tooltip {
+    position: relative;
+    display: flex;
+    cursor: pointer;
+    align-items: center !important;
+    color: #1d2730;
+    border-radius: 50%;
+    text-align: center;
+    border: 2px solid #e5e5e5;
+    font-weight: 700;
+    width: 30px;
+    height: 30px;
+    justify-content: center !important;
+}
+
+.triangle-up {
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 15px solid #1d2730;
+    transform: rotate(180deg);
+    position: absolute;
+    top: -10px;
+    left: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.kalendar .nabidka-tooltip:hover .triangle-up {
+    visibility: visible;
+    opacity: 1;
+}
+
+.kalendar .tooltip-text {
+    visibility: hidden;
+    width: 140px;
+    background-color: #1d2730;
+    box-shadow: 0px 3px 6px #00000029;
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 5px 4px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -70px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+    line-height: 16px;
+    padding: 10px;
+}
+
+.kalendar .nabidka-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+.kalendar .nabidka-row.nabidka-main-cta {
+    align-items: center !important;
+}
+
+.kalendar .nabidka-tooltip-box {
+    text-align: center;
+}
+
+.kalendar .kalendar-title {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.kalendar .top-nabidka p {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.kalendar .top-nabidka {
+    position: absolute;
+    right: 20px;
+    top: -20px;
+    background-color: #FFC107;
+    border-radius: 50%;
+    padding: 8px;
+}
+
+.kalendar .kalendar-title img {
+    width: 60px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+
+
+.kalendar .zobraz-vice-button {
+    border: 2px solid #2e3246;
+    border-radius: 22px;
+    padding: 10px 20px 8px 20px;
+    margin: 0 auto;
+    font-size: 14px;
+    font-weight: 600;
+    background: transparent;
+    color: #2e3246;
+}
+
+.kalendar .kalendar-newsletter {
+    width: 100%;
+}
+
+.kalendar .kalendar-newsletter .kalendar-newsletter-bg {
+    background-color: #1d2730;
+    background-image: url(img/newsletter-bg.png);
+    background-repeat: no-repeat;
+    background-position: 0% 50%;
+    align-items: center !important;
+
+}
+
+.kalendar .kalendar-newsletter-title h2 b {
+    font-weight: 900;
+}
+
+.kalendar .kalendar-newsletter-title h2 {
+    font-size: 22px;
+    color: white;
+    font-weight: 100;
+    max-width: 250px;
+}
+
+
+
+.kalendar .kalendar-newsletter .space-organizations-3-archive-item-button {
+    display: block;
+}
+
+.kalendar .kalendar-newsletter input[type="email"] {
+    width: 100%;
+    max-width: 60%;
+    border-radius: 21px;
+}
+
+.kalendar .newsletter-sign-up img {
+    width: 25px;
+    margin-right: 5px;
+}
+
+
+
+.kalendar .newsletter-warning a {
+    color: #ea33b3 !important;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.kalendar .newsletter-warning {
+    font-size: 13px;
+    color: white;
+    margin-top: 10px;
+}
+
+.kalendar .newsletter-form {
+    align-items: center !important;
+    display: flex;
+}
+
+.kalendar .tlacitko-section {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.kalendar .tlacitko-section a:hover {
+    color: #2e3246;
+    text-decoration: underline;
+}
+
+.kalendar .tlacitko-section a {
+    text-decoration: none;
+}
+
+
+body.home .ds_float_banner_wrapper {
+    display: none;
+}
+
+
+@media(min-width:992px) {
+    .bonuses-category-box .space-categories-list-box .space-block-title {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        padding-left: 3px;
+        margin-top: 6px;
+    }
+
+    .mobile-filter-header, .mobile-filter-toggle {
+        display: none;
+    }
+}
+
+@media(max-width:991px) {
+    .bonuses-category-box .space-categories-list-box .space-block-title {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        margin-top: 6px;
+    }
+
+    #closeFilterSidebar {
+        background: transparent;
+        color: #e53060;
+        border: 0;
+        font-size: 31px;
+        margin-left: auto;
+        display: block;
+        margin-top: 10px;
+    }
+
+    #mobileFilterSidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100%;
+        background: #fff;
+        z-index: 9999;
+        overflow-y: auto;
+        transition: left 0.3s ease-in-out;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+        padding: 4px 10px 0px 10px;
+    }
+
+    #mobileFilterSidebar .mobile-filter-content {
+        max-height: 80%;
+        overflow-x: hidden;
+        overflow-y: scroll;
+    }
+
+    #mobileFilterSidebar.active {
+        left: 0;
+    }
+
+    #filterOverlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 9998;
+    }
+
+    #filterOverlay.active {
+        display: block;
+    }
+
+    #openFilterSidebar {
+        display: block;
+        color: #ea33b3;
+        padding: 6px 20px;
+        border-radius: 15px;
+        border: 1px solid #ea33b3;
+        background: white;
+        margin-left: 16px;
+    }
+}
+
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.tooltip-text {
+    visibility: hidden;
+    width: 140px;
+    background-color: #1d2730;
+    box-shadow: 0px 3px 6px #00000029;
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 5px 4px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: 0px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+    line-height: 11px;
+    padding: 10px;
+}
+
+.tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+.kalendar .hlavni-nabidka-popis .promocode .tooltip-text:after {
+    content: " ";
+    width: 30px;
+    height: 10px;
+    position: absolute;
+    bottom: -10px;
+    left: 40%;
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-top: 17px solid #1d2730;
+}
+
+.top-bonus-label p {
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 0;
+    line-height: 26px;
+}
+
+.top-bonus-label {
+    position: absolute;
+    right: 10px;
+    top: -18px;
+    background-color: #FFC107;
+    border-radius: 50%;
+    padding: 8px;
+    width: 40px;
+    height: 40px;
+}
+
+.top-bonus-box .space-offers-archive-item-ins {
+    border-top: 3px solid #ffc107;
+}
+
+.space-offers-archive-item .related-casino-logos {
+    margin-bottom: 10px;
+}.page-id-1316 {
+    overflow: unset;
+}

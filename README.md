@@ -1,0 +1,31 @@
+# SK-casina.sk – redesign
+
+Kód vlastného dizajnu a šablóny pre **sk-casina.sk** (WordPress + Mercury + Aces + Elementor).
+Pracovná verzia beží na `https://dev.sk-casina.sk/` (chránené HTTP autentizáciou, `noindex`).
+Pôvodný vzhľad na porovnanie: `https://dev.sk-casina.sk/?sk_original=1`.
+
+## Čo je v repozitári
+| Cesta | Obsah |
+|---|---|
+| `wp-content/mu-plugins/sk-design.php` | Načítanie spoločného dizajnu, slovenské preklady, `[toc]`, oprava neuzavretých HTML značiek v krátkych popisoch |
+| `wp-content/mu-plugins/sk-uvod.php` | Nový úvod homepage (stránka ID 645, `#skx`) |
+| `wp-content/mu-plugins/sk-uvod/site.css` | Globálny dizajn celého webu |
+| `wp-content/mu-plugins/sk-uvod/uvod.css`, `uvod.js`, `ikony.svg` | Dizajn a prvky úvodu |
+| `wp-content/mu-plugins/sk-staging-safeguards.php` | Ochrana dev prostredia – **neupravovať** |
+| `wp-content/themes/mercury-child/` | Child téma (šablóny bonusov, kalendár, preklady) |
+| `docs/verzie.csv` | Verzie WordPressu, témy a pluginov na deve |
+
+## Čo v repozitári **nie je**
+Databáza, zálohy, `wp-content/uploads`, `wp-config.php`, heslá ani súkromné kľúče.
+Zálohy databázy sú len súkromne na serveri mimo webu (`../private/claude-backup.*`).
+
+## Nasadenie na dev
+1. Skontrolovať syntax: `php -l wp-content/mu-plugins/sk-design.php`
+2. Nahrať súbory do `web/wp-content/…` (cez dočasný `.new` súbor a `mv`).
+3. Overiť kontrolné URL (200), `?sk_original=1`, 401 bez prihlásenia a `noindex`.
+
+Dizajn je zatiaľ zapnutý iba pre hostiteľa `dev.sk-casina.sk` (podmienka v `sk_design_active()`).
+Pred nasadením na produkciu treba túto podmienku upraviť.
+
+## Farby
+Tmavomodrá `#101D40` · Primárna modrá `#174ED7` · Mätová `#A7F4D3` · Svetlé pozadie `#F1F5FB`
