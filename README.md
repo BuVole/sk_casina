@@ -8,6 +8,7 @@ Pôvodný vzhľad na porovnanie: `https://dev.sk-casina.sk/?sk_original=1`.
 | Cesta | Obsah |
 |---|---|
 | `wp-content/mu-plugins/sk-design.php` | Načítanie spoločného dizajnu, slovenské preklady, `[toc]`, oprava neuzavretých HTML značiek v krátkych popisoch |
+| `wp-content/mu-plugins/sk-kalendar.php` | Nový kalendár ponúk (agenda so záložkami, podmienky, kopírovanie promo kódov) – nahrádza shortcode `[kalendar]` na deve |
 | `wp-content/mu-plugins/sk-uvod.php` | Nový úvod homepage (stránka ID 645, `#skx`) |
 | `wp-content/mu-plugins/sk-uvod/site.css` | Globálny dizajn celého webu |
 | `wp-content/mu-plugins/sk-uvod/uvod.css`, `uvod.js`, `ikony.svg` | Dizajn a prvky úvodu |

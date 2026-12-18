@@ -120,3 +120,9 @@ add_filter('get_post_metadata', static function ($value, $post_id, $key, $single
 	}
 	return $single ? [$raw] : $raw;
 }, 10, 4);
+
+/** Prázdne odseky (&nbsp;) z editora robia zbytočné medzery. */
+add_filter('the_content', static function ($html) {
+	if (!sk_design_active() || strpos($html, '<p') === false) return $html;
+	return preg_replace('~<p[^>]*>(?:\s|&nbsp;|\xC2\xA0)*</p>~u', '', $html);
+}, 99);
