@@ -10,7 +10,7 @@ Pôvodný vzhľad na porovnanie: `https://dev.sk-casina.sk/?sk_original=1`.
 | `wp-content/mu-plugins/sk-design.php` | Načítanie spoločného dizajnu, slovenské preklady, `[toc]`, oprava neuzavretých HTML značiek v krátkych popisoch |
 | `wp-content/mu-plugins/sk-kalendar.php` | Nový kalendár ponúk (agenda so záložkami, podmienky, kopírovanie promo kódov) – nahrádza shortcode `[kalendar]` na deve |
 | `wp-content/mu-plugins/sk-bonus.php` | Nová karta bonusu (kasíno, kategórie, platnosť, promo kód, podmienky). Šablóna `aces/bonus-item-new.php` ju volá prvým riadkom, mimo dev ostáva pôvodná karta |
-| `wp-content/mu-plugins/sk-recenzia.php` | Recenzie kasín: autor (redakcia), dátum aktualizácie, hodnotenie s kritériami, partnerské upozornenie, obsah recenzie, alternatívy a správne JSON-LD `Review` (nahrádza chybný zápis z témy) |
+| `wp-content/mu-plugins/sk-recenzia.php` | Recenzie kasín: autor (zatiaľ TESTOVACÍ – konštanty SK_REVIEW_AUTHOR a SK_REVIEW_SHOTS nahradiť skutočným autorom a snímkami), dátum aktualizácie, hodnotenie s kritériami, partnerské upozornenie, obsah recenzie, alternatívy a správne JSON-LD `Review` (nahrádza chybný zápis z témy) |
 | `wp-content/mu-plugins/sk-uvod.php` | Nový úvod homepage (stránka ID 645, `#skx`) |
 | `wp-content/mu-plugins/sk-uvod/site.css` | Globálny dizajn celého webu |
 | `wp-content/mu-plugins/sk-uvod/uvod.css`, `uvod.js`, `ikony.svg` | Dizajn a prvky úvodu |

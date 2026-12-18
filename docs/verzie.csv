@@ -35,3 +35,4 @@ sk-design,must-use,
 2026-12-18,detail-bonusu,Detail bonusu: kasíno s logom nad nadpisom, nové karty v Ďalšie bonusy, preklad Promo kód / Platí do, zarovnanie a mobilné tlačidlo
 2026-12-18,hra-clanok,Detail hry: demo sa načíta až po kliknutí; článok: karty Čítaj ďalej, písmo citácií
 2026-12-18,recenzia-google,Recenzie kasín podľa zásad Google (reviews system, AI funkcie): autor, dátum, kritériá hodnotenia, partnerské upozornenie, obsah, alternatívy, opravené JSON-LD Review
+2026-12-18,recenzia-autor-test,Testovací autor (medailón, avatar) a miesto pre snímky z kontroly v recenziách – na ukážku rozloženia
