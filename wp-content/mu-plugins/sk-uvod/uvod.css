@@ -33,3 +33,16 @@
 #skx .controls output{color:#101d40;font-weight:650;font-size:14px}
 @media(min-width:901px){#skx .skx-grid article:only-child{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:28px;align-items:center;padding:24px}#skx .skx-grid article:only-child .skx-desc{grid-area:2/1}#skx .skx-grid article:only-child .skx-tags{grid-area:1/2}#skx .skx-grid article:only-child .skx-end{margin:0}}
 @media(max-width:680px){#skx{border-radius:0}#skx .skx-wrap{width:calc(100% - 24px)}#skx .skx-head img{width:46px;height:46px}#skx .shortcuts a{padding:6px 2px;font-size:13px}#skx h3{font-size:19px}#skx .skx-end{gap:6px}#skx .cta{padding:8px 10px;font-size:14px}#skx .skx-flex>a{padding:4px 0;font-size:14px}#skx .skx-desc p{font-size:15px}}
+/* v3: rozcestník bez slidera – tri karty s popisom */
+#skx .controls{display:none!important}
+#skx .shortcuts a[hidden]{display:flex!important}
+@media(min-width:901px){
+ #skx .shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #skx .shortcuts a{min-height:168px;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;padding:22px 24px;font-size:24px;gap:12px;transition:transform .15s,box-shadow .15s}
+ #skx .shortcuts a:hover{transform:translateY(-2px);box-shadow:0 12px 28px #101d401f;filter:none}
+ #skx .shortcuts a span:after{content:attr(data-caption);display:block;font:500 15px/1.45 system-ui,sans-serif;letter-spacing:0;margin-top:8px;opacity:.85}
+ #skx .shortcuts .art{width:88px}
+}
+#skx .age{align-self:flex-start;margin-top:8px}
+#skx article{transition:box-shadow .15s}
+#skx article:hover{box-shadow:0 0 0 1px #c9d8f7,0 10px 26px #101d4012}

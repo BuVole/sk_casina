@@ -85,7 +85,7 @@ body.sk-design .elementor-heading-title:not(#skx *){color:var(--ink)!important;l
 body.sk-design .elementor-widget-heading h2.elementor-heading-title{font-weight:800!important}
 
 /* ---------- Tlačidlá ---------- */
-body.sk-design :is(.space-offers-archive-item-button,.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins,.space-organizations-4-archive-item-button-two-ins,.space-organization-content-button,.space-aces-single-offer-info-button-ins,.space-units-archive-item-button,.space-organization-header-button,.space-units-3-archive-item-button1,.space-companies-2-archive-item-button-one,.nabidka-cta,.space-style-2-organization-header-button) a,body.sk-design :is(.space-comments input[type=submit],.form-submit input,.space-load-more button){background:var(--blue)!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:720!important;font-size:15.5px!important;letter-spacing:normal!important;text-transform:none!important;box-shadow:none!important;min-height:46px;padding:11px 18px!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;line-height:1.2!important;text-decoration:none!important;transition:background .15s,transform .15s}
+body.sk-design :is(.space-offers-archive-item-button,.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins,.space-organizations-4-archive-item-button-two-ins,.space-organization-content-button,.space-aces-single-offer-info-button-ins,.space-units-archive-item-button,.space-organization-header-button,.space-units-3-archive-item-button1,.space-companies-2-archive-item-button-one,.nabidka-cta,.space-style-2-organization-header-button) a,body.sk-design :is(.space-comments input[type=submit],.form-submit input,.space-load-more button){background:var(--blue)!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:720!important;font-size:15.5px!important;letter-spacing:normal!important;text-transform:none!important;box-shadow:none!important;min-height:46px;padding:11px 18px!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;line-height:1.25!important;text-align:center!important;text-decoration:none!important;transition:background .15s,transform .15s}
 body.sk-design :is(.space-offers-archive-item-button,.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins,.space-organizations-4-archive-item-button-two-ins,.space-organization-content-button,.space-aces-single-offer-info-button-ins,.space-units-archive-item-button,.space-organization-header-button,.space-units-3-archive-item-button1,.nabidka-cta,.space-style-2-organization-header-button) a:hover,body.sk-design .space-comments input[type=submit]:hover{background:var(--blue-d)!important;transform:translateY(-1px)}
 /* sekundárne tlačidlá: recenzia / hrať zadarmo */
 body.sk-design :is(.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins) a+a,body.sk-design :is(.space-organizations-4-archive-item-button-one-ins,.space-units-3-archive-item-button2,.space-companies-2-archive-item-button-two) a{background:#fff!important;color:var(--blue)!important;border:2px solid #c9d8f7!important;border-radius:12px!important;font-weight:700!important;font-size:15px!important;text-transform:none!important;letter-spacing:normal!important;min-height:46px;padding:9px 14px!important;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;box-shadow:none!important;line-height:1.2!important}
@@ -125,7 +125,8 @@ body.sk-design .space-offers-archive-items>.space-offers-archive-item>.space-off
 body.sk-design .space-offers-archive-item-wrap{text-align:left!important;display:flex;flex-direction:column;gap:10px;padding:20px!important;height:100%;box-sizing:border-box;border-radius:var(--r)!important;background:transparent!important}
 body.sk-design .space-offers-archive-item-wrap .related-casino-logos{order:-2;display:flex;gap:8px;margin:0!important;justify-content:flex-start}
 body.sk-design .space-offers-archive-item-wrap .related-casino-logos img{width:56px!important;height:56px!important;object-fit:contain;border-radius:14px!important;box-shadow:0 0 0 1px var(--edge);margin:0!important;background:#fff}
-body.sk-design .space-offers-archive-item-cat{order:-1;margin:0!important;text-align:left!important}
+body.sk-design .space-offers-archive-item-cat{order:-1;margin:0!important;text-align:left!important;display:flex;flex-wrap:wrap;gap:6px}
+body.sk-design .space-offers-archive-item-cat a{margin:0!important;float:none!important;display:inline-flex!important}
 body.sk-design .space-offers-archive-item-title{margin:0!important;padding:0!important;text-align:left!important}
 body.sk-design .space-offers-archive-item-title a{font-size:18px!important;line-height:1.28!important;font-weight:780!important;color:var(--ink)!important;letter-spacing:-.02em;text-decoration:none!important}
 body.sk-design .space-offers-archive-item-title a:hover{color:var(--blue)!important}
@@ -196,7 +197,7 @@ body.sk-design .space-organizations-3-archive-item-rating-box{display:inline-fle
 body.sk-design .star-rating{width:auto!important;white-space:nowrap;display:inline-flex!important;gap:1px}
 body.sk-design .star-rating .star{position:static!important;float:none!important}
 body.sk-design .space-organizations-3-archive-item-rating-box .star-rating{position:static!important;float:none!important;margin:0!important}
-body.sk-design .space-organizations-3-archive-item-rating-box span{margin-left:6px!important;font-weight:800!important;color:var(--ink)!important;font-size:15px!important}
+body.sk-design .space-organizations-3-archive-item-rating-box span{position:static!important;margin-left:2px!important;font-weight:800!important;color:var(--ink)!important;font-size:15px!important}
 body.sk-design .space-organizations-3-archive-item-rating .space-organizations-archive-item-button-notice{margin-top:6px!important;text-align:left!important}
 body.sk-design :is(.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins){display:flex!important;flex-direction:column;gap:8px;text-align:left!important}
 body.sk-design :is(.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins) a{width:100%;margin:0!important}
@@ -459,3 +460,111 @@ body.sk-design .space-sidebar-section{padding-top:4px}
  body.sk-design .space-aces-content-meta-ins{position:static}
  body.sk-design .space-title-box.featured-image{border-radius:0 0 20px 20px}
 }
+
+/* ===== v3 dolaďovanie ===== */
+/* Detail kasína – ľavá karta */
+body.sk-design .space-organization-content-button-block{background:none!important;padding:0!important;margin-top:14px!important;display:flex;flex-direction:column;gap:10px}
+body.sk-design .space-organization-content-info{box-shadow:none!important;background:#f4fbf8!important;border:1px solid #d3f2e5!important;border-radius:14px!important;padding:12px!important;font-size:13px!important;line-height:1.4!important;color:#5c6b88!important}
+body.sk-design .space-organization-content-info br{display:none}
+body.sk-design .space-organization-content-info strong{display:block;font-size:21px!important;line-height:1.2!important;color:var(--ink)!important;font-weight:830!important;letter-spacing:-.02em;margin:4px 0}
+body.sk-design .space-organization-content-button a{width:100%;min-height:50px!important}
+body.sk-design .space-organization-content-logo img{width:110px!important;height:110px!important;object-fit:contain}
+body.sk-design .space-organization-content-short-desc{font-size:14.5px!important}
+body.sk-design .space-aces-content-meta-ins .space-organization-header-button-notice{text-align:center!important}
+
+/* Filter v bočnom paneli */
+@media (min-width:1025px){body.sk-design .mobile-filter-toggle{display:none!important}}
+body.sk-design .mobile-filter-toggle :is(span,p,div){border:0!important;background:none!important;padding:0!important;margin:0!important;color:inherit!important;font:inherit!important;box-shadow:none!important}
+
+/* Komentáre – ľahšie */
+body.sk-design .space-comments-ins{padding:clamp(18px,3vw,28px)!important}
+body.sk-design .comment-respond{margin:0!important;padding:0!important}
+body.sk-design .comment-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.sk-design .comment-form>p{margin:0!important;grid-column:1/-1}
+body.sk-design .comment-form :is(.comment-form-author,.comment-form-email,.comment-form-url){grid-column:auto;max-width:none}
+body.sk-design .comment-form .form-submit input{width:auto!important;padding-inline:28px!important}
+@media (max-width:760px){body.sk-design .comment-form{grid-template-columns:1fr}}
+
+/* Pätička */
+body.sk-design .space-footer .space-organizations-4-archive-item-buttons{grid-template-columns:1fr}
+body.sk-design .space-footer .space-organizations-4-archive-item-button-two{order:-1}
+body.sk-design .space-footer .space-organizations-4-archive-item-buttons a{min-height:40px!important}
+body.sk-design .space-footer-area>p:not(:has(div)),body.sk-design .space-footer-area>:is(p,div):only-child:not(.space-shortcode-wrap){color:#b9c6e2!important}
+body.sk-design .space-footer .space-widget{margin-bottom:28px}
+body.sk-design .space-footer .space-widget:last-child{font-size:13.5px;line-height:1.55;color:#b9c6e2}
+body.sk-design .space-footer img:not(.space-news-1-item img):not([class*=logo] img){max-width:100%;height:auto}
+
+/* Homepage – Elementor sekcie */
+body.sk-design .elementor-widget-divider{display:none}
+body.sk-design .elementor-widget-image img{border-radius:20px}
+body.sk-design .elementor-widget-text-editor:not(#skx *){color:#22304f}
+body.sk-design .elementor-widget-text-editor p:not(#skx *){line-height:1.7}
+
+/* Poradie kasín */
+body.sk-design [class*=space-organizations-3-archive-item-count]{top:-10px!important;left:-10px!important}
+body.sk-design [class*=space-organizations-3-archive-item-count] span{background:var(--mint)!important;color:var(--ink)!important;box-shadow:0 0 0 3px #fff,0 4px 10px #101d401f!important;border-radius:99px!important}
+/* Súvisiace hry v detaile */
+body.sk-design .space-units-archive-item-wrap{text-align:left!important;padding:14px 16px 16px!important;display:flex;flex-direction:column;gap:6px;flex:1}
+body.sk-design .space-units-archive-item-wrap>div{padding:0!important;margin:0!important;text-align:left!important}
+body.sk-design .space-units-archive-item-short-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px!important;line-height:1.5!important}
+body.sk-design .space-units-archive-item-wrap .space-units-archive-item-button{margin-top:auto!important;padding-top:6px!important}
+body.sk-design .space-units-archive-item-img img{aspect-ratio:4/3!important}
+/* Celkové hodnotenie */
+body.sk-design .space-organization-content-rating{padding:24px!important}
+body.sk-design .space-organization-content-rating-overall label{font-size:20px!important;font-weight:800!important;color:var(--ink)!important}
+body.sk-design .space-organization-content-rating-items{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px!important;border-top:1px solid var(--edge);padding-top:16px!important}
+body.sk-design .space-organization-content-rating-item{width:auto!important;float:none!important;background:var(--paper);border-radius:12px;padding:10px 12px!important;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+body.sk-design .space-organization-content-rating-item label{font-size:14px!important;font-weight:650!important;color:var(--ink)!important;margin:0!important}
+@media (max-width:760px){body.sk-design .space-organization-content-rating-items{grid-template-columns:1fr}}
+/* Pätička tlačidlá */
+body.sk-design .space-organizations-4-archive-item-buttons>div>div{width:100%!important;padding:0!important;margin:0!important}
+/* Perex článku */
+body.sk-design .space-page-content-excerpt p{color:#33415f!important;font-size:clamp(17px,2vw,19.5px)!important;line-height:1.6!important;font-weight:450!important}
+body.sk-design .space-page-content-excerpt{border-left:4px solid var(--mint-d);padding-left:16px!important;margin-bottom:28px!important}
+body.sk-design .space-page-content-excerpt.style2{border-bottom:0!important}
+body.sk-design .space-page-content-excerpt hr,body.sk-design .space-page-content-excerpt+hr{display:none}
+
+/* Zoznam kasín – úzka karta: jeden stĺpec */
+@container (max-width:620px){
+ body.sk-design .space-organizations-3-archive-item-ins{grid-template-columns:1fr!important;gap:10px!important}
+ body.sk-design .space-organizations-3-archive-item-logo{grid-column:1!important;grid-row:1!important}
+ body.sk-design .space-organizations-3-archive-item-rating{grid-column:1!important;grid-row:2!important;align-self:start}
+ body.sk-design .space-organizations-3-archive-item-rating-ins{display:flex!important;align-items:center;gap:10px}
+ body.sk-design .space-organizations-3-archive-item-rating .space-organizations-archive-item-button-notice{display:block!important;margin:0!important}
+ body.sk-design .space-organizations-3-archive-item-terms{grid-column:1!important;grid-row:3!important}
+ body.sk-design .space-organizations-3-archive-item-button{grid-column:1!important;grid-row:4!important}
+ body.sk-design :is(.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins) a i{display:none}
+ body.sk-design :is(.space-organizations-3-archive-item-button-ins,.space-organizations-archive-item-button-ins) a{white-space:nowrap}
+}
+
+/* Pätička na mobile – kompaktné kasína */
+@media (max-width:760px){
+ body.sk-design .space-footer .space-organizations-4-archive-item-desc,body.sk-design .space-footer .space-organizations-4-archive-item [class*=notice]{display:none!important}
+ body.sk-design .space-footer .space-organizations-4-archive-items{gap:10px}
+ body.sk-design .space-footer .space-organizations-4-archive-item-ins{padding:12px!important;gap:10px}
+ body.sk-design .space-footer .space-organizations-4-archive-item-buttons{grid-template-columns:1fr 1fr}
+ body.sk-design .space-footer .space-organizations-4-archive-item-buttons a{min-height:42px!important;font-size:13.5px!important;white-space:nowrap}
+ body.sk-design .space-footer .space-news-1-items{gap:12px}
+ body.sk-design .space-footer-top{padding:30px 0 10px!important}
+}
+/* Perexy všetkých typov */
+body.sk-design [class*=content-excerpt] p,body.sk-design p[class*=content-excerpt],body.sk-design div[class*=content-excerpt]{color:#33415f!important;font-weight:450!important}
+body.sk-design [class*=content-excerpt]:not(p){font-size:clamp(17px,2vw,19.5px)!important;line-height:1.6!important}
+body.sk-design .space-offer-content-excerpt,body.sk-design [class*=-content-excerpt]:not(p):not(.space-page-content-excerpt){border-left:4px solid var(--mint-d);padding-left:16px!important}
+/* drobnosti */
+body.sk-design .space-companies-2-archive-item :is(.space-companies-2-archive-item-title,.space-companies-2-archive-item-title-box-ins,.space-companies-2-archive-item-rating){text-align:left!important;justify-content:flex-start!important}
+body.sk-design .space-archive-loop-item-img-category a{font-size:12px!important;padding:4px 9px!important;background:#fffffff0!important;color:var(--ink)!important}
+@container (max-width:620px){body.sk-design .space-organizations-3-archive-item-rating-ins{justify-content:flex-start!important;text-align:left!important}}
+/* Kalendár – bubliny s podmienkami bez pretekania */
+body.sk-design{overflow-x:clip}
+body.sk-design .kalendar-nabidka .nabidka-tooltip{position:relative}
+body.sk-design .kalendar-nabidka .tooltip-text{left:auto!important;right:-6px!important;margin-left:0!important;transform:none!important;width:min(300px,calc(100vw - 40px))!important;display:none}
+body.sk-design .kalendar-nabidka .nabidka-tooltip:is(:hover,:focus,:focus-within) .tooltip-text{display:block}
+body.sk-design .kalendar-nabidka .triangle-up{display:none!important}
+/* Kalendár – kompaktné hlavičky a tlačidlá */
+body.sk-design .kalendar .kalendar-title{display:flex!important;align-items:center;gap:12px;min-height:0!important;height:auto!important;padding:14px 20px!important;margin:28px 0 14px!important}
+body.sk-design .kalendar .kalendar-title img{width:34px!important;height:34px!important;object-fit:contain;margin:0!important}
+body.sk-design .kalendar .kalendar-title h2{margin:0!important;padding:0!important;font-size:clamp(20px,2.4vw,24px)!important;line-height:1.2!important}
+body.sk-design .kalendar .nabidka-main-cta .box-80{flex:1;order:0!important}
+body.sk-design .kalendar .nabidka-main-cta .box-20{order:1!important;flex:none}
+body.sk-design .kalendar-nabidka .nabidka-cta a{white-space:nowrap}
