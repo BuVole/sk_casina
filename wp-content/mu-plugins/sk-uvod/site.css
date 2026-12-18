@@ -990,3 +990,65 @@ body.sk-design .skr-alt-why{grid-column:1/-1;margin-top:10px;padding-top:10px;bo
 body.sk-design .skr-alt-why{display:flex;flex-direction:column;gap:6px}
 body.sk-design .skr-alt-why span{position:relative;padding-left:24px;display:block}
 body.sk-design .skr-alt-why span:before{content:"+";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:#a7f4d3;color:#101d40;font-weight:800;font-size:13px;line-height:17px;text-align:center}
+/* ===== Zoznam kasín v archívoch (software, kategórie) ===== */
+body.sk-design .space-companies-archive-items{display:flex;flex-direction:column;gap:14px}
+body.sk-design .space-organizations-8-archive-item{width:100%!important;margin:0!important;padding:0!important;float:none!important}
+body.sk-design .space-organizations-8-archive-item-ins,body.sk-design .space-organizations-8-archive-item-ins *{background-color:transparent;box-shadow:none}
+body.sk-design .space-organizations-8-archive-item-bg{display:grid!important;grid-template-columns:minmax(250px,1.15fr) 1.25fr 200px;gap:18px 26px;align-items:center;background:#fff!important;border-radius:22px;padding:18px 22px!important;box-shadow:0 0 0 1px #e3eaf4,0 2px 6px #101d4008!important;transition:box-shadow .2s}
+body.sk-design .space-organizations-8-archive-item-bg:hover{box-shadow:0 0 0 1px #cfdcf3,0 12px 28px #101d4012!important}
+body.sk-design .space-organizations-8-archive-item-bg>div{width:auto!important;float:none!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important}
+body.sk-design .space-organizations-8-archive-item-brand{display:flex!important;align-items:center;gap:14px;width:auto!important}
+body.sk-design .space-organizations-8-archive-item-brand>div{width:auto!important;float:none!important;padding:0!important;text-align:left!important}
+body.sk-design .space-organizations-8-archive-item-brand-logo img{width:64px!important;height:64px!important;border-radius:16px!important;object-fit:cover;display:block}
+body.sk-design .space-organizations-8-archive-item-brand-name-link a{font-size:17px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.25!important;text-decoration:none!important}
+body.sk-design .space-organizations-8-archive-item-stars-rating{margin-top:4px!important;padding:0!important;background:none!important;display:inline-block}
+body.sk-design .space-organizations-8-archive-item-ins-pd{padding:0!important}
+body.sk-design .space-organizations-8-archive-item-terms{font-size:13.5px!important;line-height:1.45!important;color:#5b6787!important;text-align:left!important;padding:0!important}
+body.sk-design .space-organizations-8-archive-item-terms strong{display:inline-block;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.2;margin:2px 0}
+body.sk-design .space-organizations-8-archive-item-terms br{display:none}
+body.sk-design .space-organizations-8-archive-item-terms strong{display:block}
+body.sk-design .space-organizations-8-archive-item-buttons{display:flex!important;flex-direction:column;gap:8px;width:auto!important}
+body.sk-design .space-organizations-8-archive-item-buttons>div{width:auto!important;float:none!important;padding:0!important}
+body.sk-design .space-organizations-8-archive-item-buttons-right{order:-1}
+body.sk-design .space-organizations-8-archive-item-button-two a{display:flex!important;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px!important;background:var(--blue)!important;color:#fff!important;font-weight:800!important;font-size:15px!important;text-decoration:none!important;padding:0 16px!important;box-shadow:0 6px 16px #174ed733!important;width:100%;box-sizing:border-box}
+body.sk-design .space-organizations-8-archive-item-button-two a:after{content:"→"}
+body.sk-design .space-organizations-8-archive-item-button-two a:hover{background:#0f3fb8!important}
+body.sk-design .space-organizations-8-archive-item-button-one a{font-size:13.5px!important;font-weight:700!important;color:var(--blue)!important;text-decoration:none!important;background:none!important;border:0!important;padding:0!important}
+body.sk-design .space-organizations-8-archive-item-button-notice{font-size:12px!important;color:#5b6787!important;margin-top:2px!important}
+@media (max-width:900px){body.sk-design .space-organizations-8-archive-item-bg{grid-template-columns:1fr 1fr}body.sk-design .space-organizations-8-archive-item-right{grid-column:1/-1}body.sk-design .space-organizations-8-archive-item-buttons{flex-direction:row;align-items:center;justify-content:space-between}body.sk-design .space-organizations-8-archive-item-buttons-right{flex:1;max-width:320px}}
+@media (max-width:600px){body.sk-design .space-organizations-8-archive-item-bg{grid-template-columns:1fr;padding:16px!important;gap:14px}body.sk-design .space-organizations-8-archive-item-buttons{flex-direction:column;align-items:stretch}body.sk-design .space-organizations-8-archive-item-buttons-right{max-width:none}}
+/* nadpis archívu s veľkým začiatočným písmenom */
+body.sk-design .space-archive-title-box-h1 h1::first-letter{text-transform:uppercase}
+/* ===== 404 ===== */
+body.error404.sk-design .space-page-content{background:#fff;border-radius:24px;padding:30px 32px!important;box-shadow:0 0 0 1px #e3eaf4,0 2px 6px #101d4008}
+body.error404.sk-design .space-page-content h2:not(#skx *){margin-top:0!important}
+body.sk-design .sk-404-search{display:flex;gap:10px;margin:22px 0 24px}
+body.sk-design .sk-404-search input{flex:1;min-width:0;height:50px;border-radius:14px;border:1px solid #d5dfee;padding:0 16px;font:inherit;font-size:15px;background:#f8fafd}
+body.sk-design .sk-404-search input:focus{outline:2px solid #174ed7;outline-offset:1px;background:#fff}
+body.sk-design .sk-404-search button{height:50px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:inherit;font-weight:800;padding:0 22px;cursor:pointer}
+body.sk-design .space-page-content .sk-404 ul{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+body.sk-design .space-page-content .sk-404 li{margin:0!important;padding:0!important;list-style:none!important}
+body.sk-design .space-page-content .sk-404 li::marker{content:none}
+body.sk-design .sk-404 li a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:16px;background:#f4f7fc;border:1px solid #e3eaf4;text-decoration:none!important;height:100%;box-sizing:border-box}
+body.sk-design .sk-404 li a:hover{border-color:var(--blue);background:#fff}
+body.sk-design .sk-404 li b{color:var(--ink);font-size:15.5px;font-weight:800}
+body.sk-design .sk-404 li span{color:#5b6787;font-size:13px}
+body.sk-design .space-organizations-8-archive-item-bg *{border:0!important}
+body.sk-design .space-organizations-8-archive-item-brand-logo,body.sk-design .space-organizations-8-archive-item-brand-logo-ins{padding:0!important;margin:0!important;flex:none}
+@media (max-width:900px){
+body.sk-design .space-organizations-8-archive-item-buttons{flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:18px}
+body.sk-design .space-organizations-8-archive-item-buttons-right{flex:0 0 260px!important;max-width:none}
+body.sk-design .space-organizations-8-archive-item-buttons-left{text-align:left!important}
+}
+@media (max-width:600px){
+body.sk-design .space-organizations-8-archive-item-buttons{flex-direction:column!important;align-items:stretch!important;gap:8px}
+body.sk-design .space-organizations-8-archive-item-buttons-right{flex:none!important;width:100%!important}
+body.sk-design .space-organizations-8-archive-item-buttons-left{text-align:center!important}
+body.sk-design .space-organizations-8-archive-item-brand-logo img{width:56px!important;height:56px!important}
+}
+body.sk-design .space-organizations-8-archive-item-bg>div{box-shadow:none!important}
+body.sk-design .space-organizations-8-archive-item-right{display:block!important}
+body.sk-design .space-organizations-8-archive-item-buttons{width:100%!important}
+body.sk-design .space-organizations-8-archive-item-button-two{margin:0!important}
+body.sk-design .space-organizations-8-archive-item-brand-name-link a{margin:0!important}
+body.sk-design .space-organizations-8-archive-item-brand-logo,body.sk-design .space-organizations-8-archive-item-brand-logo a{text-align:left!important;display:block}body.sk-design .space-organizations-8-archive-item-brand-logo img{margin:0!important}

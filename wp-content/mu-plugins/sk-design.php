@@ -152,3 +152,22 @@ add_action('wp_footer', static function () {
 	if (!sk_design_active() || !is_singular()) return;
 	echo "<script>document.addEventListener('click',function(e){var b=e.target.closest('.sk-demo-play');if(!b)return;var w=b.closest('.sk-demo');var f=document.createElement('iframe');f.src=w.dataset.src;f.width='100%';f.height=w.dataset.h;f.setAttribute('frameborder','0');f.setAttribute('allowfullscreen','');f.allow='fullscreen; autoplay';w.innerHTML='';w.appendChild(f);w.classList.add('is-on');});if(window.innerWidth<760)document.querySelectorAll('details.sk-toc[open]').forEach(function(d){d.removeAttribute('open')});</script>\n";
 }, 96);
+
+/** Drobnosti v pätičke: slovenský placeholder vyhľadávania v hlavičke a užitočná stránka 404. */
+add_action('wp_footer', static function () {
+	if (!sk_design_active()) return;
+	$js = "document.querySelectorAll('input[name=s]').forEach(function(i){if(/keyword/i.test(i.placeholder))i.placeholder='Zadajte hľadaný výraz…';});";
+	if (is_404()) {
+		$links = [
+			['/kalendar-free-spiny-dnes/', 'Free spiny dnes', 'Kalendár ponúk na dnešný deň'],
+			['/bonusy/', 'Bonusy', 'Aktuálne bonusy a promo kódy'],
+			['/online-kasina/', 'Online kasína', 'Kasína so slovenskou licenciou'],
+			['/novinky/', 'Novinky', 'Články a návody'],
+		];
+		$h = '<div class="sk-404"><form role="search" method="get" action="' . esc_url(home_url('/')) . '" class="sk-404-search"><input type="search" name="s" placeholder="Čo hľadáte? Napr. Tipsport, free spiny…" aria-label="Hľadať"><button type="submit">Hľadať</button></form><ul>';
+		foreach ($links as $l) $h .= '<li><a href="' . esc_url(home_url($l[0])) . '"><b>' . esc_html($l[1]) . '</b><span>' . esc_html($l[2]) . '</span></a></li>';
+		$h .= '</ul></div>';
+		$js .= "var c=document.querySelector('.error404 .space-page-content');if(c){c.insertAdjacentHTML('beforeend'," . wp_json_encode($h) . ");}";
+	}
+	echo '<script>' . $js . "</script>\n";
+}, 95);
