@@ -129,3 +129,26 @@ add_filter('the_content', static function ($html) {
 	if (!sk_design_active() || strpos($html, '<p') === false) return $html;
 	return preg_replace('~<p[^>]*>(?:\s|&nbsp;|\xC2\xA0)*</p>~u', '', $html);
 }, 99);
+
+/** Demo hry: iframe výrobcu sa načíta až po kliknutí (rýchlejšie načítanie stránky). */
+add_action('init', static function () {
+	if (!sk_design_active() || !shortcode_exists('mch_game')) return;
+	remove_shortcode('mch_game');
+	add_shortcode('mch_game', static function ($atts) {
+		$a = shortcode_atts(['iframe' => '', 'iframe_height' => '600'], $atts, 'mch_game');
+		if (!$a['iframe']) return '';
+		$src = esc_url($a['iframe']);
+		$h = max(300, (int) $a['iframe_height']);
+		$img = get_the_post_thumbnail_url(get_the_ID(), 'mercury-450-450') ?: '';
+		$title = esc_html(get_the_title());
+		return '<div class="game-iframe-wrapper sk-demo" data-src="' . $src . '" data-h="' . $h . '" style="--h:' . $h . 'px">'
+			. ($img ? '<img class="sk-demo-bg" src="' . esc_url($img) . '" alt="" loading="lazy">' : '')
+			. '<button type="button" class="sk-demo-play"><span class="sk-demo-ico" aria-hidden="true">▶</span><b>Spustiť demo ' . $title . '</b><small>Zadarmo, bez registrácie · 18+</small></button>'
+			. '<noscript><iframe src="' . $src . '" width="100%" height="' . $h . '" frameborder="0" allowfullscreen></iframe></noscript></div>';
+	});
+}, 99);
+
+add_action('wp_footer', static function () {
+	if (!sk_design_active() || !is_singular()) return;
+	echo "<script>document.addEventListener('click',function(e){var b=e.target.closest('.sk-demo-play');if(!b)return;var w=b.closest('.sk-demo');var f=document.createElement('iframe');f.src=w.dataset.src;f.width='100%';f.height=w.dataset.h;f.setAttribute('frameborder','0');f.setAttribute('allowfullscreen','');f.allow='fullscreen; autoplay';w.innerHTML='';w.appendChild(f);w.classList.add('is-on');});if(window.innerWidth<760)document.querySelectorAll('details.sk-toc[open]').forEach(function(d){d.removeAttribute('open')});</script>\n";
+}, 96);

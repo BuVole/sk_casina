@@ -890,3 +890,66 @@ body.sk-design .space-related-items .space-related-items-ins{padding-left:0!impo
 body.sk-design .space-single-offer .space-related-items .space-offers-archive-items{margin:0!important;width:100%!important}
 @media (max-width:640px){body.sk-design .space-aces-single-offer-info-button,body.sk-design .space-aces-single-offer-info-button-ins a{width:100%!important;justify-content:center}body.sk-design .space-aces-single-offer-info-code{width:100%!important}}
 body.sk-design .space-single-offer .space-related-items,body.sk-design .space-single-offer .space-comments{padding-left:15px!important;padding-right:15px!important;box-sizing:border-box}
+/* ===== Detail hry ===== */
+body.sk-design .sk-demo{position:relative;height:var(--h,600px);max-height:min(600px,72vh);display:grid;place-items:center;isolation:isolate}
+body.sk-design .sk-demo.is-on{height:auto;max-height:none;display:block}
+body.sk-design .sk-demo-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) saturate(1.2);transform:scale(1.15);opacity:.55;z-index:-1}
+body.sk-design .sk-demo:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#101d4033,#101d40e6 70%);z-index:-1}
+body.sk-design .sk-demo-play{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;cursor:pointer;font-family:inherit;padding:20px}
+body.sk-design .sk-demo-ico{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#a7f4d3;color:#101d40;font-size:28px;padding-left:5px;box-shadow:0 0 0 10px #a7f4d333;transition:transform .2s}
+body.sk-design .sk-demo-play:hover .sk-demo-ico{transform:scale(1.07)}
+body.sk-design .sk-demo-play b{font-size:19px;font-weight:800;margin-top:12px}
+body.sk-design .sk-demo-play small{font-size:13px;color:#c9d4ee}
+@media (max-width:760px){body.sk-design .sk-demo{height:min(70vh,420px)}}
+body.sk-design .space-vendors-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+body.sk-design .space-vendors-items>span{font-size:13px;color:#5b6787;margin:0!important;padding:0!important}
+body.single-unit.sk-design .space-related-items,body.single-unit.sk-design .space-comments{padding-left:15px!important;padding-right:15px!important;box-sizing:border-box}
+/* ===== Článok ===== */
+body.sk-design .space-page-content blockquote,body.sk-design .space-page-content blockquote *{font-family:inherit!important}
+body.sk-design .space-news-3-items{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}
+body.sk-design .space-news-3-item{width:auto!important;float:none!important;padding:0!important;margin:0!important}
+body.sk-design .space-news-3-item-ins{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #e3eaf4,0 2px 6px #101d4008;height:100%;padding:0!important;transition:transform .2s,box-shadow .2s}
+body.sk-design .space-news-3-item-ins:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #d5e0f0,0 10px 24px #101d4014}
+body.sk-design .space-news-3-item-img,body.sk-design .space-news-3-item-img-ins,body.sk-design .space-news-3-item-img img{border-radius:0!important}
+body.sk-design .space-news-3-item-img img{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto}
+body.sk-design .space-news-3-item-img-category{left:12px!important;bottom:auto!important;top:12px!important;display:flex;gap:6px;flex-wrap:wrap}
+body.sk-design .space-news-3-item-img-category a{background:#a7f4d3!important;color:#101d40!important;border-radius:999px!important;font-size:11.5px!important;font-weight:700!important;padding:4px 10px!important;margin:0!important;line-height:1.2!important;text-transform:none!important}
+body.sk-design .space-news-3-item-title-box{padding:16px 18px 18px!important}
+body.sk-design .space-news-3-item-title a{font-size:17px!important;line-height:1.3!important;font-weight:800!important;color:var(--ink)!important}
+body.sk-design .space-news-3-item-img-ins{height:auto!important;padding:0!important}
+body.sk-design .space-news-3-item-title-box{min-height:0!important}
+/* ===== Recenzia: transparentnosť ===== */
+body.sk-design .skr-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;background:#fff;border-radius:22px;padding:20px 22px;margin:0 0 28px;box-shadow:0 0 0 1px #e3eaf4,0 2px 6px #101d4008}
+body.sk-design .skr-score{display:grid;grid-template-columns:auto auto;align-items:baseline;justify-content:center;gap:0 4px;background:#101d40;color:#fff;border-radius:18px;padding:14px 18px 12px;min-width:112px;text-align:center}
+body.sk-design .skr-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+body.sk-design .skr-score span{font-size:15px;color:#a7f4d3;font-weight:700}
+body.sk-design .skr-score small{grid-column:1/-1;font-size:11.5px;color:#c9d4ee;margin-top:6px;font-weight:600}
+body.sk-design .space-page-content .skr-facts p:not(#skx *){margin:0 0 4px!important;font-size:14.5px!important;line-height:1.5!important;color:#3a4565}
+body.sk-design .skr-facts strong{color:var(--ink)}
+body.sk-design .skr-how{margin-top:8px}
+body.sk-design .skr-how summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--blue);list-style:none;display:inline-flex;gap:6px;align-items:center}
+body.sk-design .skr-how summary::-webkit-details-marker{display:none}
+body.sk-design .skr-how summary:after{content:"▾";font-size:12px}
+body.sk-design .skr-how[open] summary:after{content:"▴"}
+body.sk-design .space-page-content .skr-how p:not(#skx *){margin:10px 0 8px!important;font-size:14px!important}
+body.sk-design .space-page-content .skr-how ul{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 12px}
+body.sk-design .space-page-content .skr-how li{display:flex;justify-content:space-between;gap:10px;background:#f4f7fc;border-radius:10px;padding:7px 12px!important;margin:0!important;font-size:14px!important}
+body.sk-design .space-page-content .skr-how li:before{display:none!important}
+body.sk-design .skr-how li b{color:var(--ink)}
+body.sk-design .space-page-content .skr-disc:not(#skx *){grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;margin:10px 0 0!important;padding:12px 14px!important;border-radius:14px;background:#f1f5fb;font-size:13px!important;line-height:1.5!important;color:#4a5677}
+body.sk-design .skr-disc span{flex:none;width:20px;height:20px;border-radius:50%;background:#174ed7;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;font-style:italic;font-family:Georgia,serif}
+@media (max-width:560px){body.sk-design .skr-meta{grid-template-columns:1fr;padding:16px}body.sk-design .skr-score{justify-self:start;padding:10px 16px}}
+body.sk-design .skr-alts{margin:36px 0 8px}
+body.sk-design .space-page-content .skr-alts ul{list-style:none!important;margin:14px 0 10px!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+body.sk-design .space-page-content .skr-alts li{margin:0!important;padding:0!important}
+body.sk-design .space-page-content .skr-alts li:before{display:none!important}
+body.sk-design .skr-alts li a{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;gap:2px 12px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #e3eaf4;text-decoration:none!important;color:var(--ink)!important;transition:box-shadow .2s}
+body.sk-design .skr-alts li a:hover{box-shadow:0 0 0 1px var(--blue),0 8px 20px #101d4012}
+body.sk-design .skr-alts img,body.sk-design .skr-ph{grid-row:1/3;width:48px;height:48px;border-radius:12px;object-fit:cover;margin:0!important}
+body.sk-design .skr-alt-name{font-weight:800;font-size:15px;line-height:1.25}
+body.sk-design .skr-alt-score{font-size:13px;color:#4a5677;font-weight:600}
+body.sk-design .skr-alt-go{display:none}
+body.sk-design .space-page-content .skr-alts-all a{font-weight:700;color:var(--blue)!important;text-decoration:none!important}
+body.sk-design .space-page-content .skr-facts p:not(#skx *){padding:0!important}
+body.sk-design .skr-facts{display:flex;flex-direction:column;gap:2px;padding-top:4px}
+body.sk-design .space-page-content .skr-alts li:after,body.sk-design .space-page-content .skr-alts li::marker{display:none!important;content:none!important}
