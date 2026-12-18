@@ -27,5 +27,9 @@ Zálohy databázy sú len súkromne na serveri mimo webu (`../private/claude-bac
 Dizajn je zatiaľ zapnutý iba pre hostiteľa `dev.sk-casina.sk` (podmienka v `sk_design_active()`).
 Pred nasadením na produkciu treba túto podmienku upraviť.
 
+## Dizajn
+Aktuálny smer: **A – „Nočná modrá“** (tmavomodrá hlavička a úvod, mätové akcenty, biele zaoblené karty).
+Písmo Plus Jakarta Sans je uložené lokálne v `sk-uvod/fonts/` (licencia SIL OFL), bez Google Fonts.
+
 ## Farby
 Tmavomodrá `#101D40` · Primárna modrá `#174ED7` · Mätová `#A7F4D3` · Svetlé pozadie `#F1F5FB`

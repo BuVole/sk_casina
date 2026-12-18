@@ -19,6 +19,9 @@ add_action('wp', static function () {
 		$file = __DIR__ . '/sk-uvod/site.css';
 		wp_enqueue_style('sk-design', plugin_dir_url(__FILE__) . 'sk-uvod/site.css', [], filemtime($file));
 	}, 999);
+	add_action('wp_head', static function () {
+		echo '<link rel="preload" href="' . esc_url(plugin_dir_url(__FILE__) . 'sk-uvod/fonts/pjs-latin.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	}, 1);
 });
 
 /** Slovenské texty namiesto anglických reťazcov šablóny a jadra. */

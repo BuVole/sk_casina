@@ -1,5 +1,5 @@
 <?php
-/** Plugin Name: SK úvod – pracovná verzia */
+/** Plugin Name: SK úvod – pracovná verzia (dizajn A „Nočná modrá“) */
 defined('ABSPATH') || exit;
 add_action('wp', static function(){
  if (is_admin() || !is_front_page() || get_queried_object_id() !== 645 || is_feed() || is_preview()
@@ -21,9 +21,8 @@ add_action('wp', static function(){
  },1000);
  add_action('wp_enqueue_scripts',static function(){
   $base=plugin_dir_url(__FILE__).'sk-uvod/';
-  wp_enqueue_style('sk-uvod',$base.'uvod.css',[],filemtime(__DIR__.'/sk-uvod/uvod.css'));
-  wp_enqueue_script('sk-uvod',$base.'uvod.js',[],filemtime(__DIR__.'/sk-uvod/uvod.js'),true);
- },99);
+  wp_enqueue_style('sk-uvod',$base.'uvod.css',['sk-design'],filemtime(__DIR__.'/sk-uvod/uvod.css'));
+ },1000);
  add_filter('the_content',static function($html){
   if (get_the_ID()!=645 || strpos($html,'id="skx"')!==false) return $html;
   try {
@@ -34,36 +33,49 @@ add_action('wp', static function(){
    }
    [$first,$title,$calendar,$end]=$offsets;
    if (!($first<$title && $title<$calendar && $calendar<$end)) return $html;
-   $part=substr($html,$calendar,$end-$calendar);
-   $doc=new DOMDocument();
-   if (!@$doc->loadHTML('<html><head><meta charset="utf-8"></head><body>'.$part.'</body></html>',LIBXML_NONET))return $html;
-   $xp=new DOMXPath($doc);
-   $cards=$xp->query('//div[contains(concat(" ",@class," ")," kalendar-nabidka ")]');
-   $out='';
-   foreach($cards as $card){
-    $get=static function($path)use($xp,$card){return $xp->query($path,$card)->item(0);};
-    $name=$get('.//p[contains(@class,"hlavni-nabidka") and not(contains(@class,"popis"))]');
-    $desc=$get('.//p[contains(@class,"hlavni-nabidka-popis")]');
-    $cta=$get('.//div[contains(@class,"nabidka-cta")]//a');
-    $info=$get('.//div[contains(@class,"nabidka-tooltip-box")]//span[contains(@class,"tooltip-text")]');
-    $img=$get('.//div[contains(@class,"nabidka-logo")]//img');
-    $date=$get('.//div[contains(@class,"nabidka-date-shortcode")]');
-    if(!$name||!$desc||!$cta||$get('.//*[contains(@class,"promocode")]'))return $html;
-    $out.='<article><div class="skx-head">';
-    if($img)$out.='<img width="58" height="58" alt="" src="'.esc_url($img->getAttribute('src')).'">';
-    $out.='<div><div class="meta">'.esc_html(trim(preg_replace('/\s+/u',' ',$date?$date->textContent:''))).'</div><h3>'.esc_html(trim($name->textContent)).'</h3></div></div>';
-    $out.='<div class="skx-desc">'.wp_kses_post($doc->saveHTML($desc)).'</div><div class="skx-tags">';
-    $tags=[]; foreach($xp->query('.//ul[contains(@class,"nabidka-tagy")]//li',$card) as $li)$tags[]=trim($li->textContent);
-    if($get('.//*[contains(@class,"top-nabidka")]'))array_unshift($tags,'TOP');
-    foreach(array_unique($tags) as $tag)$out.='<span class="chip">'.esc_html($tag).'</span>';
-    $out.='</div><div class="skx-end">';
-    if($info && trim($info->textContent)!=='')$out.='<details><summary>Podmienky</summary>'.str_replace('tooltip-text','skx-info',wp_kses_post($doc->saveHTML($info))).'</details>';
-    $out.='<a class="cta" rel="sponsored nofollow" href="'.esc_url($cta->getAttribute('href')).'">'.esc_html(trim($cta->textContent)).' →</a></div></article>';
+   $rows=''; $n=0;
+   $q=new WP_Query(['post_type'=>'casino-kalendar','post_status'=>'publish','posts_per_page'=>4,'no_found_rows'=>true,
+    'meta_key'=>'top_kalendar','orderby'=>['meta_value'=>'DESC','date'=>'DESC']]);
+   foreach($q->posts as $p){
+    $rel=function_exists('get_field')?get_field('kalendar_kasino',$p->ID):null;
+    $cid=(is_array($rel)&&!empty($rel[0]->ID))?$rel[0]->ID:0;
+    $url=function_exists('get_field')?(string)get_field('kalendar_url',$p->ID):'';
+    if($url===''&&$cid)$url=(string)get_post_meta($cid,'casino_external_link',true);
+    if($url==='')continue;
+    $logo=$cid?get_the_post_thumbnail_url($cid,'mercury-100-100'):'';
+    $top=function_exists('get_field')&&get_field('top_kalendar',$p->ID);
+    $text=trim(preg_replace('/\s+/u',' ',wp_strip_all_tags(get_the_excerpt($p))));
+    $text=preg_replace('/(?<![\p{L}\p{N}_\/.:&])#([^\s]+)/u','promo kód $1',$text);
+    if(mb_strlen($text)>90)$text=rtrim(mb_substr($text,0,88)).'…';
+    $rows.='<li class="skx-row">';
+    $rows.=$logo?'<img width="48" height="48" loading="lazy" alt="" src="'.esc_url($logo).'">':'<span class="skx-logo" aria-hidden="true"></span>';
+    $rows.='<div class="skx-row-txt"><h3>'.esc_html(html_entity_decode(get_the_title($p),ENT_QUOTES,'UTF-8')).($top?' <span class="skx-top">TOP</span>':'').'</h3>';
+    $rows.='<p>'.esc_html($text).'</p></div>';
+    $rows.='<a class="skx-get" rel="sponsored nofollow" href="'.esc_url($url).'">Získať</a></li>';
+    if(++$n>=4)break;
    }
-   $out=$out?:'<p>Výber ponúk sa pripravuje. Pozri si celý kalendár.</p>';
-   $intro='<section id="skx" lang="sk"><div class="skx-wrap"><div class="skx-flex"><h1>Slovenské online kasína</h1><span class="age">18+</span></div><p class="skx-sub">Recenzie a dnešné ponuky</p><div class="shortcuts"><a href="/kalendar-free-spiny-dnes/"><span data-caption="Free spiny, súťaže a bonusy na jednom mieste.">Kalendár</span><i aria-hidden="true" class="art" style="--pos:0% 0%"></i></a><a href="/online-kasina/"><span data-caption="Prehľad online kasín a ich recenzií.">Porovnať</span><i aria-hidden="true" class="art" style="--pos:50% 0%"></i></a><a href="/wagering-pretocenie-bonusu/"><span data-caption="Ako čítať pravidlá bonusov a výberov.">Príručky</span><i aria-hidden="true" class="art" style="--pos:100% 0%"></i></a></div><div class="controls" hidden><button type="button" aria-label="Predchádzajúci snímok">←</button><output aria-live="polite"></output><button type="button" aria-label="Ďalší snímok">→</button></div><div class="skx-flex"><h2>Dnešné ponuky</h2><a href="/kalendar-free-spiny-dnes/">Celý kalendár →</a></div><div class="skx-grid">'.$out.'</div></div></section>';
+   $rows=$rows?:'<li class="skx-empty">Ponuky na dnes pripravujeme. Pozri celý kalendár.</li>';
+   $date=wp_date('j. F');
+   $intro='<section id="skx" lang="sk"><div class="skx-in">'
+    .'<div class="skx-copy">'
+    .'<p class="skx-badge">Aktualizované denne o 9:00 · 18+</p>'
+    .'<h1>Slovenské online kasína <span>a dnešné free spiny</span></h1>'
+    .'<p class="skx-lead">Každý deň prechádzame licencované slovenské kasína a vyberáme free spiny, bonusy a súťaže na jednom mieste.</p>'
+    .'<div class="skx-cta"><a class="skx-btn" href="/kalendar-free-spiny-dnes/">Pozrieť kalendár ponúk</a><a class="skx-btn skx-ghost" href="/online-kasina/">Porovnať kasína</a></div>'
+    .'</div>'
+    .'<div class="skx-card"><div class="skx-card-h"><h2>Kalendár · '.esc_html($date).'</h2><a href="/kalendar-free-spiny-dnes/">Celý kalendár →</a></div>'
+    .'<ul class="skx-list">'.$rows.'</ul></div>'
+    .'</div></section>';
    return substr($html,0,$first).$intro.substr($html,$end);
   }catch(Throwable $e){return $html;}
  },999);
+ // Rozcestník pred pätičkou
+ add_filter('the_content',static function($html){
+  if (get_the_ID()!=645 || strpos($html,'id="skx"')===false || strpos($html,'id="skx-more"')!==false) return $html;
+  return $html.'<section id="skx-more" lang="sk"><div class="skx-tiles">'
+   .'<a class="skx-tile skx-t1" href="/automaty-zadarmo/"><span>Hry zadarmo</span><strong>Automaty bez registrácie</strong><em>Frutiki Tribe, Joker 27 Plus, Happy Nuts a ďalšie.</em></a>'
+   .'<a class="skx-tile skx-t2" href="/wagering-pretocenie-bonusu/"><span>Príručka</span><strong>Ako funguje pretočenie bonusu</strong><em>Wagering vysvetlený za 5 minút.</em></a>'
+   .'<a class="skx-tile skx-t3" href="/novinky/"><span>Novinky</span><strong>Čo je nové na slovenskom trhu</strong><em>Zákony, výbery, dane a nové kasína.</em></a>'
+   .'</div></section>';
+ },1001);
 });
-
