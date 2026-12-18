@@ -39,3 +39,4 @@ sk-design,must-use,
 2026-12-18,alternativy-popis,Alternatívy v recenzii: krátke dôvody oproti čítanému kasínu z údajov webu, vlastný text cez meta pole sk_alt_pitch
 2026-12-18,archivy-404,Zoznamy kasín v archívoch (software, kategórie) v štýle A, stránka 404 s vyhľadávaním a rozcestníkom, slovenský placeholder vyhľadávania
 2026-12-18,plavajuca-lista,Plávajúca lišta na detaile kasína v štýle A (jednotné číslo hodnotenia, názov bez recenzia), tlačidlo hore nad lištou
+2026-12-18,lista-bonus,Plávajúca lišta na detaile kasína zobrazuje bonus kasína (z casino_terms_desc)

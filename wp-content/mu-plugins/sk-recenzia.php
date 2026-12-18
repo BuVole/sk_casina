@@ -200,6 +200,16 @@ add_action('template_redirect', static function () {
 		// Plávajúca lišta: rovnaké číslo hodnotenia ako v recenzii a názov kasína bez slova „recenzia“.
 		$out = preg_replace('~(space-organization-float-bar-rating.*?<span>)\s*<i class="fas fa-star"></i>\s*[\d.,]+/5~s', '${1}' . sk_review_num($d['overall']) . ' / 5', $out, 1);
 		$out = preg_replace('~(space-organization-float-bar-title-wrap[^>]*>)\s*[^<]*~', '${1}' . esc_html($d['name']), $out, 1);
+		// Plávajúca lišta: bonus kasína (z poľa „casino_terms_desc“, rovnaký text ako v karte kasína).
+		$terms = (string) get_post_meta($id, 'casino_terms_desc', true);
+		if ($terms !== '') {
+			$main = preg_match('~<strong[^>]*>(.*?)</strong>~is', $terms, $mm) ? trim(wp_strip_all_tags($mm[1])) : '';
+			$rest = $main !== '' ? trim(wp_strip_all_tags(preg_replace('~^.*?</strong>~is', '', $terms))) : '';
+			if ($main === '') $main = trim(wp_strip_all_tags($terms));
+			$rest = trim(preg_replace('/\s+/u', ' ', $rest));
+			$bonus = '<div class="skfb-bonus"><small>Bonus</small><b>' . esc_html($main) . '</b>' . ($rest !== '' ? '<span>' . esc_html($rest) . '</span>' : '') . '</div>';
+			$out = preg_replace('~<div class="space-organization-float-bar-button ~', $bonus . '$0', $out, 1);
+		}
 		$home = home_url('/');
 		$site = html_entity_decode(get_bloginfo('name'), ENT_QUOTES, 'UTF-8');
 		$item = ['@type' => 'Organization', 'name' => $d['name']];
