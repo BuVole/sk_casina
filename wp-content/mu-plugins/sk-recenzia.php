@@ -197,6 +197,9 @@ add_action('template_redirect', static function () {
 		$out = preg_replace('~<script type="application/ld\+json">\s*\{\s*"@context":\s*"http://schema\.org/",\s*"@type":\s*"Review".*?</script>~s', '', $out);
 		$d = sk_review_data($id);
 		if ($d['overall'] <= 0) return $out;
+		// Plávajúca lišta: rovnaké číslo hodnotenia ako v recenzii a názov kasína bez slova „recenzia“.
+		$out = preg_replace('~(space-organization-float-bar-rating.*?<span>)\s*<i class="fas fa-star"></i>\s*[\d.,]+/5~s', '${1}' . sk_review_num($d['overall']) . ' / 5', $out, 1);
+		$out = preg_replace('~(space-organization-float-bar-title-wrap[^>]*>)\s*[^<]*~', '${1}' . esc_html($d['name']), $out, 1);
 		$home = home_url('/');
 		$site = html_entity_decode(get_bloginfo('name'), ENT_QUOTES, 'UTF-8');
 		$item = ['@type' => 'Organization', 'name' => $d['name']];

@@ -1052,3 +1052,41 @@ body.sk-design .space-organizations-8-archive-item-buttons{width:100%!important}
 body.sk-design .space-organizations-8-archive-item-button-two{margin:0!important}
 body.sk-design .space-organizations-8-archive-item-brand-name-link a{margin:0!important}
 body.sk-design .space-organizations-8-archive-item-brand-logo,body.sk-design .space-organizations-8-archive-item-brand-logo a{text-align:left!important;display:block}body.sk-design .space-organizations-8-archive-item-brand-logo img{margin:0!important}
+/* ===== Plávajúca lišta na detaile kasína ===== */
+body.sk-design .space-organization-float-bar-bg{background:#101d40f2!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -10px 30px #101d402e!important;border-top:1px solid #ffffff1a;padding:10px 0!important}
+body.sk-design .space-organization-float-bar-bg-ins{padding-top:0!important;padding-bottom:0!important}
+body.sk-design .space-organization-float-bar{display:flex!important;align-items:center;gap:16px;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;height:auto!important}
+body.sk-design .space-organization-float-bar-data{flex:1;min-width:0;width:auto!important;padding:0!important;background:none!important}
+body.sk-design .space-organization-float-bar-data-ins{display:flex!important;align-items:center;gap:14px;padding:0!important}
+body.sk-design .space-organization-float-bar-logo,body.sk-design .space-organization-float-bar-logo-img{flex:none;width:auto!important;padding:0!important;margin:0!important;background:none!important}
+body.sk-design .space-organization-float-bar-logo img{width:48px!important;height:48px!important;border-radius:12px!important;display:block;object-fit:cover}
+body.sk-design .space-organization-float-bar-title{min-width:0;width:auto!important;padding:0!important;margin:0!important}
+body.sk-design .space-organization-float-bar-title-wrap{color:#fff!important;font-size:17px!important;font-weight:800!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0!important}
+body.sk-design .space-organization-float-bar-rating{display:flex!important;align-items:center;gap:8px;margin-top:3px!important;padding:0!important}
+body.sk-design .space-organization-float-bar-rating span{color:#a7f4d3!important;font-weight:800;font-size:14px!important}
+body.sk-design .space-organization-float-bar-rating span i{display:none}
+body.sk-design .space-organization-float-bar-button{flex:none;width:auto!important;padding:0!important;background:none!important}
+body.sk-design .space-organization-float-bar-button *{background:none;padding:0;margin:0}
+body.sk-design .space-organization-float-bar-button-wrap a{display:inline-flex!important;align-items:center;gap:8px;height:48px;padding:0 26px!important;border-radius:14px!important;background:#a7f4d3!important;color:#101d40!important;font-weight:800!important;font-size:16px!important;text-decoration:none!important;box-shadow:0 6px 18px #a7f4d333!important;white-space:nowrap}
+body.sk-design .space-organization-float-bar-button-wrap a:after{content:"→"}
+body.sk-design .space-organization-float-bar-button-wrap a:hover{background:#c4f9e3!important}
+body.sk-design:has(.space-organization-float-bar-bg) .space-to-top{bottom:96px!important}
+@media (max-width:640px){
+body.sk-design .space-organization-float-bar-bg{padding:8px 0!important}
+body.sk-design .space-organization-float-bar{gap:10px}
+body.sk-design .space-organization-float-bar-data-ins{gap:10px}
+body.sk-design .space-organization-float-bar-logo img{width:40px!important;height:40px!important;border-radius:10px!important}
+body.sk-design .space-organization-float-bar-title-wrap{font-size:15px!important}
+body.sk-design .space-organization-float-bar-rating .star-rating{display:none!important}
+body.sk-design .space-organization-float-bar-rating span{font-size:13px!important}
+body.sk-design .space-organization-float-bar-button-wrap a{height:42px;padding:0 16px!important;font-size:15px!important}
+body.sk-design:has(.space-organization-float-bar-bg) .space-to-top{bottom:80px!important}
+}
+body.sk-design .space-organization-float-bar-bg{background:#101d40!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.sk-design .space-organization-float-bar-bg *::before,body.sk-design .space-organization-float-bar-bg-ins::after{background:none!important}
+body.sk-design #scrolltop{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e3eaf4,0 6px 16px #101d401f;display:grid!important;place-items:center;color:#174ed7!important}
+body.sk-design #scrolltop i{font-size:22px!important;color:#174ed7!important;line-height:1}
+body.sk-design:has(.space-organization-float-bar-bg.show) #scrolltop{bottom:96px!important}
+@media (max-width:640px){body.sk-design:has(.space-organization-float-bar-bg.show) #scrolltop{bottom:78px!important}body.sk-design #scrolltop{width:40px;height:40px}}
+body.sk-design #scrolltop{border-radius:50%!important;padding:0!important}
+body.sk-design .space-aces-content-meta-ins h1{font-weight:800!important;letter-spacing:-.02em}
