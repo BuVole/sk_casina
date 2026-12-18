@@ -204,3 +204,14 @@ add_action('init', static function () {
 	$orig = $shortcode_tags['kalendar_banner'];
 	$shortcode_tags['kalendar_banner'] = static fn($a = [], $c = null, $t = '') => sk_lazy_aff((string) call_user_func($orig, $a, $c, $t));
 }, 100);
+
+/** Ikony: namiesto celého Font Awesome (≈170 kB písiem a CSS) iba podmnožina použitých ikon (≈8 kB). */
+add_action('wp_enqueue_scripts', static function () {
+	if (!sk_design_active()) return;
+	foreach (['fontawesome', 'font-awesome', 'font-awesome-5-all', 'font-awesome-4-shim'] as $h) {
+		wp_dequeue_style($h);
+		wp_deregister_style($h);
+	}
+	$f = WPMU_PLUGIN_DIR . '/sk-uvod/icons.css';
+	wp_enqueue_style('sk-icons', WPMU_PLUGIN_URL . '/sk-uvod/icons.css', [], file_exists($f) ? (string) filemtime($f) : null);
+}, 1001);

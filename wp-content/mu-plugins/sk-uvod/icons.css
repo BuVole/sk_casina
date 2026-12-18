@@ -1,0 +1,83 @@
+/* SK: odľahčené ikony – podmnožina Font Awesome 5 Free (CC BY 4.0 / SIL OFL 1.1), iba ikony použité na webe. */
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:900;font-display:block;src:url(fonts/sk-fa-solid-900.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:400;font-display:block;src:url(fonts/sk-fa-regular-400.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 5 Brands";font-style:normal;font-weight:400;font-display:block;src:url(fonts/sk-fa-brands-400.woff2) format("woff2")}
+.fa,.fas,.far,.fab{-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;display:inline-block;font-style:normal;font-variant:normal;text-rendering:auto;line-height:1}
+.fa,.fas{font-family:"Font Awesome 5 Free";font-weight:900}
+.far{font-family:"Font Awesome 5 Free";font-weight:400}
+.fab{font-family:"Font Awesome 5 Brands";font-weight:400}
+.fa-angle-down:before{content:"\f107"}
+.fa-angle-left:before{content:"\f104"}
+.fa-angle-right:before{content:"\f105"}
+.fa-angle-up:before{content:"\f106"}
+.fa-arrow-alt-circle-right:before{content:"\f35a"}
+.fa-arrow-alt-circle-up:before{content:"\f35b"}
+.fa-arrow-left:before{content:"\f060"}
+.fa-arrow-right:before{content:"\f061"}
+.fa-arrow-up:before{content:"\f062"}
+.fa-bars:before{content:"\f0c9"}
+.fa-bolt:before{content:"\f0e7"}
+.fa-building:before{content:"\f1ad"}
+.fa-calendar-alt:before{content:"\f073"}
+.fa-camera:before{content:"\f030"}
+.fa-caret-down:before{content:"\f0d7"}
+.fa-caret-right:before{content:"\f0da"}
+.fa-caret-up:before{content:"\f0d8"}
+.fa-check:before{content:"\f00c"}
+.fa-check-circle:before{content:"\f058"}
+.fa-chevron-down:before{content:"\f078"}
+.fa-chevron-left:before{content:"\f053"}
+.fa-chevron-right:before{content:"\f054"}
+.fa-chevron-up:before{content:"\f077"}
+.fa-clock:before{content:"\f017"}
+.fa-coffee:before{content:"\f0f4"}
+.fa-coins:before{content:"\f51e"}
+.fa-comment:before{content:"\f075"}
+.fa-copy:before{content:"\f0c5"}
+.fa-credit-card:before{content:"\f09d"}
+.fa-desktop:before{content:"\f108"}
+.fa-dice:before{content:"\f522"}
+.fa-dollar-sign:before{content:"\f155"}
+.fa-envelope:before{content:"\f0e0"}
+.fa-exclamation-circle:before{content:"\f06a"}
+.fa-external-link-alt:before{content:"\f35d"}
+.fa-eye:before{content:"\f06e"}
+.fa-facebook:before{content:"\f09a"}
+.fa-file-alt:before{content:"\f15c"}
+.fa-fire:before{content:"\f06d"}
+.fa-flag:before{content:"\f024"}
+.fa-gift:before{content:"\f06b"}
+.fa-glass-cheers:before{content:"\f79f"}
+.fa-globe:before{content:"\f0ac"}
+.fa-heart:before{content:"\f004"}
+.fa-home:before{content:"\f015"}
+.fa-info-circle:before{content:"\f05a"}
+.fa-instagram:before{content:"\f16d"}
+.fa-linkedin-in:before{content:"\f0e1"}
+.fa-lock:before{content:"\f023"}
+.fa-minus:before{content:"\f068"}
+.fa-mobile-alt:before{content:"\f3cd"}
+.fa-paperclip:before{content:"\f0c6"}
+.fa-phone:before{content:"\f095"}
+.fa-play:before{content:"\f04b"}
+.fa-plus:before{content:"\f067"}
+.fa-puzzle-piece:before{content:"\f12e"}
+.fa-quote-left:before{content:"\f10d"}
+.fa-reddit-alien:before{content:"\f281"}
+.fa-search:before{content:"\f002"}
+.fa-shield-alt:before{content:"\f3ed"}
+.fa-sort-down:before{content:"\f0dd"}
+.fa-sort-up:before{content:"\f0de"}
+.fa-star:before{content:"\f005"}
+.fa-star-half:before{content:"\f089"}
+.fa-star-half-alt:before{content:"\f5c0"}
+.fa-tag:before{content:"\f02b"}
+.fa-tags:before{content:"\f02c"}
+.fa-thumbs-down:before{content:"\f165"}
+.fa-thumbs-up:before{content:"\f164"}
+.fa-times:before{content:"\f00d"}
+.fa-times-circle:before{content:"\f057"}
+.fa-trophy:before{content:"\f091"}
+.fa-user:before{content:"\f007"}
+.fa-wallet:before{content:"\f555"}
+.fa-youtube:before{content:"\f167"}
