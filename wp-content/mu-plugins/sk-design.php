@@ -171,3 +171,36 @@ add_action('wp_footer', static function () {
 	}
 	echo '<script>' . $js . "</script>\n";
 }, 95);
+
+/** Rýchlosť: písma Roboto (Google) a Poppins sa v novom dizajne nepoužívajú – nenačítavať ich. */
+add_action('wp_enqueue_scripts', static function () {
+	if (!sk_design_active()) return;
+	foreach (['mercury-googlefonts', 'elementor-gf-local-poppins', 'elementor-gf-local-roboto'] as $h) {
+		wp_dequeue_style($h);
+		wp_deregister_style($h);
+	}
+}, 1000);
+add_filter('wp_resource_hints', static function ($urls, $type) {
+	if (!sk_design_active() || $type !== 'dns-prefetch') return $urls;
+	return array_values(array_filter($urls, static fn($u) => strpos(is_array($u) ? ($u['href'] ?? '') : $u, 'fonts.googleapis') === false));
+}, 10, 2);
+
+/** Bannery (widget v pätičke, [kalendar_banner]): obrázky načítať lenivo, partnerské odkazy označiť rel="sponsored nofollow". */
+function sk_lazy_aff(string $html): string {
+	if (stripos($html, '<img') === false && stripos($html, 'href=') === false) return $html;
+	$html = preg_replace('~<img(?![^>]*\sloading=)~i', '<img loading="lazy"', $html);
+	$home = wp_parse_url(home_url(), PHP_URL_HOST);
+	return preg_replace_callback('~<a\s([^>]*href="(https?://[^"]+)"[^>]*)>~i', static function ($m) use ($home) {
+		$host = wp_parse_url(html_entity_decode($m[2]), PHP_URL_HOST);
+		$go = strpos((string) wp_parse_url(html_entity_decode($m[2]), PHP_URL_PATH), '/go/') === 0;
+		if (!$host || ($host === $home && !$go) || stripos($m[1], 'rel=') !== false) return $m[0];
+		return '<a ' . $m[1] . ' rel="sponsored nofollow">';
+	}, $html);
+}
+add_filter('widget_block_content', static fn($h) => sk_design_active() ? sk_lazy_aff((string) $h) : $h, 20);
+add_action('init', static function () {
+	global $shortcode_tags;
+	if (!sk_design_active() || empty($shortcode_tags['kalendar_banner'])) return;
+	$orig = $shortcode_tags['kalendar_banner'];
+	$shortcode_tags['kalendar_banner'] = static fn($a = [], $c = null, $t = '') => sk_lazy_aff((string) call_user_func($orig, $a, $c, $t));
+}, 100);
