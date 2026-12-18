@@ -1,13 +1,119 @@
 <?php
 /** Plugin Name: SK – spoločný dizajn */
 defined('ABSPATH') || exit;
-add_action('wp', static function(){
- if (is_admin() || is_feed() || is_preview() || is_embed()
-  || ($_SERVER['HTTP_HOST'] ?? '') !== 'dev.sk-casina.sk'
-  || home_url('/') !== 'https://dev.sk-casina.sk/'
-  || isset($_GET['sk_original']) || isset($_GET['elementor-preview'])) return;
- add_filter('body_class',static function($classes){ $classes[]='sk-design'; return $classes; });
- add_action('wp_enqueue_scripts',static function(){
-  wp_enqueue_style('sk-design',plugin_dir_url(__FILE__).'sk-uvod/site.css',[],filemtime(__DIR__.'/sk-uvod/site.css'));
- },999);
+
+/** Beží iba na dev.sk-casina.sk, mimo administrácie a bez ?sk_original. */
+function sk_design_active(): bool {
+	static $on = null;
+	if ($on !== null) return $on;
+	return $on = !(is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)
+		|| ($_SERVER['HTTP_HOST'] ?? '') !== 'dev.sk-casina.sk'
+		|| home_url('/') !== 'https://dev.sk-casina.sk/'
+		|| isset($_GET['sk_original']) || isset($_GET['elementor-preview']));
+}
+
+add_action('wp', static function () {
+	if (!sk_design_active() || is_feed() || is_preview() || is_embed()) return;
+	add_filter('body_class', static function ($classes) { $classes[] = 'sk-design'; return $classes; });
+	add_action('wp_enqueue_scripts', static function () {
+		$file = __DIR__ . '/sk-uvod/site.css';
+		wp_enqueue_style('sk-design', plugin_dir_url(__FILE__) . 'sk-uvod/site.css', [], filemtime($file));
+	}, 999);
 });
+
+/** Slovenské texty namiesto anglických reťazcov šablóny a jadra. */
+add_filter('gettext', static function ($translation, $text, $domain) {
+	if (!sk_design_active()) return $translation;
+	static $map = [
+		'More '        => 'Ďalšie ',
+		'T&Cs Apply'   => 'Platia podmienky',
+		'Read more'    => 'Čítať ďalej',
+		'Read More'    => 'Čítať ďalej',
+		'Comment'      => 'Komentár',
+		'Name'         => 'Meno',
+		'Email'        => 'E-mail',
+		'Website'      => 'Web',
+		'Post Comment' => 'Pridať komentár',
+		'Save my name, email, and website in this browser for the next time I comment.' => 'Uložiť meno, e-mail a web v tomto prehliadači pre ďalší komentár.',
+		'Search ...'   => 'Hľadať…',
+		'Search'       => 'Hľadať',
+		'Nothing found' => 'Nič sa nenašlo',
+		'Comment*'     => 'Váš komentár*',
+		'Name*'        => 'Meno*',
+		'Email*'       => 'E-mail*',
+		'by'           => 'od',
+		'All'          => 'Všetko',
+		'Enter keyword...' => 'Zadajte hľadaný výraz…',
+		'Search results for: %s' => 'Výsledky hľadania: %s',
+		'Error 404'    => 'Chyba 404',
+		'Page not Found' => 'Stránka sa nenašla',
+		'Nothing found.' => 'Nič sa nenašlo.',
+		'Nothing found. Please try another search query.' => 'Nič sa nenašlo. Skúste iný hľadaný výraz.',
+		'Go back to home page' => 'Späť na úvodnú stránku',
+		'Enter keyword…'   => 'Zadajte hľadaný výraz…',
+	];
+	if ($translation === $text && isset($map[$text])) return $map[$text];
+	return $translation;
+}, 20, 3);
+
+add_filter('gettext_with_context', static function ($translation, $text, $context, $domain) {
+	if (sk_design_active() && $text === '%s ago' && $translation === $text) return 'pred %s';
+	return $translation;
+}, 20, 4);
+
+/** „pred 2 týždne“ → „pred 2 týždňami“ (inštrumentál). */
+add_filter('human_time_diff', static function ($since) {
+	if (!sk_design_active() || !did_action('wp_head')) return $since;
+	static $forms = [
+		'sekundy' => 'sekundami', 'sekúnd' => 'sekundami', 'sekunda' => 'sekundou',
+		'minúty' => 'minútami', 'minút' => 'minútami', 'minúta' => 'minútou',
+		'hodiny' => 'hodinami', 'hodín' => 'hodinami', 'hodina' => 'hodinou',
+		'dni' => 'dňami', 'dní' => 'dňami', 'deň' => 'dňom',
+		'týždne' => 'týždňami', 'týždňov' => 'týždňami', 'týždeň' => 'týždňom',
+		'mesiace' => 'mesiacmi', 'mesiacov' => 'mesiacmi', 'mesiac' => 'mesiacom',
+		'roky' => 'rokmi', 'rokov' => 'rokmi', 'rok' => 'rokom',
+	];
+	return preg_replace_callback('/\p{L}+$/u', static fn($m) => $forms[$m[0]] ?? $m[0], trim($since));
+}, 20);
+
+/** [toc] – obsah článku z nadpisov H2. */
+add_shortcode('toc', static function () { return '<!--sk-toc-->'; });
+add_filter('the_content', static function ($html) {
+	if (!sk_design_active() || strpos($html, '<!--sk-toc-->') === false) return $html;
+	$items = [];
+	$used = [];
+	$html = preg_replace_callback('~<h2(\s[^>]*)?>(.*?)</h2>~is', static function ($m) use (&$items, &$used) {
+		$attrs = $m[1] ?? '';
+		$label = trim(wp_strip_all_tags($m[2]));
+		if ($label === '' || strpos($attrs, 'skx') !== false) return $m[0];
+		if (preg_match('~\sid=["\']([^"\']+)~', $attrs, $id)) {
+			$slug = $id[1];
+		} else {
+			$slug = sanitize_title($label) ?: 'sekcia';
+			$base = $slug; $n = 2;
+			while (isset($used[$slug])) $slug = $base . '-' . $n++;
+			$attrs .= ' id="' . esc_attr($slug) . '"';
+		}
+		$used[$slug] = true;
+		$items[] = '<li><a href="#' . esc_attr($slug) . '">' . esc_html($label) . '</a></li>';
+		return '<h2' . $attrs . '>' . $m[2] . '</h2>';
+	}, $html);
+	$toc = count($items) > 1
+		? '<details class="sk-toc" open><summary>Obsah článku</summary><ol>' . implode('', $items) . '</ol></details>'
+		: '';
+	return str_replace(['<p><!--sk-toc--></p>', '<!--sk-toc-->'], $toc, $html);
+}, 12);
+
+/** Krátke popisy z ACES: vyváž neuzavreté HTML značky, aby nerozbili mriežku kariet. */
+add_filter('get_post_metadata', static function ($value, $post_id, $key, $single) {
+	static $keys = ['bonus_short_desc' => 1, 'casino_short_desc' => 1, 'game_short_desc' => 1, 'offer_short_desc' => 1];
+	static $busy = false;
+	if ($busy || !isset($keys[$key]) || is_admin()) return $value;
+	$busy = true;
+	$raw = get_post_meta($post_id, $key, $single);
+	$busy = false;
+	if (is_string($raw) && $raw !== '' && strpos($raw, '<') !== false) {
+		$raw = force_balance_tags($raw);
+	}
+	return $single ? [$raw] : $raw;
+}, 10, 4);
