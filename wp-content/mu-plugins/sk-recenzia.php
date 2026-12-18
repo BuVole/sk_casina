@@ -81,6 +81,51 @@ function sk_review_test_tag(): string {
 	return SK_REVIEW_AUTHOR['test'] ? ' <em class="skr-test">test</em>' : '';
 }
 
+function sk_review_terms(int $id, string $tax): array {
+	$t = get_the_terms($id, $tax);
+	return is_array($t) ? wp_list_pluck($t, 'name') : [];
+}
+
+function sk_review_list(array $a, int $max = 2): string {
+	$a = array_slice(array_values($a), 0, $max);
+	$map = ['Platobná karta' => 'platobnú kartu', 'Na prevádzke' => 'pobočku', 'Bankový prevod' => 'bankový prevod', 'Stávková kancelária' => 'stávková kancelária',
+		'Casino turnaje' => 'turnaje', 'Progresívne jackpoty' => 'progresívne jackpoty', 'Lotérie' => 'lotérie', 'Žreby' => 'žreby', 'Automaty' => 'automaty', 'Ruleta' => 'ruleta', 'Blackjack' => 'blackjack'];
+	$a = array_map(static fn($x) => $map[$x] ?? $x, $a);
+	return count($a) > 1 ? implode(', ', array_slice($a, 0, -1)) . ' a ' . end($a) : ($a[0] ?? '');
+}
+
+/**
+ * Krátky popis alternatívy oproti práve čítanému kasínu – iba z údajov na webe (hodnotenia, výrobcovia,
+ * platby, ponuka). Vlastný text redakcie má prednosť: meta pole „sk_alt_pitch“ pri kasíne.
+ */
+function sk_review_pitch(int $cur, int $alt): string {
+	$own = trim((string) get_post_meta($alt, 'sk_alt_pitch', true));
+	if ($own !== '') return $own;
+	$out = []; $feat = [];
+	$better = ['casino_rating_bonus' => 'výhodnejšie bonusy', 'casino_rating_customer' => 'lepšia zákaznícka podpora', 'casino_rating_games' => 'silnejšia ponuka hier', 'casino_rating_trust' => 'vyššia dôvera a férovosť'];
+	foreach ($better as $k => $txt) {
+		$a = (float) get_post_meta($alt, $k, true); $c = (float) get_post_meta($cur, $k, true);
+		if ($a > $c) $out[] = $txt . ' (' . sk_review_num($a) . '/5)';
+	}
+	$prod = array_diff(sk_review_terms($alt, 'withdrawal-limit'), sk_review_terms($cur, 'withdrawal-limit'));
+	if ($prod) $feat[] = 'navyše ' . sk_review_list($prod);
+	$wd = array_diff(sk_review_terms($alt, 'withdrawal-method'), sk_review_terms($cur, 'withdrawal-method'));
+	if ($wd) $feat[] = 'výber aj cez ' . sk_review_list($wd);
+	$sa = count(sk_review_terms($alt, 'software')); $sc = count(sk_review_terms($cur, 'software'));
+	if ($sa >= $sc + 3) $feat[] = 'viac výrobcov hier (' . $sa . ' oproti ' . $sc . ')';
+	$dep = array_diff(sk_review_terms($alt, 'deposit-method'), sk_review_terms($cur, 'deposit-method'));
+	if ($dep) $feat[] = 'vklad aj cez ' . sk_review_list($dep);
+	if (in_array('Stávková kancelária', sk_review_terms($cur, 'withdrawal-limit'), true) && !in_array('Stávková kancelária', sk_review_terms($alt, 'withdrawal-limit'), true)) $feat[] = 'samostatné kasíno bez športových stávok';
+	$out = array_values(array_filter([$out[0] ?? null, $feat[0] ?? null, $out[1] ?? null, $feat[1] ?? null]));
+	if (!$out) {
+		$best = ''; $bv = 0;
+		foreach (SK_REVIEW_CRITERIA as $k => $label) { $v = (float) get_post_meta($alt, $k, true); if ($v > $bv) { $bv = $v; $best = $label; } }
+		if ($best) $out[] = 'silná stránka: ' . mb_strtolower($best) . ' (' . sk_review_num($bv) . '/5)';
+	}
+	$txt = implode(' · ', array_slice($out, 0, 2));
+	return $txt === '' ? '' : mb_strtoupper(mb_substr($txt, 0, 1)) . mb_substr($txt, 1);
+}
+
 /** Pole hlavičky recenzie, obsah a alternatívy v texte. */
 add_filter('the_content', static function ($html) {
 	if (!sk_review_on() || !in_the_loop() || !is_main_query() || get_the_ID() !== get_queried_object_id()) return $html;
@@ -122,13 +167,14 @@ add_filter('the_content', static function ($html) {
 		'meta_key' => 'casino_overall_rating', 'orderby' => ['meta_value_num' => 'DESC', 'modified' => 'DESC'], 'no_found_rows' => true]);
 	$alt = '';
 	if ($alts) {
-		$alt = '<section class="skr-alts"><h2>Alternatívy k ' . esc_html($d['name']) . '</h2><p>Ak vám niečo nesedí, porovnajte ďalšie kasína, ktoré sme hodnotili rovnakými kritériami.</p><ul>';
+		$alt = '<section class="skr-alts"><h2>Alternatívy k ' . esc_html($d['name']) . '</h2><p>Ak vám niečo nesedí, porovnajte ďalšie kasína, ktoré sme hodnotili rovnakými kritériami. Pri každom uvádzame, v čom sa od ' . esc_html($d['name']) . ' líši.</p><ul>';
 		foreach ($alts as $a) {
 			$ad = sk_review_data($a->ID);
 			$alt .= '<li><a href="' . esc_url(get_permalink($a)) . '">'
 				. (has_post_thumbnail($a) ? get_the_post_thumbnail($a, 'mercury-100-100', ['alt' => esc_attr($ad['name']), 'loading' => 'lazy']) : '<span class="skr-ph"></span>')
 				. '<span class="skr-alt-name">' . esc_html($ad['name']) . '</span>'
 				. '<span class="skr-alt-score">' . esc_html(sk_review_num($ad['overall'])) . ' / 5</span>'
+				. (($pt = sk_review_pitch($id, $a->ID)) !== '' ? '<span class="skr-alt-why">' . implode('', array_map(static fn($x) => '<span>' . esc_html(mb_strtoupper(mb_substr($x, 0, 1)) . mb_substr($x, 1)) . '</span>', explode(' · ', $pt))) . '</span>' : '')
 				. '<span class="skr-alt-go">Recenzia →</span></a></li>';
 		}
 		$alt .= '</ul><p class="skr-alts-all"><a href="' . esc_url(home_url('/online-kasina/')) . '">Porovnanie všetkých online kasín →</a></p></section>';

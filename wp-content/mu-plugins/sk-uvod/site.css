@@ -984,3 +984,9 @@ body.sk-design .space-page-content .skr-shots li::marker{content:none!important}
 body.sk-design .skr-by .skr-nm{display:block}
 body.sk-design .skr-by .skr-nm .skr-test{display:inline-block}
 body.sk-design .skr-ava{line-height:1!important;padding:0!important}
+body.sk-design .skr-alts li a{grid-template-rows:auto auto 1fr;align-items:start;height:100%;box-sizing:border-box}
+body.sk-design .skr-alts img,body.sk-design .skr-ph{grid-row:1/3}
+body.sk-design .skr-alt-why{grid-column:1/-1;margin-top:10px;padding-top:10px;border-top:1px solid #edf1f8;font-size:13.5px;line-height:1.45;color:#3a4565;font-weight:500}
+body.sk-design .skr-alt-why{display:flex;flex-direction:column;gap:6px}
+body.sk-design .skr-alt-why span{position:relative;padding-left:24px;display:block}
+body.sk-design .skr-alt-why span:before{content:"+";position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:#a7f4d3;color:#101d40;font-weight:800;font-size:13px;line-height:17px;text-align:center}
