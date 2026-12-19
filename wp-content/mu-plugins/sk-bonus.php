@@ -105,7 +105,15 @@ add_action('init', static function () {
 		if ($a['title'] !== '') echo '<div class="space-block-title relative"><span>' . esc_html($a['title']) . '</span></div>';
 		echo '<div class="space-offers-archive-items box-100 relative sk-cols-' . (int) $a['columns'] . '">';
 		while ($q->have_posts()) { $q->the_post(); sk_bonus_card((bool) $a['external_link']); }
-		echo '</div></div></div>';
+		echo '</div>';
+		if ($a['parent_id'] !== '' && ($pid = (int) $a['parent_id'])) {
+			$term = get_term_by('slug', get_post_field('post_name', $pid), 'casino-bonus');
+			if ($term && !is_wp_error($term) && $term->count > 0) {
+				$name = trim(preg_replace('/\s+recenzia$/iu', '', html_entity_decode(get_the_title($pid), ENT_QUOTES, 'UTF-8')));
+				echo '<p class="sk-bonuses-all"><a href="' . esc_url(get_term_link($term)) . '">Všetky bonusy ' . esc_html($name) . ' →</a></p>';
+			}
+		}
+		echo '</div></div>';
 		wp_reset_postdata();
 		return ob_get_clean();
 	});
