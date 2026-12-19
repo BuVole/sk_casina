@@ -215,3 +215,14 @@ add_action('wp_enqueue_scripts', static function () {
 	$f = WPMU_PLUGIN_DIR . '/sk-uvod/icons.css';
 	wp_enqueue_style('sk-icons', WPMU_PLUGIN_URL . '/sk-uvod/icons.css', [], file_exists($f) ? (string) filemtime($f) : null);
 }, 1001);
+
+/** Owl Carousel (+ animate.css) sa používa iba v karuseloch [mercury-posts-8/9]; inde ho nenačítavať (s náhradnou funkciou pre scripts.js témy). */
+add_action('wp_enqueue_scripts', static function () {
+	if (!sk_design_active()) return;
+	$post = is_singular() ? get_post() : null;
+	if ($post && (has_shortcode($post->post_content, 'mercury-posts-8') || has_shortcode($post->post_content, 'mercury-posts-9'))) return;
+	wp_dequeue_script('owl-carousel');
+	wp_dequeue_style('owl-carousel');
+	wp_dequeue_style('owl-carousel-animate');
+	wp_add_inline_script('mercury-global-js', 'if(window.jQuery&&!jQuery.fn.owlCarousel){jQuery.fn.owlCarousel=function(){return this;};}', 'before');
+}, 1002);

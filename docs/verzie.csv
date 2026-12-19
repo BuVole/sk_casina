@@ -43,3 +43,4 @@ sk-design,must-use,
 2026-12-18,rychlost,Bez písiem Roboto/Poppins (Google), bannery lenivo a s rel=sponsored nofollow
 2026-12-18,ikony,Ikony: podmnožina Font Awesome (≈8 kB) namiesto celej knižnice
 2026-12-18,webp,Všetky obrázky ako WebP max. 900 px (1867 súborov: 87,9 MB → 29,3 MB), originály zachované
+2026-12-19,owl,Owl Carousel a animate.css sa načítajú len na stránkach s karuselom
