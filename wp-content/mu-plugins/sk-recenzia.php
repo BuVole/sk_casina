@@ -144,7 +144,7 @@ add_filter('the_content', static function ($html) {
 		$head .= '</ul><p class="skr-more"><a href="' . esc_url(home_url('/ako-hodnotime/')) . '">Podrobne o hodnotení →</a></p></details>';
 	}
 	$head .= '</div>';
-	$head .= '<p class="skr-disc"><span aria-hidden="true">i</span>Odkazy „Do kasína“ a „Získať bonus“ sú partnerské. Ak sa cez ne zaregistrujete, môžeme získať províziu; hodnotenie to neovplyvňuje. Hazardné hry sú určené iba osobám starším ako 18 rokov. <a href="' . esc_url(home_url('/zodpovedne-hranie/')) . '">Zodpovedné hranie</a></p>';
+	$head .= '<p class="skr-disc"><span class="skr-disc-i" aria-hidden="true">i</span><span class="skr-disc-t">Odkazy „Do kasína“ a „Získať bonus“ sú partnerské. Ak sa cez ne zaregistrujete, môžeme získať províziu; hodnotenie to neovplyvňuje. Hazardné hry sú určené iba osobám starším ako 18 rokov. <a href="' . esc_url(home_url('/zodpovedne-hranie/')) . '">Zodpovedné hranie</a></span></p>';
 	$head .= '</aside>';
 
 	// Obsah recenzie pred prvým H2 (ak ho text ešte nemá).

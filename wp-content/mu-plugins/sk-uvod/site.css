@@ -937,7 +937,7 @@ body.sk-design .space-page-content .skr-how li{display:flex;justify-content:spac
 body.sk-design .space-page-content .skr-how li:before{display:none!important}
 body.sk-design .skr-how li b{color:var(--ink)}
 body.sk-design .space-page-content .skr-disc:not(#skx *){grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;margin:10px 0 0!important;padding:12px 14px!important;border-radius:14px;background:#f1f5fb;font-size:13px!important;line-height:1.5!important;color:#4a5677}
-body.sk-design .skr-disc span{flex:none;width:20px;height:20px;border-radius:50%;background:#174ed7;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;font-style:italic;font-family:Georgia,serif}
+body.sk-design .skr-disc .skr-disc-i{flex:none;width:20px;height:20px;border-radius:50%;background:#174ed7;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;font-style:italic;font-family:Georgia,serif}
 @media (max-width:560px){body.sk-design .skr-meta{grid-template-columns:1fr;padding:16px}body.sk-design .skr-score{justify-self:start;padding:10px 16px}}
 body.sk-design .skr-alts{margin:36px 0 8px}
 body.sk-design .space-page-content .skr-alts ul{list-style:none!important;margin:14px 0 10px!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
@@ -1141,3 +1141,25 @@ body.sk-design .skb h2.skb-title:not(#skx *){margin:4px 0 0!important;font-size:
 body.sk-design .space-title-box + .space-page-section > .space-page-section-ins{padding-top:8px!important}
 body.sk-design .space-page-content code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:.86em!important;background:#e8eef8!important;color:var(--ink)!important;padding:2px 6px!important;border-radius:6px;line-height:1.4!important;white-space:nowrap;border:0!important;margin:0!important;display:inline!important}
 body.sk-design .space-page-content p.sk-bonuses-all:not(#skx *){margin:14px 0 0!important;text-align:right}body.sk-design .sk-bonuses-all a{font-weight:800;color:var(--blue)!important;text-decoration:none!important}
+
+/* v-mobil: test mobilnej verzie 19.12. */
+.skr-disc .skr-disc-t{flex:1;min-width:0}
+.skr-disc .skr-disc-t a{margin-left:0;white-space:nowrap}
+.skr-ava{display:flex!important;align-items:center;justify-content:center;text-align:center}
+.e-con>.elementor-widget-shortcode,.e-con-inner>.elementor-widget-shortcode{width:100%}
+body.sk-design :is(.skb-cats a,.skb-who a.skb-casino,.read-more a,.space-organizations-4-archive-item-title a,.space-organizations-3-title-box a){position:relative}
+body.sk-design :is(.skb-cats a,.skb-who a.skb-casino,.read-more a,.space-organizations-4-archive-item-title a,.space-organizations-3-title-box a)::after{content:"";position:absolute;inset:-6px -3px}
+@media (max-width:767px){
+body.sk-design .elementor-645>.e-con{margin-top:28px!important;margin-bottom:0!important}
+body.sk-design .elementor-645>.e-con:has(>.elementor-widget-divider),body.sk-design .elementor-645>.e-con:has(>.e-con-inner>.elementor-widget-divider){margin:0!important}
+body.sk-design .elementor-645 .elementor-widget-image img{max-width:230px!important;width:100%!important;height:auto!important}
+body.sk-design .elementor-645 .elementor-widget-image figcaption:empty{display:none}
+body.sk-design .elementor-645 .elementor-widget-text-editor:not(#skx *){text-align:left!important}
+body.sk-design .elementor-645 .elementor-widget-text-editor :is(p,li):not(#skx *){text-align:left!important}
+body.sk-design .space-units-3-archive-item-tac{display:none}
+body.sk-design .comment-form>p{padding-bottom:12px!important}
+body.sk-design .comment-respond .comment-reply-title{margin-top:8px!important}
+body.sk-design .elementor-645 .elementor-widget-image :is(figure,.wp-caption){margin:0 auto!important;padding:0!important}
+body.sk-design .elementor-645 .elementor-widget-image figcaption{margin:0!important}
+body.sk-design .space-default-widget:has(.space-news-1-item){display:none}
+}

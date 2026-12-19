@@ -6,7 +6,7 @@
 $site = 'SK casina';
 $pages = [
 	'ochrana-osobnych-udajov' => ['Ochrana osobných údajov', <<<HTML
-<p><strong>[DOPLNIŤ: dátum účinnosti]</strong> · Prevádzkovateľ webu sk-casina.sk: <strong>[DOPLNIŤ: meno alebo obchodné meno, IČO, adresa]</strong>, e-mail <strong>[DOPLNIŤ: e-mail]</strong>.</p>
+<p>Platné od 19. 12. 2026 · Prevádzkovateľ webu sk-casina.sk: <strong>SK Kasína</strong>, e-mail <strong>[DOPLNIŤ: e-mail]</strong>.</p>
 <h2>Aké údaje spracúvame</h2>
 <ul>
 <li><strong>Technické údaje</strong> (IP adresa, typ prehliadača, čas návštevy) – nevyhnutné na prevádzku a ochranu webu, ukladá ich hosting a Cloudflare.</li>
@@ -32,7 +32,7 @@ HTML],
 <h2>Ako sa financujeme</h2>
 <p>Niektoré odkazy sú partnerské: ak sa cez ne zaregistrujete, môžeme dostať províziu. Hodnotenie ani poradie kasín to neovplyvňuje.</p>
 <h2>Kto za webom stojí</h2>
-<p><strong>[DOPLNIŤ: meno alebo obchodné meno prevádzkovateľa, redakcia a autori]</strong></p>
+<p>Web sk-casina.sk prevádzkuje <strong>SK Kasína</strong>. Recenzie, bonusy a články pripravuje naša redakcia.</p>
 <p>Hazardné hry sú určené iba osobám starším ako 18 rokov. <a href="/zodpovedne-hranie/">Zodpovedné hranie</a></p>
 HTML],
 	'kontakt' => ['Kontakt', <<<HTML
@@ -44,7 +44,7 @@ HTML],
 <li>otázky k ochrane osobných údajov.</li>
 </ul>
 <p>Nie sme prevádzkovateľom kasína: s výberom peňazí, overením účtu alebo bonusom vám pomôže zákaznícka podpora daného kasína.</p>
-<p>Prevádzkovateľ: <strong>[DOPLNIŤ: meno alebo obchodné meno, IČO, adresa]</strong></p>
+<p>Prevádzkovateľ: <strong>SK Kasína</strong></p>
 HTML],
 	'zodpovedne-hranie' => ['Zodpovedné hranie', <<<HTML
 <p><strong>Hazardné hry sú určené iba osobám starším ako 18 rokov. Predstavujú riziko vysokých finančných strát a nadmerné hranie môže viesť k závislosti.</strong></p>

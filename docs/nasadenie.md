@@ -65,10 +65,12 @@ Bez této konstanty se na produkci nic nezmění (design běží jen na `dev.sk-
 
 - [ ] Stránky a patička: `wp eval-file docs/scripts/sk-pages.php` (vytvoří O nás, Kontakt, Zodpovedné hranie,
       Ako hodnotíme, Ochrana osobných údajov, nastaví stránku zásad ochrany údajů a doplní patičku vč. „Nastavenia cookies“).
-      Pak doplnit údaje `[DOPLNIŤ: …]`.
+      Provozovatel „SK Kasína“ a datum účinnosti 19. 12. 2026 už skript doplní; zbývá kontaktní e-mail `[DOPLNIŤ: e-mail]`.
 - [ ] Značka: `wp option update blogname "SK casina"`; v menu přejmenovat „Online SK casina“ na „Online kasína“;
       v přizpůsobení šablony patička „© Copyright 2026 SK casina“.
 - [ ] Rozbitý odkaz: `wp search-replace "/bonus/velkorysy-vstupny-casino-bonus-7777-eur/" "/bonus/vstupny-bonus-az-7-777-e/" sk_posts --include-columns=post_content --precise`.
+- [ ] Logo Game World BET: nahradit soubor `wp-content/uploads/2024/08/Gameworldbet.sk_.png` novým čtvercovým logem
+      (na devu, v Gitu není – uploads se do repozitáře nedávají), pak `wp media regenerate 1254 --yes` a `wp sk-webp convert`.
 - [ ] Sazka Hry: v kasinu smazat vlastní text tlačítka „Recenzia kasína“ (pole `casino_permalink_button_title`).
 - [ ] `robots.txt` je na produkci fyzický soubor: doplnit řádek `Sitemap: https://sk-casina.sk/sitemap_index.xml`.
 - [ ] Complianz nechat vypnutý – lištu souhlasu řeší `sk-consent.php` (dvě lišty by se překrývaly).
