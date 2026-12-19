@@ -141,10 +141,10 @@ add_filter('the_content', static function ($html) {
 		$head .= '<details class="skr-how"><summary>Ako hodnotíme</summary>';
 		$head .= '<p>' . ($d['avg'] ? 'Celkové hodnotenie je priemer štyroch kritérií, každé na stupnici 1 až 5:' : 'Hodnotenie redakcie vychádza z týchto kritérií (stupnica 1 až 5):') . '</p><ul>';
 		foreach ($d['scores'] as $label => $v) $head .= '<li><span>' . esc_html($label) . '</span><b>' . esc_html(sk_review_num($v)) . '</b></li>';
-		$head .= '</ul></details>';
+		$head .= '</ul><p class="skr-more"><a href="' . esc_url(home_url('/ako-hodnotime/')) . '">Podrobne o hodnotení →</a></p></details>';
 	}
 	$head .= '</div>';
-	$head .= '<p class="skr-disc"><span aria-hidden="true">i</span>Odkazy „Do kasína“ a „Získať bonus“ sú partnerské. Ak sa cez ne zaregistrujete, môžeme získať províziu; hodnotenie to neovplyvňuje. Hazardné hry sú určené iba osobám starším ako 18 rokov.</p>';
+	$head .= '<p class="skr-disc"><span aria-hidden="true">i</span>Odkazy „Do kasína“ a „Získať bonus“ sú partnerské. Ak sa cez ne zaregistrujete, môžeme získať províziu; hodnotenie to neovplyvňuje. Hazardné hry sú určené iba osobám starším ako 18 rokov. <a href="' . esc_url(home_url('/zodpovedne-hranie/')) . '">Zodpovedné hranie</a></p>';
 	$head .= '</aside>';
 
 	// Obsah recenzie pred prvým H2 (ak ho text ešte nemá).

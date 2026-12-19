@@ -12,6 +12,8 @@ aby šlo okamžitě vrátit zpět (viz poslední oddíl).
       nebo blok vypnout.
 - [ ] Úplná záloha produkce: databáze + `wp-content` (mimo veřejný web).
 - [ ] Ověřit, že úvodní stránka na produkci má ID **645** (`wp option get page_on_front`).
+- [ ] **Údaje provozovatele:** ve stránkách O nás, Kontakt a Ochrana osobných údajov nahradit všechna místa
+      `[DOPLNIŤ: …]` (jméno nebo obchodní jméno, IČO, adresa, e-mail, datum účinnosti).
 
 ## 2. Soubory ke zkopírování
 
@@ -26,6 +28,8 @@ Z repozitáře na produkci (stejné cesty):
 | `wp-content/mu-plugins/sk-kalendar.php` | kalendář free spinů |
 | `wp-content/mu-plugins/sk-recenzia.php` | recenze kasin (autor, hodnocení, JSON-LD, lišta) |
 | `wp-content/mu-plugins/sk-webp.php` | obrázky WebP max. 900 px |
+| `wp-content/mu-plugins/sk-seo.php` | opravy z auditu: demo stránky 410, přesměrování, noindex prošlých bonusů a tenkých archivů, popisy, titulky, H1, alt, hlavičky, REST |
+| `wp-content/mu-plugins/sk-consent.php` | cookie lišta; Google Analytics a OneSignal až po souhlasu |
 | `wp-content/themes/mercury-child/aces/bonus-item-new.php` | upravený (1 řádek navíc) |
 | `wp-content/themes/mercury-child/aces/bonus-item-style-1.php` | nový |
 | `wp-content/themes/mercury-child/aces/related/bonus-item-style-1.php` | nový |
@@ -59,7 +63,20 @@ Bez této konstanty se na produkci nic nezmění (design běží jen na `dev.sk-
 | withdrawal-limit | Loterie | Lotérie |
 | withdrawal-limit | Losy | Žreby |
 
+- [ ] Stránky a patička: `wp eval-file docs/scripts/sk-pages.php` (vytvoří O nás, Kontakt, Zodpovedné hranie,
+      Ako hodnotíme, Ochrana osobných údajov, nastaví stránku zásad ochrany údajů a doplní patičku vč. „Nastavenia cookies“).
+      Pak doplnit údaje `[DOPLNIŤ: …]`.
+- [ ] Značka: `wp option update blogname "SK casina"`; v menu přejmenovat „Online SK casina“ na „Online kasína“;
+      v přizpůsobení šablony patička „© Copyright 2026 SK casina“.
+- [ ] Rozbitý odkaz: `wp search-replace "/bonus/velkorysy-vstupny-casino-bonus-7777-eur/" "/bonus/vstupny-bonus-az-7-777-e/" sk_posts --include-columns=post_content --precise`.
+- [ ] Sazka Hry: v kasinu smazat vlastní text tlačítka „Recenzia kasína“ (pole `casino_permalink_button_title`).
+- [ ] `robots.txt` je na produkci fyzický soubor: doplnit řádek `Sitemap: https://sk-casina.sk/sitemap_index.xml`.
+- [ ] Complianz nechat vypnutý – lištu souhlasu řeší `sk-consent.php` (dvě lišty by se překrývaly).
+- [ ] Aktualizovat pluginy Elementor (4.4.3) a Smart Slider 3 (3.5.1.43); na devu to nejde (`DISALLOW_FILE_MODS`).
+      Nepoužívané neaktivní pluginy a šablony smazat.
 - [ ] Vyčistit cache (Cloudflare, případně cache pluginu).
+- [ ] Zapnout cache HTML (Cloudflare APO nebo pravidlo cache pro HTML) – server generuje stránku 1–2,5 s
+      a při zátěži hostingu vrací Cloudflare chybu 522.
 
 ## 5. Kontrola po nasazení
 
@@ -71,9 +88,14 @@ Bez této konstanty se na produkci nic nezmění (design běží jen na `dev.sk-
 - [ ] Kalendář: počty položek a filtry, promo kódy se kopírují.
 - [ ] Mobil: menu, spodní lišta na detailu kasína, demo hry po kliknutí.
 - [ ] V Google Search Console otestovat jednu recenzi (strukturovaná data Review).
+- [ ] Cookie lišta: bez souhlasu se nesmí uložit `_ga` ani načíst OneSignal; po „Prijať všetko“ ano.
+- [ ] Demo stránky (např. `/our-story/`) vracejí 410, `/casinos/` a `/novinky/blog/` přesměrují.
+- [ ] Prošlý bonus ukazuje „Ponuka skončila“ a má `noindex`; v sitemap (Yoast) prošlé bonusy a demo stránky nejsou.
+- [ ] Hlavičky `X-Frame-Options`, `Strict-Transport-Security` atd. jsou v odpovědi; `/wp-json/wp/v2/users` vrací chybu.
 
 ## 6. Návrat zpět
 
 Okamžitě: v `wp-config.php` odebrat produkční doménu ze `SK_DESIGN_HOSTS` (nebo celý řádek) –
-web se vrátí k původnímu vzhledu. WebP kopie obrázků se pak nepoužívají a mohou zůstat.
+web se vrátí k původnímu vzhledu a vypnou se i SEO opravy a cookie lišta (pozor: pak zase běží Google Analytics bez souhlasu).
+WebP kopie obrázků se pak nepoužívají a mohou zůstat.
 Úplné vrácení: obnovit zálohu z bodu 1.

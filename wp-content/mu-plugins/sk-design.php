@@ -162,7 +162,7 @@ add_action('wp_footer', static function () {
 /** Drobnosti v pätičke: slovenský placeholder vyhľadávania v hlavičke a užitočná stránka 404. */
 add_action('wp_footer', static function () {
 	if (!sk_design_active()) return;
-	$js = "document.querySelectorAll('input[name=s]').forEach(function(i){if(/keyword/i.test(i.placeholder))i.placeholder='Zadajte hľadaný výraz…';});";
+	$js = "document.querySelectorAll('input[name=s]').forEach(function(i){if(/keyword/i.test(i.placeholder))i.placeholder='Zadajte hľadaný výraz…';if(!i.getAttribute('aria-label'))i.setAttribute('aria-label','Hľadať');});document.querySelectorAll('#scrolltop').forEach(function(a){a.title='Späť hore';a.setAttribute('aria-label','Späť hore');});";
 	if (is_404()) {
 		$links = [
 			['/kalendar-free-spiny-dnes/', 'Free spiny dnes', 'Kalendár ponúk na dnešný deň'],
@@ -195,6 +195,14 @@ add_filter('wp_resource_hints', static function ($urls, $type) {
 function sk_lazy_aff(string $html): string {
 	if (stripos($html, '<img') === false && stripos($html, 'href=') === false) return $html;
 	$html = preg_replace('~<img(?![^>]*\sloading=)~i', '<img loading="lazy"', $html);
+	// Prázdny alt pri obrázku v odkaze → popis podľa cieľa (napr. „Bonusová ponuka – Sazka bonus“).
+	$html = preg_replace_callback('~(<a\s[^>]*href="([^"]+)"[^>]*>\s*<img\b[^>]*?)\salt=""~i', static function ($m) {
+		$u = html_entity_decode($m[2]);
+		$path = (string) wp_parse_url($u, PHP_URL_PATH);
+		if (preg_match('~^/go/([^/]+)~', $path, $g)) $label = ucfirst(str_replace('-', ' ', $g[1]));
+		else { $h = preg_replace('~^(www|record|m)\.~', '', (string) wp_parse_url($u, PHP_URL_HOST)); $label = ucfirst(explode('.', $h)[0] ?? ''); }
+		return $m[1] . ' alt="' . esc_attr('Bonusová ponuka – ' . $label) . '"';
+	}, $html);
 	$home = wp_parse_url(home_url(), PHP_URL_HOST);
 	return preg_replace_callback('~<a\s([^>]*href="(https?://[^"]+)"[^>]*)>~i', static function ($m) use ($home) {
 		$host = wp_parse_url(html_entity_decode($m[2]), PHP_URL_HOST);
@@ -232,3 +240,18 @@ add_action('wp_enqueue_scripts', static function () {
 	wp_dequeue_style('owl-carousel-animate');
 	wp_add_inline_script('mercury-global-js', 'if(window.jQuery&&!jQuery.fn.owlCarousel){jQuery.fn.owlCarousel=function(){return this;};}', 'before');
 }, 1002);
+
+
+/** Názvy kasín v zoznamoch bez slova „recenzia“ (v nadpise detailu kasína zostáva). */
+add_filter('the_title', static function ($title, $id = 0) {
+	if (!$id || is_admin() || !sk_design_active() || get_post_type($id) !== 'casino') return $title;
+	if (is_singular('casino') && (int) $id === get_queried_object_id() && in_the_loop()) return $title;
+	return preg_replace('/\s+recenzia$/iu', '', $title);
+}, 10, 2);
+
+/** Úvod: vlastný text pod „Kasínové hry“ (pôvodne kópia textu o bonusoch). */
+add_filter('the_content', static function ($html) {
+	if (!sk_design_active() || !is_front_page() || strpos($html, 'data-id="8589c8a"') === false) return $html;
+	$new = 'Vyskúšajte obľúbené automaty od výrobcov ako Apollo Games, Kajot, Synot Games či e-gaming. Demo verzie hráte zadarmo a bez registrácie priamo v prehliadači – spoznáte pravidlá, výherné línie aj bonusové kolá skôr, než budete hrať o skutočné peniaze. Hazardné hry sú určené iba osobám starším ako 18 rokov.';
+	return preg_replace('~(data-id="8589c8a".*?<p[^>]*>).*?(</p>)~s', '$1' . $new . '$2', $html, 1);
+}, 1003);

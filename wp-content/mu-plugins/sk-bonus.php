@@ -52,7 +52,8 @@ function sk_bonus_card(bool $external = true): bool {
 	echo '</div>';
 	if ($top) echo '<span class="skb-top">TOP</span>';
 	echo '</div>';
-	echo '<h3 class="skb-title"><a href="' . esc_url(get_permalink($id)) . '">' . esc_html(html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8')) . '</a></h3>';
+	$h = (is_singular() && !is_page()) ? 'h3' : 'h2'; // v archívoch a na stránkach-zoznamoch bez nadradeného H2
+	echo '<' . $h . ' class="skb-title"><a href="' . esc_url(get_permalink($id)) . '">' . esc_html(html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8')) . '</a></' . $h . '>';
 	if (trim(wp_strip_all_tags($desc)) !== '') echo '<div class="skb-desc">' . $desc . '</div>';
 	if ($date !== '' || $code !== '') {
 		echo '<dl class="skb-spec">';

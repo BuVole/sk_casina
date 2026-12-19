@@ -11,6 +11,9 @@ Pôvodný vzhľad na porovnanie: `https://dev.sk-casina.sk/?sk_original=1`.
 | `wp-content/mu-plugins/sk-kalendar.php` | Nový kalendár ponúk (agenda so záložkami, podmienky, kopírovanie promo kódov) – nahrádza shortcode `[kalendar]` na deve |
 | `wp-content/mu-plugins/sk-bonus.php` | Nová karta bonusu (kasíno, kategórie, platnosť, promo kód, podmienky). Šablóna `aces/bonus-item-new.php` ju volá prvým riadkom, mimo dev ostáva pôvodná karta |
 | `wp-content/mu-plugins/sk-recenzia.php` | Recenzie kasín: autor (zatiaľ TESTOVACÍ – konštanty SK_REVIEW_AUTHOR a SK_REVIEW_SHOTS nahradiť skutočným autorom a snímkami), dátum aktualizácie, hodnotenie s kritériami, partnerské upozornenie, obsah recenzie, alternatívy a správne JSON-LD `Review` (nahrádza chybný zápis z témy) |
+| `wp-content/mu-plugins/sk-seo.php` | Opravy z auditu: demo stránky 410, presmerovania /casinos/ a /novinky/blog/, noindex prošlých bonusov a archívov s 0–1 položkou (aj mimo Yoast sitemap), náhradné meta popisy a titulky, jeden H1, alt obrázkov, bezpečnostné hlavičky, skrytie používateľov v REST API, bez meta generator, upozornenie „Ponuka skončila“ |
+| `wp-content/mu-plugins/sk-consent.php` | Lišta súhlasu s cookies; Google Analytics (MonsterInsights) a OneSignal až po „Prijať všetko“, Consent Mode v2 |
+| `docs/scripts/sk-pages.php` | Skript (wp eval-file) na stránky O nás, Kontakt, Zodpovedné hranie, Ako hodnotíme, Ochrana osobných údajov + pätičku |
 | `wp-content/mu-plugins/sk-webp.php` | Obrázky ako WebP (max. 900 px): ku každému obrázku v uploads vytvorí `<súbor>.sk.webp`, originály ostávajú; na webe podáva WebP. Nové nahrávky sa prevádzajú automaticky. Po nasadení spustiť `wp sk-webp convert` |
 | `wp-content/mu-plugins/sk-uvod/icons.css` + `fonts/sk-fa-*.woff2` | Ikony: podmnožina Font Awesome 5 Free iba s použitými ikonami (≈8 kB) |
 | `wp-content/mu-plugins/sk-uvod.php` | Nový úvod homepage (stránka ID 645, `#skx`) |
