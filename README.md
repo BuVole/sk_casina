@@ -38,3 +38,7 @@ Písmo Plus Jakarta Sans je uložené lokálne v `sk-uvod/fonts/` (licencia SIL 
 
 ## Farby
 Tmavomodrá `#101D40` · Primárna modrá `#174ED7` · Mätová `#A7F4D3` · Svetlé pozadie `#F1F5FB`
+
+## Nasazení na produkci
+
+Postup krok za krokem: [docs/nasadenie.md](docs/nasadenie.md). Design se na produkci zapne jedním řádkem ve `wp-config.php` (`SK_DESIGN_HOSTS`) a stejně rychle se vypne.

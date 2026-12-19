@@ -3,8 +3,7 @@
 defined('ABSPATH') || exit;
 add_action('wp', static function(){
  if (is_admin() || !is_front_page() || get_queried_object_id() !== 645 || is_feed() || is_preview()
- || ($_SERVER['HTTP_HOST'] ?? '') !== 'dev.sk-casina.sk' || home_url('/') !== 'https://dev.sk-casina.sk/'
- || isset($_GET['sk_original']) || isset($_GET['elementor-preview']) || !class_exists('DOMDocument')) return;
+ || !function_exists('sk_design_active') || !sk_design_active() || !class_exists('DOMDocument')) return;
  // Odlož pôvodný slider, kým vieme, či sa podarila výmena úvodu.
  $legacy = null;
  add_filter('pre_do_shortcode_tag',static function($result,$tag,$attr,$match)use(&$legacy){

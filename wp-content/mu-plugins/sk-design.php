@@ -2,13 +2,19 @@
 /** Plugin Name: SK – spoločný dizajn */
 defined('ABSPATH') || exit;
 
-/** Beží iba na dev.sk-casina.sk, mimo administrácie a bez ?sk_original. */
+/** Beží iba na doménach zo SK_DESIGN_HOSTS, mimo administrácie a bez ?sk_original. */
+/**
+ * Domény, na ktorých je nový dizajn zapnutý. Pri nasadení na produkciu sem pridať 'sk-casina.sk'
+ * (a 'www.sk-casina.sk', ak web beží aj na www) – viac netreba meniť.
+ */
+if (!defined('SK_DESIGN_HOSTS')) define('SK_DESIGN_HOSTS', ['dev.sk-casina.sk']);
+
 function sk_design_active(): bool {
 	static $on = null;
 	if ($on !== null) return $on;
 	return $on = !(is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)
-		|| ($_SERVER['HTTP_HOST'] ?? '') !== 'dev.sk-casina.sk'
-		|| home_url('/') !== 'https://dev.sk-casina.sk/'
+		|| !in_array($host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')), SK_DESIGN_HOSTS, true)
+		|| wp_parse_url(home_url('/'), PHP_URL_HOST) !== $host
 		|| isset($_GET['sk_original']) || isset($_GET['elementor-preview']));
 }
 
