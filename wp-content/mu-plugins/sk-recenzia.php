@@ -34,6 +34,19 @@ function sk_review_on(): bool {
 	return function_exists('sk_design_active') && sk_design_active() && is_singular('casino');
 }
 
+/* Recenzia má vlastný obsah (TOC). Plugin Fixed TOC by pridal druhý obsah a prepísal ID nadpisov – na recenzii ho vypneme. */
+add_action('wp_enqueue_scripts', static function () {
+	if (!sk_review_on()) return;
+	global $wp_filter;
+	if (empty($wp_filter['wp_enqueue_scripts'])) return;
+	foreach ($wp_filter['wp_enqueue_scripts']->callbacks as $prio => $cbs) {
+		foreach ($cbs as $cb) {
+			$f = $cb['function'];
+			if (is_array($f) && is_object($f[0]) && stripos(get_class($f[0]), 'fixedtoc') !== false) remove_action('wp_enqueue_scripts', $f, $prio);
+		}
+	}
+}, 1);
+
 function sk_review_num(float $n): string {
 	return rtrim(rtrim(number_format($n, 2, ',', ''), '0'), ',');
 }

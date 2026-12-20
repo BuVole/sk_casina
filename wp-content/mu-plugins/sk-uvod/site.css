@@ -1125,16 +1125,6 @@ body.sk-design .sk-expired span{color:#6b4a1f;font-size:13.5px}
 body.sk-design .sk-expired a{margin-left:auto;font-weight:800;font-size:14px;color:var(--blue)!important;text-decoration:none!important}
 body.sk-bonus-expired.sk-design .space-aces-single-offer-info-button-ins a{background:#e3e9f3!important;color:#3a4565!important;box-shadow:none!important}
 /* lišta súhlasu s cookies */
-body .sk-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:100000;display:flex;justify-content:center;pointer-events:none}
-body .sk-consent[hidden]{display:none}
-body .sk-consent-in{pointer-events:auto;max-width:760px;width:100%;display:flex;align-items:center;gap:18px;background:#101d40;color:#dfe6f5;border-radius:20px;padding:18px 20px;box-shadow:0 18px 50px #0b142e59;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-body .sk-consent-in p{margin:0!important;font-size:13.5px!important;line-height:1.5!important;color:#dfe6f5!important;flex:1}
-body .sk-consent-in p b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
-body .sk-consent-in p a{color:#a7f4d3!important;text-decoration:underline!important}
-body .sk-consent-btns{display:flex;gap:10px;flex:none}
-body .sk-consent-btns button{height:44px;padding:0 18px;border-radius:12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;border:1px solid #ffffff40;background:transparent;color:#fff}
-body .sk-consent-btns .sk-consent-yes{background:#a7f4d3;color:#101d40;border-color:#a7f4d3}
-@media (max-width:640px){body .sk-consent{left:10px;right:10px;bottom:10px}body .sk-consent-in{flex-direction:column;align-items:stretch;gap:14px;padding:16px}body .sk-consent-btns button{flex:1}}
 body.sk-design .space-page-content .skr-disc a{color:var(--blue)!important;font-weight:700;margin-left:4px}body.sk-design .space-page-content .skr-more:not(#skx *){margin:10px 0 0!important}body.sk-design .skr-more a{font-weight:700;color:var(--blue)!important;text-decoration:none!important}
 body.sk-design .skb h2.skb-title:not(#skx *){margin:4px 0 0!important;font-size:19.5px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:-.015em;padding:0!important;border:0!important}body.sk-design .skb h2.skb-title:not(#skx *):before{display:none!important}body.sk-design .skb h2.skb-title a:not(#skx *){font-size:inherit!important;line-height:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important}
 /* stránky: menšia medzera pod nadpisom, inline kód */

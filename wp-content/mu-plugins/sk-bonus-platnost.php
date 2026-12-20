@@ -116,7 +116,11 @@ function sk_bonus_sync(bool $dry = false): array {
 			$log['predlzene'][] = $id;
 			if (!$dry) wp_remove_object_terms($id, SK_BONUS_ENDED_TERM, 'bonus-category');
 		}
-		if (!$dry) update_post_meta($id, 'ds_expired', $exp ? 'yes' : 'no');
+		if (!$dry) {
+			$was = get_post_meta($id, 'ds_expired', true);
+			update_post_meta($id, 'ds_expired', $exp ? 'yes' : 'no');
+			if ($was !== ($exp ? 'yes' : 'no')) do_action('sk_cache_purge_post', $id); // vyčistí detail aj dotknuté výpisy
+		}
 		$exp ? $log['prosle']++ : ($v['state'] === 'none' ? $log['neobmedzene']++ : $log['aktivne']++);
 	}
 	return $log;
