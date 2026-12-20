@@ -184,38 +184,15 @@ add_filter('cron_schedules', 'ds_add_cron_interval');
 
 
 add_action('ds_cron_hook3', 'ds_cron_bonuses');
+/*
+ * Hodinová kontrola platnosti bonusov. Pôvodne prošlému bonusu prepisovala kategóriu na „Ukončené“ (266),
+ * mazala väzbu na kasíno (bonus_parent_casino) a vyprázdňovala taxonómiu „vyuziti“. Dáta už nemažeme –
+ * pravidlo platnosti a skrývanie vo výpisoch rieši mu-plugin sk-bonus-platnost.php.
+ */
 function ds_cron_bonuses()
 {
-    $ds_args = array(
-        'post_type' => 'bonus',
-        'post_status' => array('publish'),
-        'numberposts' => -1,
-        'meta_query' => array(
-            'relation' => 'AND',
-            array(
-                'key'     => 'bonus_valid_date',
-                'value'   => date("Y-m-d"),
-                'type'    => 'date',
-                'compare' => '<',
-            ),
-            array(
-                'key'     => 'bonus_valid_date',
-                'value'   => 0,
-                'type'    => 'numeric',
-                'compare' => '!=',
-            ),
-        ),
-    );
-    $bonuses = get_posts($ds_args);
-    foreach ($bonuses as $item) {
-        update_post_meta($item->ID, 'ds_expired', 'yes');
-        /*$post_id = wp_update_post([
-            'ID' => $item->ID,
-            'post_status' => 'draft',
-          ], true);*/
-        wp_set_post_terms($item->ID, array(266), 'bonus-category');
-        delete_post_meta($item->ID, 'bonus_parent_casino');
-        wp_set_post_terms($item->ID, array(), 'vyuziti');
+    if (function_exists('sk_bonus_sync')) {
+        sk_bonus_sync();
     }
 }
 if (!wp_next_scheduled('ds_cron_hook3')) {

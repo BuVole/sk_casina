@@ -34,25 +34,14 @@ function sk_demo_ids(): array {
 	return $ids;
 }
 
-/** Bonus s dátumom platnosti v minulosti. */
-function sk_bonus_expired(int $id): ?int {
-	$d = trim((string) get_post_meta($id, 'bonus_valid_date', true));
-	if ($d === '') return null;
-	$ts = strtotime($d . ' 23:59:59', current_time('timestamp'));
-	return ($ts && $ts < current_time('timestamp')) ? $ts : null;
+/** Prošlý bonus (pravidlo v sk-bonus-platnost.php). Vracia true/false kvôli spätnej kompatibilite. */
+function sk_bonus_expired(int $id): bool {
+	return function_exists('sk_bonus_is_expired') && sk_bonus_is_expired($id);
 }
 
 function sk_expired_bonus_ids(): array {
-	$ids = get_transient('sk_expired_bonus_ids');
-	if (is_array($ids)) return $ids;
-	$ids = [];
-	foreach (get_posts(['post_type' => 'bonus', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'meta_key' => 'bonus_valid_date']) as $id) {
-		if (sk_bonus_expired((int) $id)) $ids[] = (int) $id;
-	}
-	set_transient('sk_expired_bonus_ids', $ids, 6 * HOUR_IN_SECONDS);
-	return $ids;
+	return function_exists('sk_bonus_expired_ids') ? sk_bonus_expired_ids() : [];
 }
-add_action('save_post_bonus', static fn() => delete_transient('sk_expired_bonus_ids'));
 
 /** Archív kategórie/štítku/taxonómie s 0–1 položkou. */
 function sk_thin_term(): bool {
@@ -220,7 +209,7 @@ add_action('template_redirect', static function () {
 			if ($m[1] === '') { $n++; $open[] = $n > 1; return $n > 1 ? '<h2' . ($m[2] ?? '') . '>' : $m[0]; }
 			return array_pop($open) ? '</h2>' : $m[0];
 		}, $out);
-		if (is_singular('bonus') && ($ts = sk_bonus_expired(get_queried_object_id()))) {
+		if (is_singular('bonus') && sk_bonus_expired(get_queried_object_id())) {
 			$id = get_queried_object_id();
 			$cid = sk_bonus_casino_id($id);
 			$link = home_url('/bonusy/'); $name = '';
@@ -229,8 +218,11 @@ add_action('template_redirect', static function () {
 				$term = get_term_by('slug', get_post_field('post_name', $cid), 'casino-bonus');
 				$link = ($term && !is_wp_error($term)) ? get_term_link($term) : get_permalink($cid);
 			}
-			$box = '<div class="sk-expired" role="status"><b>Ponuka skončila ' . esc_html(wp_date('j. n. Y', $ts)) . '</b><span>Podmienky nižšie už neplatia.</span>'
-				. '<a href="' . esc_url($link) . '">' . ($name ? 'Aktuálne bonusy ' . esc_html($name) : 'Aktuálne bonusy') . ' →</a></div>';
+			$end = function_exists('sk_bonus_end_label') ? sk_bonus_end_label($id) : '';
+			$label = $name ? 'Aktuálne bonusy ' . $name : 'Aktuálne bonusy';
+			$box = '<div class="sk-expired" role="status"><b>' . ($end ? 'Ponuka skončila ' . esc_html($end) : 'Ponuka skončila') . '</b><span>Podmienky nižšie už neplatia.</span>'
+				. '<a href="' . esc_url($link) . '">' . esc_html($label) . ' →</a></div>';
+			$out = apply_filters('sk_expired_bonus_html', $out, $id, (string) $link, $label);
 			$out = preg_replace('~(<div class="space-aces-single-offer-info-ins-wrap[^"]*"[^>]*>)~', '$1' . $box, $out, 1);
 			$out = preg_replace('~<body([^>]*)class="~', '<body$1class="sk-bonus-expired ', $out, 1);
 		}
