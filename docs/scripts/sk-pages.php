@@ -1,7 +1,14 @@
 <?php
 /**
- * Jednorazový skript (wp eval-file): vytvorí alebo aktualizuje stránky O nás, Kontakt, Zodpovedné hranie,
- * Ako hodnotíme a Ochrana osobných údajov a doplní ich do menu v pätičke. Údaje v [DOPLNIŤ: …] doplní majiteľ webu.
+ * Stránky O nás, Kontakt, Zodpovedné hranie, Ako hodnotíme a Ochrana osobných údajov + menu v pätičke.
+ * Bezpečné opakované spustenie (wp eval-file docs/scripts/sk-pages.php [voľby]):
+ *   bez volieb          – iba náhľad, nič nezapíše
+ *   apply               – vytvorí CHÝBAJÚCE stránky ako koncepty; existujúce nemení
+ *   apply aktualizovat  – navyše prepíše obsah existujúcich stránok (stav ponechá, vznikne revízia)
+ *   apply menu          – doplní do „Footer Menu“ iba ZVEREJNENÉ stránky a jednu položku „Nastavenia cookies“;
+ *                         stránku zásad ochrany údajov nastaví, len ak je zverejnená a bez zástupných textov
+ * Stránku so značkou [DOPLNIŤ …] skript nikdy nezverejní. Zverejnenie robí redakcia po kontrole v administrácii.
+ * Údaje v [DOPLNIŤ: …] musí dodať prevádzkovateľ; obsah zásad má overiť zodpovedná osoba.
  */
 $site = 'SK casina';
 $pages = [
@@ -80,30 +87,73 @@ HTML],
 HTML],
 ];
 
+$args = array_map('strtolower', (array) ($args ?? []));
+$apply = in_array('apply', $args, true);
+$upd = in_array('aktualizovat', $args, true);
+$doMenu = in_array('menu', $args, true);
+$say = static fn($m) => class_exists('WP_CLI') ? WP_CLI::log($m) : print($m . "\n");
+$say($apply ? 'REŽIM: zápis' . ($upd ? ' + aktualizácia existujúcich' : '') . ($doMenu ? ' + menu' : '') : 'REŽIM: náhľad (nič sa nezapíše). Zápis: apply [aktualizovat] [menu]');
+
 $ids = [];
 foreach ($pages as $slug => [$title, $html]) {
 	$ex = get_page_by_path($slug, OBJECT, 'page');
-	$data = ['post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_content' => trim($html), 'comment_status' => 'closed'];
-	if ($ex) { $data['ID'] = $ex->ID; $id = wp_update_post($data, true); } else { $id = wp_insert_post($data, true); }
-	if (is_wp_error($id)) { WP_CLI::warning("$slug: " . $id->get_error_message()); continue; }
+	$ph = substr_count($html, '[DOPLNIŤ');
+	if ($ex) {
+		$ids[$slug] = (int) $ex->ID;
+		$same = trim($ex->post_content) === trim($html);
+		if (!$upd) { $say("$slug: existuje ({$ex->post_status}, ID {$ex->ID}) – ponechané" . ($same ? '' : ', obsah sa líši od šablóny')); continue; }
+		if ($same) { $say("$slug: obsah zhodný – bez zmeny"); continue; }
+		if ($apply) { wp_update_post(['ID' => $ex->ID, 'post_content' => trim($html)]); }
+		$say("$slug: " . ($apply ? 'aktualizované' : 'aktualizovalo by sa') . " (stav {$ex->post_status} ostáva)" . ($ph ? ", zástupné texty: $ph" : ''));
+		continue;
+	}
+	if (!$apply) { $say("$slug: chýba – vytvoril by sa koncept" . ($ph ? " (zástupné texty: $ph)" : '')); continue; }
+	$id = wp_insert_post(['post_type' => 'page', 'post_status' => 'draft', 'post_title' => $title, 'post_name' => $slug, 'post_content' => trim($html), 'comment_status' => 'closed'], true);
+	if (is_wp_error($id)) { $say("$slug: CHYBA " . $id->get_error_message()); continue; }
 	$ids[$slug] = (int) $id;
-	WP_CLI::log("$slug → $id");
+	$say("$slug: vytvorený koncept $id" . ($ph ? " (zástupné texty: $ph – pred zverejnením doplniť)" : ''));
 }
-if (!empty($ids['ochrana-osobnych-udajov'])) update_option('wp_page_for_privacy_policy', $ids['ochrana-osobnych-udajov']);
+
+$public = static function ($id) {
+	$p = get_post($id);
+	return $p && $p->post_status === 'publish' && strpos($p->post_content, '[DOPLNIŤ') === false;
+};
+
+// Zásady ochrany údajov – iba zverejnená stránka bez zástupných textov.
+$pp = $ids['ochrana-osobnych-udajov'] ?? 0;
+if ($pp && $public($pp)) {
+	if ((int) get_option('wp_page_for_privacy_policy') !== $pp) { if ($apply && $doMenu) update_option('wp_page_for_privacy_policy', $pp); $say('zásady ochrany údajov: ' . ($apply && $doMenu ? 'nastavené' : 'nastavili by sa') . " na $pp"); }
+} elseif ($pp) {
+	$say('zásady ochrany údajov: stránka nie je zverejnená alebo má zástupné texty – nastavenie WordPressu sa nemení');
+}
 
 // Menu v pätičke
 $menu = wp_get_nav_menu_object('Footer Menu');
-if ($menu) {
-	$have = [];
-	foreach ((array) wp_get_nav_menu_items($menu->term_id) as $it) $have[] = (int) $it->object_id . '|' . $it->url;
+if (!$menu) {
+	$say('POZOR: menu „Footer Menu“ neexistuje – položky sa nepridali. Vytvorte ho alebo upravte názov v skripte.');
+} else {
+	$items = (array) wp_get_nav_menu_items($menu->term_id, ['post_status' => 'any']);
 	$pos = 10;
 	foreach (['o-nas', 'ako-hodnotime', 'zodpovedne-hranie', 'kontakt', 'ochrana-osobnych-udajov'] as $slug) {
-		if (empty($ids[$slug])) continue;
-		$pos++;
-		$exists = false; foreach ($have as $h) if (strpos($h, $ids[$slug] . '|') === 0) $exists = true;
-		if (!$exists) wp_update_nav_menu_item($menu->term_id, 0, ['menu-item-object-id' => $ids[$slug], 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-position' => $pos]);
+		$pid = $ids[$slug] ?? 0; $pos++;
+		if (!$pid) continue;
+		$exists = false; foreach ($items as $it) if ((int) $it->object_id === $pid && $it->object === 'page') $exists = true;
+		if ($exists) continue;
+		if (!$public($pid)) { $say("menu: $slug sa nepridá – stránka nie je zverejnená alebo má zástupné texty"); continue; }
+		if ($apply && $doMenu) wp_update_nav_menu_item($menu->term_id, 0, ['menu-item-object-id' => $pid, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-position' => $pos]);
+		$say("menu: $slug " . ($apply && $doMenu ? 'pridané' : 'by sa pridalo'));
 	}
-	$cookie = false; foreach ($have as $h) if (substr($h, -9) === '#cookies') $cookie = true;
-	if (!$cookie) wp_update_nav_menu_item($menu->term_id, 0, ['menu-item-title' => 'Nastavenia cookies', 'menu-item-url' => '#cookies', 'menu-item-type' => 'custom', 'menu-item-classes' => 'sk-consent-open', 'menu-item-status' => 'publish', 'menu-item-position' => 30]);
-	WP_CLI::success('Pätička doplnená.');
+	// „Nastavenia cookies“: rozpozná aj absolútnu URL …/#cookies a triedu sk-consent-open; vždy najviac jedna položka.
+	$cookie = array_values(array_filter($items, static function ($it) {
+		$frag = (string) wp_parse_url((string) $it->url, PHP_URL_FRAGMENT);
+		return $frag === 'cookies' || in_array('sk-consent-open', (array) $it->classes, true);
+	}));
+	if (!$cookie) {
+		if ($apply && $doMenu) wp_update_nav_menu_item($menu->term_id, 0, ['menu-item-title' => 'Nastavenia cookies', 'menu-item-url' => '#cookies', 'menu-item-type' => 'custom', 'menu-item-classes' => 'sk-consent-open', 'menu-item-status' => 'publish', 'menu-item-position' => 30]);
+		$say('menu: Nastavenia cookies ' . ($apply && $doMenu ? 'pridané' : 'by sa pridalo'));
+	} elseif (count($cookie) > 1) {
+		$say('POZOR: menu má ' . count($cookie) . ' položky „Nastavenia cookies“ (ID ' . implode(', ', wp_list_pluck($cookie, 'ID')) . ') – ponechajte jednu.');
+	} else {
+		$say('menu: Nastavenia cookies existuje (ID ' . $cookie[0]->ID . ')');
+	}
 }

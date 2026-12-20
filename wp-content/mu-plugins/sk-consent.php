@@ -88,7 +88,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 /* ---------- Lišta a nastavenia (vždy v HTML, zobrazí ju skript) ---------- */
 add_action('wp_footer', static function () {
 	if (!sk_consent_on()) return;
-	$privacy = get_privacy_policy_url() ?: home_url('/ochrana-osobnych-udajov/');
+	$privacy = get_privacy_policy_url(); // prázdne, kým stránka zásad nie je zverejnená – odkaz sa vtedy nevypíše
 	?>
 <style id="sk-consent-css">
 .sk-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:100000;display:flex;justify-content:center;pointer-events:none}
@@ -115,7 +115,7 @@ add_action('wp_footer', static function () {
 	<div class="sk-consent-in">
 		<div class="sk-consent-txt">
 			<p id="sk-consent-t"><b>Cookies na tomto webe</b></p>
-			<p>Nevyhnutné cookies potrebujeme, aby web fungoval. S vaším súhlasom použijeme aj analytiku (Google Analytics) a upozornenia (OneSignal). Súhlas môžete kedykoľvek zmeniť v pätičke cez „Nastavenia cookies“. <a href="<?php echo esc_url($privacy); ?>">Ochrana osobných údajov</a></p>
+			<p>Nevyhnutné cookies potrebujeme, aby web fungoval. S vaším súhlasom použijeme aj analytiku (Google Analytics) a upozornenia (OneSignal). Súhlas môžete kedykoľvek zmeniť v pätičke cez „Nastavenia cookies“.<?php if ($privacy) : ?> <a href="<?php echo esc_url($privacy); ?>">Ochrana osobných údajov</a><?php endif; ?></p>
 			<div class="sk-consent-opts" hidden>
 				<label><input type="checkbox" checked disabled> Nevyhnutné <small>vždy zapnuté</small></label>
 				<label><input type="checkbox" name="a"> Analytika <small>Google Analytics</small></label>
