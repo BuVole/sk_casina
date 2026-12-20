@@ -60,7 +60,8 @@ add_action('template_redirect', static function () {
 	if (!sk_seo_host() || is_admin()) return;
 	$path = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
 	if (isset(SK_REDIRECTS[$path])) { wp_safe_redirect(home_url(SK_REDIRECTS[$path]), 301); exit; }
-	if (is_author()) { wp_safe_redirect(home_url('/'), 301); exit; }
+	// Archívy autorov presmerujeme, okrem autorov recenzií s vlastným profilom (sk-recenzia.php).
+	if (is_author() && !(function_exists('sk_review_author_ids') && in_array((int) get_queried_object_id(), sk_review_author_ids(), true))) { wp_safe_redirect(home_url('/'), 301); exit; }
 	if (is_page() && in_array(get_queried_object_id(), sk_demo_ids(), true)) {
 		global $wp_query;
 		$wp_query->set_404();
@@ -71,7 +72,7 @@ add_action('template_redirect', static function () {
 
 /* ---------- Robots (noindex) ---------- */
 add_filter('wp_robots', static function ($r) {
-	if (sk_seo_host() && !is_admin() && sk_noindex_here()) { unset($r['index']); $r['noindex'] = true; $r['follow'] = true; }
+	if (sk_seo_host() && !is_admin() && sk_noindex_here()) { unset($r['index']); $r['noindex'] = true; if (empty($r['nofollow'])) $r['follow'] = true; }
 	return $r;
 }, 20);
 add_filter('wpseo_robots', static fn($s) => (sk_seo_host() && sk_noindex_here()) ? 'noindex, follow' : $s, 20);

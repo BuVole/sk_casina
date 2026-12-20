@@ -13,22 +13,13 @@ const SK_REVIEW_CRITERIA = [
 	'casino_rating_customer' => 'Zákaznícka podpora',
 ];
 
-/**
- * TESTOVACÍ autor a snímky – len na ukážku rozloženia. Pred spustením nahradí konkrétny autor
- * (meno, rola, medailón, fotka) a skutočné snímky z testu. Pri 'test' => true sa zobrazí štítok „test“.
+/*
+ * Autor recenzie: používateľ WordPressu vybraný pri kasíne (meta „sk_review_author“, pole v administrácii).
+ * Rola: meta používateľa „sk_author_role“, medailón: „Životopisné údaje“ v profile, fotka: meta „sk_author_photo“ (ID obrázka).
+ * Bez vybraného autora sa uvádza pravdivé redakčné autorstvo („Redakcia …“) – nič sa nevymýšľa.
+ * Snímky z kontroly: meta „sk_review_shots“ = ID obrázkov z knižnice médií oddelené čiarkou (popis a dátum z obrázka).
+ * Bez snímok sa sekcia nezobrazí.
  */
-const SK_REVIEW_AUTHOR = [
-	'test'  => true,
-	'name'  => 'Ján Novák',
-	'role'  => 'Redaktor, recenzie online kasín',
-	'bio'   => 'Online kasína so slovenskou licenciou sleduje od roku 2019. Pri recenziách kontroluje licenciu v zozname ÚRHH, registračný formulár, platobné metódy, bonusové podmienky a dostupnosť podpory. Ukážkový text – doplní konkrétny autor.',
-	'photo' => '',
-];
-const SK_REVIEW_SHOTS = [
-	['Lobby a filtre hier', 'Snímka z lobby kasína'],
-	['Registračný formulár', 'Prvý krok registrácie'],
-	['Pokladňa a platby', 'Ponuka platobných metód'],
-];
 
 function sk_review_on(): bool {
 	return function_exists('sk_design_active') && sk_design_active() && is_singular('casino');
@@ -67,31 +58,67 @@ function sk_review_updated(int $id): int {
 	return (int) get_post_modified_time('U', true, $id);
 }
 
+/**
+ * Hodnotenie redakcie – jedno pravidlo pre detail, lištu, alternatívy aj karty:
+ * pri všetkých štyroch kritériách priemer (metodika), inak uložená celková známka (chýbajúce kritériá sa nedopočítavajú).
+ */
 function sk_review_data(int $id): array {
 	$scores = [];
 	foreach (SK_REVIEW_CRITERIA as $k => $label) {
 		$v = get_post_meta($id, $k, true);
 		if ($v !== '' && is_numeric($v)) $scores[$label] = (float) $v;
 	}
-	$overall = get_post_meta($id, 'casino_overall_rating', true);
-	$overall = is_numeric($overall) ? (float) $overall : ($scores ? array_sum($scores) / count($scores) : 0.0);
-	$isAvg = $scores && count($scores) === 4 && abs(array_sum($scores) / 4 - $overall) < 0.01;
-	return ['name' => sk_review_name($id), 'overall' => $overall, 'scores' => $scores, 'avg' => $isAvg, 'updated' => sk_review_updated($id)];
+	$stored = get_post_meta($id, 'casino_overall_rating', true);
+	$stored = is_numeric($stored) ? (float) $stored : null;
+	$full = count($scores) === count(SK_REVIEW_CRITERIA);
+	$overall = $full ? array_sum($scores) / count($scores) : (float) ($stored ?? 0);
+	return ['name' => sk_review_name($id), 'overall' => $overall, 'scores' => $scores, 'avg' => $full, 'stored' => $stored,
+		'mismatch' => $full && $stored !== null && abs($stored - $overall) >= 0.005, 'updated' => sk_review_updated($id)];
 }
 
-function sk_review_author(): string {
-	return SK_REVIEW_AUTHOR['name'] ?: 'Redakcia ' . html_entity_decode(get_bloginfo('name'), ENT_QUOTES, 'UTF-8');
+/** Zaokrúhlenie hodnotenia na jedno desatinné miesto (rovnako ako karty kasín). */
+function sk_review_score_label(float $v): string {
+	return number_format(round($v + 1e-9, 1), 1, ',', '');
 }
 
-function sk_review_avatar(string $cls = 'skr-ava'): string {
-	$a = SK_REVIEW_AUTHOR;
-	if ($a['photo']) return '<img class="' . $cls . '" src="' . esc_url($a['photo']) . '" alt="' . esc_attr($a['name']) . '" loading="lazy">';
-	$ini = implode('', array_map(static fn($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/u', trim($a['name'])), 0, 2)));
+/** Vybraný autor recenzie alebo null (redakčné autorstvo). */
+function sk_review_author_user(int $id): ?WP_User {
+	$uid = (int) get_post_meta($id, 'sk_review_author', true);
+	$u = $uid ? get_userdata($uid) : false;
+	return ($u && trim($u->display_name) !== '' && user_can($u, 'edit_posts')) ? $u : null;
+}
+
+function sk_review_author(int $id = 0): string {
+	$u = $id ? sk_review_author_user($id) : null;
+	return $u ? $u->display_name : 'Redakcia ' . html_entity_decode(get_bloginfo('name'), ENT_QUOTES, 'UTF-8');
+}
+
+/** Profil autora: archív autora, ak má zverejnené články; inak medailón priamo v recenzii. */
+function sk_review_author_url(int $id): string {
+	$u = sk_review_author_user($id);
+	if (!$u) return home_url('/o-nas/');
+	return count_user_posts($u->ID, 'post', true) > 0 ? get_author_posts_url($u->ID) : get_permalink($id) . '#skr-autor';
+}
+
+function sk_review_avatar(int $id, string $cls = 'skr-ava'): string {
+	$u = sk_review_author_user($id);
+	$photo = $u ? (int) get_user_meta($u->ID, 'sk_author_photo', true) : 0;
+	if ($photo && ($src = wp_get_attachment_image_url($photo, 'thumbnail'))) return '<img class="' . $cls . '" src="' . esc_url($src) . '" alt="' . esc_attr($u->display_name) . '" loading="lazy" width="72" height="72">';
+	$name = $u ? $u->display_name : 'SK';
+	$ini = implode('', array_map(static fn($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/u', trim($name)), 0, 2)));
 	return '<span class="' . $cls . '" aria-hidden="true">' . esc_html(mb_strtoupper($ini)) . '</span>';
 }
 
-function sk_review_test_tag(): string {
-	return SK_REVIEW_AUTHOR['test'] ? ' <em class="skr-test">test</em>' : '';
+/** Skutočné snímky z kontroly (prílohy). */
+function sk_review_shots(int $id): array {
+	$ids = array_filter(array_map('intval', preg_split('/[\s,;]+/', (string) get_post_meta($id, 'sk_review_shots', true))));
+	$out = [];
+	foreach ($ids as $aid) {
+		if (get_post_type($aid) !== 'attachment' || !wp_attachment_is_image($aid)) continue;
+		$cap = trim(wp_get_attachment_caption($aid)) ?: trim((string) get_post_meta($aid, '_wp_attachment_image_alt', true));
+		$out[] = ['id' => $aid, 'caption' => $cap, 'alt' => trim((string) get_post_meta($aid, '_wp_attachment_image_alt', true)) ?: $cap, 'date' => get_post_time('U', true, $aid)];
+	}
+	return $out;
 }
 
 function sk_review_terms(int $id, string $tax): array {
@@ -147,12 +174,14 @@ add_filter('the_content', static function ($html) {
 	if ($d['overall'] <= 0) return $html;
 
 	$head = '<aside class="skr-meta" aria-label="O tejto recenzii">';
-	$head .= '<div class="skr-score"><b>' . esc_html(sk_review_num($d['overall'])) . '</b><span>/ 5</span><small>Hodnotenie redakcie</small></div>';
-	$head .= '<div class="skr-facts"><p class="skr-by">' . sk_review_avatar() . '<span><span class="skr-nm">Recenziu pripravil <a href="#skr-autor"><strong>' . esc_html(sk_review_author()) . '</strong></a>' . sk_review_test_tag() . '</span><small>' . esc_html(SK_REVIEW_AUTHOR['role']) . '</small></span></p>';
+	$au = sk_review_author_user($id);
+	$role = $au ? trim((string) get_user_meta($au->ID, 'sk_author_role', true)) : 'Recenzie podľa jednotnej metodiky';
+	$head .= '<div class="skr-score"><b>' . esc_html(sk_review_score_label($d['overall'])) . '</b><span>/ 5</span><small>Hodnotenie redakcie</small></div>';
+	$head .= '<div class="skr-facts"><p class="skr-by">' . sk_review_avatar($id) . '<span><span class="skr-nm">' . ($au ? 'Recenziu pripravil' : 'Recenziu pripravila') . ' <a href="#skr-autor"><strong>' . esc_html(sk_review_author($id)) . '</strong></a></span>' . ($role !== '' ? '<small>' . esc_html($role) . '</small>' : '') . '</span></p>';
 	$head .= '<p class="skr-date">Aktualizované: <time datetime="' . esc_attr(wp_date('Y-m-d', $d['updated'])) . '">' . esc_html(wp_date('j. n. Y', $d['updated'])) . '</time></p>';
 	if ($d['scores']) {
 		$head .= '<details class="skr-how"><summary>Ako hodnotíme</summary>';
-		$head .= '<p>' . ($d['avg'] ? 'Celkové hodnotenie je priemer štyroch kritérií, každé na stupnici 1 až 5:' : 'Hodnotenie redakcie vychádza z týchto kritérií (stupnica 1 až 5):') . '</p><ul>';
+		$head .= '<p>' . ($d['avg'] ? 'Celkové hodnotenie je priemer štyroch kritérií, každé na stupnici 1 až 5, zaokrúhlený na jedno desatinné miesto:' : 'Niektoré kritériá zatiaľ nie sú ohodnotené, preto uvádzame celkové hodnotenie redakcie. Ohodnotené kritériá (stupnica 1 až 5):') . '</p><ul>';
 		foreach ($d['scores'] as $label => $v) $head .= '<li><span>' . esc_html($label) . '</span><b>' . esc_html(sk_review_num($v)) . '</b></li>';
 		$head .= '</ul><p class="skr-more"><a href="' . esc_url(home_url('/ako-hodnotime/')) . '">Podrobne o hodnotení →</a></p></details>';
 	}
@@ -165,15 +194,28 @@ add_filter('the_content', static function ($html) {
 		$html = preg_replace('~<h2[\s>]~i', '<!--sk-toc--><!--skr-toc-->$0', $html, 1);
 	}
 
-	// Snímky z testu pred druhým H2.
-	$shots = '<figure class="skr-shots"><figcaption><b>Snímky z našej kontroly</b>' . sk_review_test_tag() . '<span>Ako vyzerá ' . esc_html($d['name']) . ' po otvorení webu</span></figcaption><ul>';
-	foreach (SK_REVIEW_SHOTS as $sh) $shots .= '<li><div class="skr-shot-ph" role="img" aria-label="' . esc_attr($sh[1]) . '"><span>' . esc_html($sh[1]) . '</span></div><p>' . esc_html($sh[0]) . '</p></li>';
-	$shots .= '</ul></figure>';
-	$n = 0;
-	$html = preg_replace_callback('~<h2[\s>]~i', static function ($m) use (&$n, $shots) { return ++$n === 2 ? $shots . $m[0] : $m[0]; }, $html);
+	// Snímky z kontroly pred druhým H2 – iba skutočné obrázky; bez nich sa sekcia nezobrazí.
+	$list = sk_review_shots($id);
+	if ($list) {
+		$shots = '<figure class="skr-shots"><figcaption><b>Snímky z našej kontroly</b><span>' . esc_html($d['name']) . '</span></figcaption><ul>';
+		foreach ($list as $sh) {
+			$shots .= '<li>' . wp_get_attachment_image($sh['id'], 'large', false, ['alt' => $sh['alt'], 'loading' => 'lazy', 'class' => 'skr-shot-img'])
+				. '<p>' . esc_html($sh['caption']) . ' <time datetime="' . esc_attr(wp_date('Y-m-d', $sh['date'])) . '">' . esc_html(wp_date('j. n. Y', $sh['date'])) . '</time></p></li>';
+		}
+		$shots .= '</ul></figure>';
+		$n = 0;
+		$html = preg_replace_callback('~<h2[\s>]~i', static function ($m) use (&$n, $shots) { return ++$n === 2 ? $shots . $m[0] : $m[0]; }, $html);
+	}
 
-	// Medailón autora.
-	$bio = '<section class="skr-author" id="skr-autor">' . sk_review_avatar('skr-ava skr-ava-l') . '<div><p class="skr-author-k">O autorovi recenzie' . sk_review_test_tag() . '</p><p class="skr-author-n">' . esc_html(sk_review_author()) . '</p><p class="skr-author-r">' . esc_html(SK_REVIEW_AUTHOR['role']) . '</p><p class="skr-author-b">' . esc_html(SK_REVIEW_AUTHOR['bio']) . '</p></div></section>';
+	// Medailón autora (skutočný profil) alebo pravdivé redakčné autorstvo.
+	if ($au) {
+		$bio = '<section class="skr-author" id="skr-autor">' . sk_review_avatar($id, 'skr-ava skr-ava-l') . '<div><p class="skr-author-k">O autorovi recenzie</p><p class="skr-author-n"><a href="' . esc_url(get_author_posts_url($au->ID)) . '">' . esc_html($au->display_name) . '</a></p>'
+			. ($role !== '' ? '<p class="skr-author-r">' . esc_html($role) . '</p>' : '')
+			. (trim($au->description) !== '' ? '<p class="skr-author-b">' . esc_html($au->description) . '</p>' : '') . '</div></section>';
+	} else {
+		$bio = '<section class="skr-author" id="skr-autor">' . sk_review_avatar($id, 'skr-ava skr-ava-l') . '<div><p class="skr-author-k">O recenzii</p><p class="skr-author-n">' . esc_html(sk_review_author($id)) . '</p>'
+			. '<p class="skr-author-b">Recenzie pripravujeme podľa jednotnej metodiky a pravidelne ich aktualizujeme. <a href="' . esc_url(home_url('/ako-hodnotime/')) . '">Ako hodnotíme kasína</a> · <a href="' . esc_url(home_url('/o-nas/')) . '">O nás</a></p></div></section>';
+	}
 
 	// Alternatívy: iné kasína s najvyšším hodnotením redakcie.
 	$alts = get_posts(['post_type' => 'casino', 'post_status' => 'publish', 'posts_per_page' => 3, 'post__not_in' => [$id],
@@ -186,7 +228,7 @@ add_filter('the_content', static function ($html) {
 			$alt .= '<li><a href="' . esc_url(get_permalink($a)) . '">'
 				. (has_post_thumbnail($a) ? get_the_post_thumbnail($a, 'mercury-100-100', ['alt' => esc_attr($ad['name']), 'loading' => 'lazy']) : '<span class="skr-ph"></span>')
 				. '<span class="skr-alt-name">' . esc_html($ad['name']) . '</span>'
-				. '<span class="skr-alt-score">' . esc_html(sk_review_num($ad['overall'])) . ' / 5</span>'
+				. '<span class="skr-alt-score">' . esc_html(sk_review_score_label($ad['overall'])) . ' / 5</span>'
 				. (($pt = sk_review_pitch($id, $a->ID)) !== '' ? '<span class="skr-alt-why">' . implode('', array_map(static fn($x) => '<span>' . esc_html(mb_strtoupper(mb_substr($x, 0, 1)) . mb_substr($x, 1)) . '</span>', explode(' · ', $pt))) . '</span>' : '')
 				. '<span class="skr-alt-go">Recenzia →</span></a></li>';
 		}
@@ -211,7 +253,7 @@ add_action('template_redirect', static function () {
 		$d = sk_review_data($id);
 		if ($d['overall'] <= 0) return $out;
 		// Plávajúca lišta: rovnaké číslo hodnotenia ako v recenzii a názov kasína bez slova „recenzia“.
-		$out = preg_replace('~(space-organization-float-bar-rating.*?<span>)\s*<i class="fas fa-star"></i>\s*[\d.,]+/5~s', '${1}' . sk_review_num($d['overall']) . ' / 5', $out, 1);
+		$out = preg_replace('~(space-organization-float-bar-rating.*?<span>)\s*<i class="fas fa-star"></i>\s*[\d.,]+/5~s', '${1}' . sk_review_score_label($d['overall']) . ' / 5', $out, 1);
 		$out = preg_replace('~(space-organization-float-bar-title-wrap[^>]*>)\s*[^<]*~', '${1}' . esc_html($d['name']), $out, 1);
 		// Plávajúca lišta: bonus kasína (z poľa „casino_terms_desc“, rovnaký text ako v karte kasína).
 		$terms = (string) get_post_meta($id, 'casino_terms_desc', true);
@@ -223,27 +265,94 @@ add_action('template_redirect', static function () {
 			$bonus = '<div class="skfb-bonus"><small>Bonus</small><b>' . esc_html($main) . '</b>' . ($rest !== '' ? '<span>' . esc_html($rest) . '</span>' : '') . '</div>';
 			$out = preg_replace('~<div class="space-organization-float-bar-button ~', $bonus . '$0', $out, 1);
 		}
+		// Redakčné hodnotenie vlastnou organizáciou nemá nárok na hviezdičky Google → bez Review/Rating.
+		// Article s pravdivým autorom; s Yoastom sa odkazuje na jeho WebPage a Organization (@id).
 		$home = home_url('/');
 		$site = html_entity_decode(get_bloginfo('name'), ENT_QUOTES, 'UTF-8');
-		$item = ['@type' => 'Organization', 'name' => $d['name']];
-		if ($logo = get_the_post_thumbnail_url($id, 'full')) $item['image'] = $logo;
-		$desc = trim(wp_strip_all_tags((string) get_post_meta($id, 'casino_short_desc', true)));
+		$url = get_permalink($id);
+		$au = sk_review_author_user($id);
+		$org = ['@type' => 'Organization', 'name' => $site, 'url' => $home];
+		if (defined('WPSEO_VERSION')) $org = ['@id' => $home . '#organization'];
 		$ld = [
-			'@context'      => 'https://schema.org',
-			'@type'         => 'Review',
-			'@id'           => get_permalink($id) . '#recenzia',
-			'name'          => html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8'),
-			'url'           => get_permalink($id),
-			'inLanguage'    => 'sk-SK',
-			'itemReviewed'  => $item,
-			'author'        => SK_REVIEW_AUTHOR['name'] ? ['@type' => 'Person', 'name' => SK_REVIEW_AUTHOR['name'], 'jobTitle' => SK_REVIEW_AUTHOR['role'], 'url' => get_permalink($id) . '#skr-autor'] : ['@type' => 'Organization', 'name' => sk_review_author(), 'url' => $home],
-			'publisher'     => ['@type' => 'Organization', 'name' => $site, 'url' => $home],
-			'datePublished' => get_post_time('c', true, $id),
-			'dateModified'  => wp_date('c', $d['updated']),
-			'reviewRating'  => ['@type' => 'Rating', 'ratingValue' => round($d['overall'], 2), 'bestRating' => 5, 'worstRating' => 1],
+			'@context'         => 'https://schema.org',
+			'@type'            => 'Article',
+			'@id'              => $url . '#recenzia',
+			'headline'         => html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8'),
+			'url'              => $url,
+			'mainEntityOfPage' => defined('WPSEO_VERSION') ? ['@id' => $url] : $url,
+			'inLanguage'       => 'sk-SK',
+			'author'           => $au ? ['@type' => 'Person', 'name' => $au->display_name, 'url' => sk_review_author_url($id)] : $org,
+			'publisher'        => $org,
+			'datePublished'    => get_post_time('c', true, $id),
+			'dateModified'     => wp_date('c', $d['updated']),
+			'about'            => ['@type' => 'Organization', 'name' => $d['name']],
 		];
-		if ($desc !== '') $ld['reviewBody'] = $desc;
+		if ($logo = get_the_post_thumbnail_url($id, 'full')) $ld['image'] = $logo;
 		$tag = '<script type="application/ld+json">' . wp_json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 		return preg_replace('~</head>~i', $tag . '</head>', $out, 1);
 	});
 }, 1);
+
+/* Yoast: na recenzii bez vybraného autora nevypisovať osobu „Admin“ (autor príspevku vo WordPresse). */
+add_filter('wpseo_schema_needs_author', static function ($need) {
+	return (is_singular('casino') && !sk_review_author_user(get_queried_object_id())) ? false : $need;
+});
+add_filter('wpseo_enhanced_slack_data', static function ($data) {
+	if (!is_singular('casino') || !is_array($data)) return $data;
+	foreach (array_keys($data) as $k) if (stripos((string) $k, 'written') !== false || stripos((string) $k, 'autor') !== false || stripos((string) $k, 'napísal') !== false) $data[$k] = sk_review_author(get_queried_object_id());
+	return $data;
+});
+
+/* ---------- Administrácia: autor a snímky pri kasíne ---------- */
+add_action('add_meta_boxes_casino', static function () {
+	add_meta_box('sk-review-meta', 'Recenzia – autor a snímky', static function ($post) {
+		wp_nonce_field('sk_review_meta', 'sk_review_meta_nonce');
+		$cur = (int) get_post_meta($post->ID, 'sk_review_author', true);
+		echo '<p><label for="sk_review_author"><b>Autor recenzie</b></label><br><select name="sk_review_author" id="sk_review_author" style="width:100%"><option value="0">— Redakcia (bez konkrétneho autora) —</option>';
+		foreach (get_users(['capability' => 'edit_posts', 'orderby' => 'display_name']) as $u) echo '<option value="' . (int) $u->ID . '"' . selected($cur, $u->ID, false) . '>' . esc_html($u->display_name) . '</option>';
+		echo '</select><br><small>Rola a fotka: profil používateľa (polia „sk_author_role“, „sk_author_photo“), medailón: Životopisné údaje.</small></p>';
+		echo '<p><label for="sk_review_shots"><b>Snímky z kontroly</b> (ID obrázkov, oddelené čiarkou)</label><input type="text" class="widefat" name="sk_review_shots" id="sk_review_shots" value="' . esc_attr((string) get_post_meta($post->ID, 'sk_review_shots', true)) . '"><small>Popis a dátum sa berú z obrázka. Bez snímok sa sekcia nezobrazí.</small></p>';
+	}, 'casino', 'side');
+});
+add_action('save_post_casino', static function ($id) {
+	if (!isset($_POST['sk_review_meta_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['sk_review_meta_nonce'])), 'sk_review_meta') || !current_user_can('edit_post', $id)) return;
+	$a = (int) ($_POST['sk_review_author'] ?? 0);
+	$a ? update_post_meta($id, 'sk_review_author', $a) : delete_post_meta($id, 'sk_review_author');
+	$sh = implode(',', array_filter(array_map('intval', preg_split('/[\s,;]+/', sanitize_text_field(wp_unslash($_POST['sk_review_shots'] ?? ''))))));
+	$sh ? update_post_meta($id, 'sk_review_shots', $sh) : delete_post_meta($id, 'sk_review_shots');
+});
+add_action('show_user_profile', 'sk_review_user_fields');
+add_action('edit_user_profile', 'sk_review_user_fields');
+function sk_review_user_fields($u): void {
+	echo '<h2>Autor recenzií (SK)</h2><table class="form-table"><tr><th><label for="sk_author_role">Rola</label></th><td><input type="text" class="regular-text" name="sk_author_role" id="sk_author_role" value="' . esc_attr((string) get_user_meta($u->ID, 'sk_author_role', true)) . '"></td></tr>'
+		. '<tr><th><label for="sk_author_photo">Fotka (ID obrázka)</label></th><td><input type="number" name="sk_author_photo" id="sk_author_photo" value="' . esc_attr((string) get_user_meta($u->ID, 'sk_author_photo', true)) . '"></td></tr></table>';
+}
+add_action('personal_options_update', 'sk_review_user_save');
+add_action('edit_user_profile_update', 'sk_review_user_save');
+function sk_review_user_save($uid): void {
+	if (!current_user_can('edit_user', $uid)) return;
+	check_admin_referer('update-user_' . $uid);
+	update_user_meta($uid, 'sk_author_role', sanitize_text_field(wp_unslash($_POST['sk_author_role'] ?? '')));
+	update_user_meta($uid, 'sk_author_photo', (int) ($_POST['sk_author_photo'] ?? 0));
+}
+
+/** Používatelia vybraní ako autori recenzií – ich profil (archív autora) sa nepresmerúva. */
+function sk_review_author_ids(): array {
+	global $wpdb;
+	return array_map('intval', $wpdb->get_col("SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = 'sk_review_author' AND meta_value > 0"));
+}
+
+/* ---------- WP-CLI: kontrola hodnotení ---------- */
+if (defined('WP_CLI') && WP_CLI) {
+	/** wp sk-recenzia skore – priemer kritérií oproti uloženej celkovej známke (rozpory pred opravou dát). */
+	WP_CLI::add_command('sk-recenzia skore', static function ($a, $assoc) {
+		$rows = [];
+		foreach (get_posts(['post_type' => 'casino', 'post_status' => 'publish', 'numberposts' => -1]) as $p) {
+			$d = sk_review_data($p->ID);
+			$rows[] = ['ID' => $p->ID, 'kasino' => $d['name'], 'kriteria' => count($d['scores']) . '/4', 'priemer' => $d['avg'] ? round($d['overall'], 2) : '—',
+				'ulozene' => $d['stored'] ?? '—', 'zobrazene' => sk_review_score_label($d['overall']), 'stav' => !$d['avg'] ? 'neúplné kritériá' : ($d['mismatch'] ? 'ROZPOR' : 'OK'),
+				'autor' => sk_review_author($p->ID), 'snimky' => count(sk_review_shots($p->ID))];
+		}
+		WP_CLI\Utils\format_items($assoc['format'] ?? 'table', $rows, array_keys($rows[0]));
+	});
+}
