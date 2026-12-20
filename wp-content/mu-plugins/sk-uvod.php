@@ -33,9 +33,8 @@ add_action('wp', static function(){
    [$first,$title,$calendar,$end]=$offsets;
    if (!($first<$title && $title<$calendar && $calendar<$end)) return $html;
    $rows=''; $n=0;
-   $q=new WP_Query(['post_type'=>'casino-kalendar','post_status'=>'publish','posts_per_page'=>4,'no_found_rows'=>true,
-    'meta_key'=>'top_kalendar','orderby'=>['meta_value'=>'DESC','date'=>'DESC']]);
-   foreach($q->posts as $p){
+   $posts=function_exists('sk_kal_visible_posts')?sk_kal_visible_posts('','date'):[];
+   foreach($posts as $p){
     $rel=function_exists('get_field')?get_field('kalendar_kasino',$p->ID):null;
     $cid=(is_array($rel)&&!empty($rel[0]->ID))?$rel[0]->ID:0;
     $url=function_exists('get_field')?(string)get_field('kalendar_url',$p->ID):'';

@@ -350,66 +350,22 @@ add_action('wp_enqueue_scripts', 'mercury_dequeue_scripts', 11);
 
 /* zacatek kalendare */
 
-function check_and_trash_expired_post($post_id)
-{
-    $current_date = new DateTime(current_time('Y-m-d'));
-    $current_date_str = $current_date->format('Y-m-d');
-
-    $future_dates = get_field('dalsi_zobrazeni', $post_id);
-    $todays_date_found = false;
-    $future_date_found = false;
-    $all_dates_past = true;
-
-    if ($future_dates) {
-        foreach ($future_dates as $date) {
-            $repeat_date = DateTime::createFromFormat('j.n.Y', $date['dalsi_den']);
-            if ($repeat_date) {
-                $repeat_date_str = $repeat_date->format('Y-m-d');
-
-                if ($repeat_date_str === $current_date_str) {
-                    $todays_date_found = true;
-                    $all_dates_past = false;
-                    break;
-                }
-
-                if ($repeat_date_str > $current_date_str) {
-                    $future_date_found = true;
-                    $all_dates_past = false;
-                }
-            }
-        }
-    }
-
-    if ($todays_date_found) {
-        wp_update_post(array(
-            'ID' => $post_id,
-            'post_status' => 'publish'
-        ));
-    } elseif ($future_date_found) {
-        wp_update_post(array(
-            'ID' => $post_id,
-            'post_status' => 'draft'
-        ));
-    } elseif ($all_dates_past) {
-        wp_trash_post($post_id);
-    }
-}
-
-
+/*
+ * Stav položiek kalendára (schválenie redakcie, platnosť, archív, cron) rieši
+ * mu-plugin sk-kalendar-stav.php. Tu zostáva iba generovanie dní z polí ACF.
+ * Funkcia nikdy sama nezverejní neschválenú položku – stav nastaví sk_kal_sync().
+ */
 
 add_action('acf/save_post', 'update_kalendar_fields', 20);
 
 function update_kalendar_fields($post_id)
 {
-    $post_type = get_post_type($post_id);
-
-    if ($post_type != 'casino-kalendar') {
+    if (get_post_type($post_id) !== 'casino-kalendar') {
         return;
     }
 
-    $publish_date = get_post_field('post_date', $post_id);
-    $publish_date_formatted = date('j.n.Y', strtotime($publish_date));
-    $today_date_formatted = date('j.n.Y');
+    $publish_date_formatted = get_post_time('j.n.Y', false, $post_id); // miestny čas WordPressu
+    $today_date_formatted = wp_date('j.n.Y');
 
     $kalendar_datum = get_field('kalendar_datum', $post_id);
     $kalendar_konec = get_field('kalendar_konec', $post_id);
@@ -425,92 +381,63 @@ function update_kalendar_fields($post_id)
         update_field('kalendar_konec', $kalendar_konec, $post_id);
     }
 
-    $start_date = strtotime($kalendar_datum);
-    $end_date = strtotime($kalendar_konec);
+    // Dátumy sú len kalendárne dni; počítame v UTC, aby prechod na letný čas neposunul deň.
+    $utc = new DateTimeZone('UTC');
+    $start = DateTime::createFromFormat('!j.n.Y', (string) $kalendar_datum, $utc);
+    $end = DateTime::createFromFormat('!j.n.Y', (string) $kalendar_konec, $utc);
 
-    delete_field('dalsi_zobrazeni', $post_id);
-    $initial_dates = [];
-    $status = 'draft';
-
-    for ($date = $start_date; $date <= $end_date; $date = strtotime('+1 day', $date)) {
-        $date_formatted = date(
-            'j.n.Y',
-            $date
-        );
-        $initial_dates[] = $date;
-        add_row('dalsi_zobrazeni', ['dalsi_den' => $date_formatted], $post_id);
-
-        if ($date_formatted == $today_date_formatted) {
-            $status = 'publish';
+    if (!$start || !$end || $end < $start || $start->diff($end)->days > 400) {
+        // Nečitateľné alebo nezmyselné dátumy: dni nemeníme, položka ide na ručnú kontrolu.
+        update_post_meta($post_id, '_sk_kal_kontrola', '1');
+        if (function_exists('sk_kal_sync')) {
+            sk_kal_sync((int) $post_id);
         }
+        return;
+    }
+
+    $days = [];
+    for ($d = clone $start; $d <= $end; $d->modify('+1 day')) {
+        $days[] = clone $d;
+    }
+
+    $all = [];
+    foreach ($days as $d) {
+        $all[$d->format('Ymd')] = $d->format('j.n.Y');
     }
 
     if ($opakovani) {
         $opakovani_frekvence = get_field('opakovani_frekvence', $post_id);
-        $opakovani_pocet = get_field('opakovani_pocet', $post_id);
-
-        if (!$opakovani_pocet) {
-            $opakovani_pocet = 1;
-        }
+        $opakovani_pocet = max(1, (int) get_field('opakovani_pocet', $post_id));
 
         for ($i = 1; $i <= $opakovani_pocet; $i++) {
-            foreach ($initial_dates as $date) {
+            foreach ($days as $d) {
+                $r = clone $d;
                 switch ($opakovani_frekvence) {
                     case 'tydne':
-                        $repeat_date = strtotime("+$i week", $date);
+                        $r->modify("+$i week");
                         break;
                     case 'mesicne':
-                        $repeat_date = strtotime("+$i month", $date);
+                        $r->modify("+$i month");
                         break;
                     default:
-                        $repeat_date = strtotime("+$i day", $date);
+                        $r->modify("+$i day");
                         break;
                 }
-                $date_formatted = date('j.n.Y', $repeat_date);
-                add_row(
-                    'dalsi_zobrazeni',
-                    ['dalsi_den' => $date_formatted],
-                    $post_id
-                );
-
-                if ($date_formatted == $today_date_formatted) {
-                    $status = 'publish';
-                }
+                $all[$r->format('Ymd')] = $r->format('j.n.Y');
             }
         }
     }
 
-    wp_update_post([
-        'ID' => $post_id,
-        'post_status' => $status
-    ]);
-}
+    ksort($all);
+    delete_field('dalsi_zobrazeni', $post_id);
+    foreach ($all as $date_formatted) {
+        add_row('dalsi_zobrazeni', ['dalsi_den' => $date_formatted], $post_id);
+    }
 
-if (!wp_next_scheduled('delete_expired_events_hook')) {
-    wp_schedule_event(strtotime('midnight'), 'daily', 'delete_expired_events_hook');
-}
-
-add_action('delete_expired_events_hook', 'delete_expired_events');
-
-function delete_expired_events()
-{
-    $args = [
-        'post_type' => 'casino-kalendar',
-        'posts_per_page' => -1,
-        'post_status' => 'any',
-        'fields' => 'ids',
-    ];
-
-    $events = get_posts($args);
-
-    if ($events) {
-        foreach ($events as $post_id) {
-            check_and_trash_expired_post($post_id);
-        }
+    if (function_exists('sk_kal_sync')) {
+        sk_kal_sync((int) $post_id);
     }
 }
-
-
 
 function kalendar_posttype()
 {

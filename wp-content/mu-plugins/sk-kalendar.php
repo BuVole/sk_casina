@@ -9,13 +9,11 @@ add_action('init', static function () {
 }, 99);
 
 function sk_kalendar_items(string $cat): array {
-	$q = new WP_Query([
-		'post_type' => 'casino-kalendar', 'post_status' => 'publish', 'posts_per_page' => -1, 'no_found_rows' => true,
-		'meta_key' => 'top_kalendar', 'orderby' => ['meta_value' => 'DESC', 'title' => 'ASC'],
-		'tax_query' => [['taxonomy' => 'casino_kalendar_category', 'field' => 'slug', 'terms' => $cat]],
-	]);
+	// Rovnaké pravidlo ako úvodná stránka: schválené redakciou a s výskytom dnes (sk-kalendar-stav.php).
+	// TOP navrch, položky bez meta top_kalendar sa nestratia.
+	$posts = function_exists('sk_kal_visible_posts') ? sk_kal_visible_posts($cat, 'title') : [];
 	$out = [];
-	foreach ($q->posts as $p) {
+	foreach ($posts as $p) {
 		$f = static fn($k) => function_exists('get_field') ? get_field($k, $p->ID) : get_post_meta($p->ID, $k, true);
 		$rel = $f('kalendar_kasino');
 		$cid = (is_array($rel) && !empty($rel[0]->ID)) ? $rel[0]->ID : 0;
