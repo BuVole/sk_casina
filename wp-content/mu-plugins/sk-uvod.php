@@ -43,7 +43,7 @@ add_action('wp', static function(){
     $logo=$cid?get_the_post_thumbnail_url($cid,'mercury-100-100'):'';
     $top=function_exists('get_field')&&get_field('top_kalendar',$p->ID);
     $text=trim(preg_replace('/\s+/u',' ',wp_strip_all_tags(get_the_excerpt($p))));
-    $text=preg_replace('/(?<![\p{L}\p{N}_\/.:&])#([^\s]+)/u','promo kód $1',$text);
+    $text=preg_replace('/(?<![\p{L}\p{N}_\/.:&])#([\p{L}\p{N}](?:[\p{L}\p{N}_-]*[\p{L}\p{N}])?)/u','promo kód $1',$text);
     if(mb_strlen($text)>90)$text=rtrim(mb_substr($text,0,88)).'…';
     $rows.='<li class="skx-row">';
     $rows.=$logo?'<img width="48" height="48" loading="lazy" alt="" src="'.esc_url($logo).'">':'<span class="skx-logo" aria-hidden="true"></span>';
@@ -56,7 +56,7 @@ add_action('wp', static function(){
    $date=wp_date('j. F');
    $intro='<section id="skx" lang="sk"><div class="skx-in">'
     .'<div class="skx-copy">'
-    .'<p class="skx-badge">Aktualizované denne o 9:00 · 18+</p>'
+    .'<p class="skx-badge">'.(($chk=function_exists('sk_kalendar_checked')?sk_kalendar_checked():0)?'Aktualizované '.esc_html(wp_date('j. n. \o G:i',$chk)):'Denné ponuky slovenských kasín').' · 18+</p>'
     .'<h1>Slovenské online kasína <span>a dnešné free spiny</span></h1>'
     .'<p class="skx-lead">Každý deň prechádzame licencované slovenské kasína a vyberáme free spiny, bonusy a súťaže na jednom mieste.</p>'
     .'<div class="skx-cta"><a class="skx-btn" href="/kalendar-free-spiny-dnes/">Pozrieť kalendár ponúk</a><a class="skx-btn skx-ghost" href="/online-kasina/">Porovnať kasína</a></div>'

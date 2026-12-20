@@ -1153,3 +1153,7 @@ body.sk-design .elementor-645 .elementor-widget-image :is(figure,.wp-caption){ma
 body.sk-design .elementor-645 .elementor-widget-image figcaption{margin:0!important}
 body.sk-design .space-default-widget:has(.space-news-1-item){display:none}
 }
+
+/* P1-08 kalendár: čas poslednej kontroly, oznámenia pre čítačky */
+body.sk-design .skk-checked:not(#skx *){margin:0 0 10px!important;font-size:13px!important;color:#5b6787!important}
+body.sk-design .skk .screen-reader-text,body.sk-design .screen-reader-text{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

@@ -39,9 +39,17 @@ function sk_kalendar_items(string $cat): array {
 	return $out;
 }
 
+/** Čas poslednej redakčnej úpravy dnes viditeľných položiek kalendára (0 = žiadne údaje). */
+function sk_kalendar_checked(): int {
+	$t = 0;
+	foreach (function_exists('sk_kal_visible_posts') ? sk_kal_visible_posts() : [] as $p) $t = max($t, (int) get_post_modified_time('U', true, $p));
+	return $t;
+}
+
 function sk_kalendar_text(string $excerpt): string {
 	$html = esc_html(trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($excerpt))));
-	return preg_replace_callback('/(?<![\p{L}\p{N}_\/.:&])#([^\s]+)/u', static function ($m) {
+	// Kód = písmená, číslice, „_“ a „-“; koncová interpunkcia („#ABC123,“) ostáva textom.
+	return preg_replace_callback('/(?<![\p{L}\p{N}_\/.:&])#([\p{L}\p{N}](?:[\p{L}\p{N}_-]*[\p{L}\p{N}])?)/u', static function ($m) {
 		$code = html_entity_decode($m[1], ENT_QUOTES, 'UTF-8');
 		return '<button type="button" class="skk-code" data-code="' . esc_attr($code) . '" aria-label="Kopírovať promo kód ' . esc_attr($code) . '">'
 			. '<span>' . esc_html($code) . '</span><em>Kopírovať</em></button>';
@@ -64,11 +72,14 @@ function sk_kalendar_render(): string {
 	$date = wp_date('j. F Y');
 	ob_start();
 	echo '<div class="skk" id="skk">';
+	$chk = sk_kalendar_checked();
+	echo '<p class="skk-checked">' . ($chk ? 'Naposledy aktualizované: <time datetime="' . esc_attr(wp_date('c', $chk)) . '">' . esc_html(wp_date('j. n. Y \o G:i', $chk)) . '</time>' : 'Denný prehľad ponúk slovenských kasín') . '</p>';
+	echo '<div class="skk-live screen-reader-text" role="status" aria-live="polite"></div>';
 	echo '<div class="skk-bar"><div class="skk-date"><b>' . esc_html(wp_date('j')) . '</b><span>' . esc_html(wp_date('F')) . '</span></div>';
-	echo '<nav class="skk-tabs" aria-label="Kategórie kalendára"><button type="button" class="is-on" data-skk="all">Všetko <i>' . (int) $total . '</i></button>';
+	echo '<nav class="skk-tabs" aria-label="Kategórie kalendára"><button type="button" class="is-on" aria-pressed="true" data-skk="all">Všetko <i>' . (int) $total . '</i></button>';
 	foreach ($sections as $slug => $s) {
 		if (!$data[$slug]) continue;
-		echo '<button type="button" data-skk="' . esc_attr($slug) . '">' . esc_html($s[0]) . ' <i>' . count($data[$slug]) . '</i></button>';
+		echo '<button type="button" aria-pressed="false" data-skk="' . esc_attr($slug) . '">' . esc_html($s[0]) . ' <i>' . count($data[$slug]) . '</i></button>';
 	}
 	echo '</nav></div>';
 	$allsubs = []; $allcas = [];
@@ -80,11 +91,11 @@ function sk_kalendar_render(): string {
 	asort($allcas, SORT_NATURAL | SORT_FLAG_CASE);
 	if ($total > 1) {
 		echo '<div class="skk-filters"><div class="skk-fgroup"><span class="skk-flabel">Typ ponuky</span><div class="skk-chips" role="group" aria-label="Typ ponuky">';
-		echo '<button type="button" class="is-on" data-skk-sub="">Všetky</button>';
+		echo '<button type="button" class="is-on" aria-pressed="true" data-skk-sub="">Všetky</button>';
 		$terms = get_terms(['taxonomy' => 'casino_subcategory', 'hide_empty' => false]);
 		foreach (is_array($terms) ? $terms : [] as $t) if (!isset($allsubs[$t->slug])) $allsubs[$t->slug] = ['n' => $t->name, 'c' => 0];
 		uasort($allsubs, static fn($a, $b) => ($b['c'] <=> $a['c']) ?: strcmp($a['n'], $b['n']));
-		foreach ($allsubs as $sl => $x) echo '<button type="button" data-skk-sub="' . esc_attr($sl) . '"' . ($x['c'] ? '' : ' disabled') . '>' . esc_html($x['n']) . ' <i>' . (int) $x['c'] . '</i></button>';
+		foreach ($allsubs as $sl => $x) echo '<button type="button" aria-pressed="false" data-skk-sub="' . esc_attr($sl) . '"' . ($x['c'] ? '' : ' disabled') . '>' . esc_html($x['n']) . ' <i>' . (int) $x['c'] . '</i></button>';
 		echo '</div></div><div class="skk-selects">';
 		echo '<label class="skk-select"><span>Kasíno</span><select data-skk-casino><option value="">Všetky kasína</option>';
 		foreach ($allcas as $sl => $nm) echo '<option value="' . esc_attr($sl) . '">' . esc_html($nm) . '</option>';
@@ -144,15 +155,21 @@ function apply(){var filt=!!(st.sub||st.cas),tot=0,cnt={};
   cnt[k]=n;tot+=n;s.hidden=!n||(st.tab!=='all'&&st.tab!==k);});
  r.querySelectorAll('[data-skk]').forEach(function(b){var k=b.getAttribute('data-skk'),i=b.querySelector('i');if(i)i.textContent=k==='all'?tot:(cnt[k]||0);b.classList.toggle('is-off',k!=='all'&&!cnt[k]);});
  if(bn)bn.hidden=filt||st.tab!=='all';
- if(none)none.hidden=tot>0;}
-r.querySelectorAll('[data-skk]').forEach(function(b){b.addEventListener('click',function(){st.tab=b.getAttribute('data-skk');r.querySelectorAll('[data-skk]').forEach(function(x){x.classList.toggle('is-on',x===b)});apply();});});
-r.querySelectorAll('[data-skk-sub]').forEach(function(b){b.addEventListener('click',function(){st.sub=b.getAttribute('data-skk-sub');r.querySelectorAll('[data-skk-sub]').forEach(function(x){x.classList.toggle('is-on',x===b)});apply();});});
+ var vis=st.tab==='all'?tot:(cnt[st.tab]||0);
+ if(none)none.hidden=vis>0;
+ say(vis?('Zobrazené ponuky: '+vis):'Pre zvolený filter dnes nemáme žiadnu ponuku.');}
+var live=r.querySelector('.skk-live'),lt;function say(t){if(!live)return;clearTimeout(lt);lt=setTimeout(function(){live.textContent=t;},250);}
+function press(sel,b){r.querySelectorAll(sel).forEach(function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on?'true':'false');});}
+r.querySelectorAll('[data-skk]').forEach(function(b){b.addEventListener('click',function(){st.tab=b.getAttribute('data-skk');press('[data-skk]',b);apply();});});
+r.querySelectorAll('[data-skk-sub]').forEach(function(b){b.addEventListener('click',function(){st.sub=b.getAttribute('data-skk-sub');press('[data-skk-sub]',b);apply();});});
 var cs=r.querySelector('[data-skk-casino]'),ss=r.querySelector('[data-skk-sort]');
 if(cs)cs.addEventListener('change',function(){st.cas=cs.value;cs.closest('.skk-select').classList.toggle('is-set',!!cs.value);apply();});
 if(ss)ss.addEventListener('change',function(){st.sort=ss.value;apply();});
-var rs=r.querySelector('[data-skk-reset]');if(rs)rs.addEventListener('click',function(){st.sub='';st.cas='';if(cs){cs.value='';cs.closest('.skk-select').classList.remove('is-set');}r.querySelectorAll('[data-skk-sub]').forEach(function(x){x.classList.toggle('is-on',x.getAttribute('data-skk-sub')==='')});apply();});
+var rs=r.querySelector('[data-skk-reset]');if(rs)rs.addEventListener('click',function(){st.sub='';st.cas='';if(cs){cs.value='';cs.closest('.skk-select').classList.remove('is-set');}press('[data-skk-sub]',r.querySelector('[data-skk-sub=""]'));apply();});
 r.querySelectorAll('[data-skk-more]').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('.skk-more').forEach(function(i){i.classList.remove('skk-more')});b.remove();});});
-r.querySelectorAll('.skk-code').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-code');(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.classList.add('is-copied');b.querySelector('em').textContent='Skopírované';setTimeout(function(){b.classList.remove('is-copied');b.querySelector('em').textContent='Kopírovať'},1800)}).catch(function(){});});});
+r.querySelectorAll('.skk-code').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-code'),em=b.querySelector('em');
+ (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.classList.add('is-copied');em.textContent='Skopírované';say('Promo kód '+c+' je skopírovaný.');setTimeout(function(){b.classList.remove('is-copied');em.textContent='Kopírovať'},1800)})
+ .catch(function(){var s=window.getSelection(),g=document.createRange();g.selectNodeContents(b.querySelector('span'));s.removeAllRanges();s.addRange(g);em.textContent='Označené – skopírujte Ctrl+C';say('Kopírovanie nie je povolené. Kód '+c+' je označený, skopírujte ho ručne.');});});});
 })();
 </script>
 	<?php
