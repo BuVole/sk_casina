@@ -11,8 +11,18 @@ const SK_WEBP_MAX = 900;
 const SK_WEBP_Q   = 80;
 
 /** Treba pre súbor vytvoriť WebP kópiu? (WebP do 900 px je už v poriadku.) */
+/** Animované PNG (acTL) alebo WebP (ANIM) – takéto obrázky neprevádzame, aby sa nestratila animácia. */
+function sk_webp_animated(string $file): bool {
+	$h = @file_get_contents($file, false, null, 0, 4096);
+	if (!is_string($h)) return false;
+	if (strncmp($h, "\x89PNG", 4) === 0) return strpos($h, 'acTL') !== false;
+	if (strncmp($h, 'RIFF', 4) === 0 && substr($h, 8, 4) === 'WEBP') return strpos($h, 'ANIM') !== false;
+	return false;
+}
+
 function sk_webp_needed(string $file): bool {
 	if (!preg_match('~\.(jpe?g|png|webp)$~i', $file) || substr($file, -8) === '.sk.webp') return false;
+	if (!preg_match('~\.jpe?g$~i', $file) && sk_webp_animated($file)) return false;
 	if (preg_match('~\.webp$~i', $file)) {
 		$s = @getimagesize($file);
 		return $s && $s[0] > SK_WEBP_MAX;
@@ -26,9 +36,9 @@ function sk_webp_make(string $file, bool $force = false): bool {
 	$dest = $file . '.sk.webp';
 	if (!$force && is_file($dest) && filemtime($dest) >= filemtime($file)) return true;
 	try {
-		if (class_exists('Imagick')) {
+		if (class_exists('Imagick') && !(defined('SK_WEBP_NO_IMAGICK') && SK_WEBP_NO_IMAGICK)) {
 			$im = new Imagick($file);
-			if ($im->getNumberImages() > 1) $im = $im->coalesceImages()->getImage();
+			if ($im->getNumberImages() > 1) { $im->clear(); return false; } // animácia (APNG/animované WebP) – originál ostáva
 			$im->setImageColorspace(Imagick::COLORSPACE_SRGB);
 			if ($im->getImageWidth() > SK_WEBP_MAX) $im->resizeImage(SK_WEBP_MAX, 0, Imagick::FILTER_LANCZOS, 1);
 			$im->stripImage();
@@ -43,9 +53,15 @@ function sk_webp_make(string $file, bool $force = false): bool {
 			$sz = $e->get_size();
 			if ($sz['width'] > SK_WEBP_MAX) $e->resize(SK_WEBP_MAX, null);
 			$e->set_quality(SK_WEBP_Q);
-			$ok = !is_wp_error($e->save($dest . '.tmp', 'image/webp'));
+			// Editor WordPressu upravuje príponu podľa formátu – uložíme ako .webp a presunieme na .tmp.
+			$res = $e->save($dest . '.tmp.webp', 'image/webp');
+			$ok = !is_wp_error($res) && !empty($res['path']) && @rename($res['path'], $dest . '.tmp');
 		}
-		if ($ok && is_file($dest . '.tmp') && filesize($dest . '.tmp') > 0) return rename($dest . '.tmp', $dest);
+		if ($ok && is_file($dest . '.tmp') && filesize($dest . '.tmp') > 0) {
+			// Menší originál má prednosť (napr. už optimalizovaný obrázok) – kópiu nepoužijeme.
+			if (filesize($dest . '.tmp') >= filesize($file)) { @unlink($dest . '.tmp'); @unlink($dest); return false; }
+			return rename($dest . '.tmp', $dest);
+		}
 	} catch (Throwable $t) {
 		error_log('sk-webp: ' . $file . ': ' . $t->getMessage());
 	}
@@ -71,6 +87,17 @@ add_filter('wp_delete_file', static function ($file) {
 
 /** Na webe: adresy obrázkov z uploads nahradiť WebP kópiou, ak existuje; v srcset vynechať varianty širšie ako 900 px. */
 function sk_webp_rewrite(string $html): string {
+	// Meta značky (Open Graph, Twitter) a JSON-LD ponechajú originál vo väčšom rozlíšení pre sociálne siete a vyhľadávače.
+	$keep = [];
+	$html = preg_replace_callback('~<meta\b[^>]*>|<script\b[^>]*application/ld\+json[^>]*>.*?</script>~is', static function ($m) use (&$keep) {
+		$keep[] = $m[0];
+		return '<!--sk-webp-keep-' . (count($keep) - 1) . '-->';
+	}, $html);
+	$html = sk_webp_rewrite_urls($html);
+	return preg_replace_callback('~<!--sk-webp-keep-(\d+)-->~', static fn($m) => $keep[(int) $m[1]], $html);
+}
+
+function sk_webp_rewrite_urls(string $html): string {
 	$up = wp_get_upload_dir();
 	$baseUrl = preg_replace('~^https?:~', '', $up['baseurl']);
 	$baseDir = $up['basedir'];
@@ -98,6 +125,7 @@ function sk_webp_rewrite(string $html): string {
 
 add_action('template_redirect', static function () {
 	if (!function_exists('sk_design_active') || !sk_design_active() || is_feed() || is_robots()) return;
+	if (isset($_GET['sk_nowebp']) && !in_array(strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')), ['sk-casina.sk', 'www.sk-casina.sk'], true)) return; // porovnanie na deve
 	ob_start(static fn($out) => (is_string($out) && stripos($out, '<html') !== false) ? sk_webp_rewrite($out) : $out);
 }, 0);
 

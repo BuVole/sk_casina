@@ -84,15 +84,22 @@ function sk_kal_is_visible(int $id, ?string $day = null): bool {
  * @return WP_Post[]
  */
 function sk_kal_visible_posts($cat = '', string $order = 'title', int $limit = 0, ?string $day = null): array {
-	$args = [
-		'post_type' => SK_KAL_PT,
-		'post_status' => ['publish', 'draft'],
-		'posts_per_page' => -1,
-		'no_found_rows' => true,
-		'meta_query' => [['key' => SK_KAL_OK, 'value' => '1']],
-	];
-	if ($cat) $args['tax_query'] = [['taxonomy' => 'casino_kalendar_category', 'field' => 'slug', 'terms' => (array) $cat]];
-	$posts = array_values(array_filter((new WP_Query($args))->posts, static fn($p) => sk_kal_state($p->ID, $day) === 'today'));
+	// Jeden dotaz na požiadavku (kalendár má 4 sekcie, úvod zoznam aj čas kontroly) – výsledok sa ďalej len filtruje.
+	static $base = [];
+	$day = $day ?: sk_kal_today();
+	$key = $day . '|' . wp_cache_get_last_changed('posts'); // zmena príspevku cache zneplatní
+	if (!isset($base[$key])) {
+		$q = new WP_Query([
+			'post_type' => SK_KAL_PT,
+			'post_status' => ['publish', 'draft'],
+			'posts_per_page' => -1,
+			'no_found_rows' => true,
+			'meta_query' => [['key' => SK_KAL_OK, 'value' => '1']],
+		]);
+		$base[$key] = array_values(array_filter($q->posts, static fn($p) => sk_kal_state($p->ID, $day) === 'today'));
+	}
+	$posts = $base[$key];
+	if ($cat) $posts = array_values(array_filter($posts, static fn($p) => has_term((array) $cat, 'casino_kalendar_category', $p)));
 	usort($posts, static function ($a, $b) use ($order) {
 		$ta = (int) (bool) get_post_meta($a->ID, 'top_kalendar', true);
 		$tb = (int) (bool) get_post_meta($b->ID, 'top_kalendar', true);
