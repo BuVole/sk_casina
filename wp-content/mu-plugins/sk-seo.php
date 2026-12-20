@@ -104,8 +104,22 @@ function sk_trim_desc(string $t, int $max = 155): string {
 	return rtrim(mb_substr($cut, 0, $sp ?: $max - 1), " ,.;:–-") . '…';
 }
 
+/** Vlastný popis archívov (stránka noviniek, kategórie, taxonómie) – ak ho nemajú nastavený v Yoaste. */
+function sk_archive_desc(): string {
+	if (is_home() && !is_front_page()) {
+		return 'Novinky zo slovenského trhu online kasín: zmeny zákonov, dane z výhier, výbery, nové kasína so slovenskou licenciou a bonusy.';
+	}
+	if (is_category() || is_tag() || is_tax()) {
+		$t = get_queried_object();
+		if (!$t instanceof WP_Term) return '';
+		$d = sk_trim_desc((string) term_description($t));
+		return $d !== '' ? $d : sk_trim_desc($t->name . ' – prehľad na SK casina: aktuálne ponuky a články o slovenských online kasínach.');
+	}
+	return '';
+}
+
 function sk_auto_desc(): string {
-	if (!is_singular()) return '';
+	if (!is_singular()) return sk_archive_desc();
 	$id = get_queried_object_id();
 	$post = get_post($id);
 	if (!$post) return '';
@@ -116,6 +130,9 @@ function sk_auto_desc(): string {
 		foreach ($m[1] as $p) { if (mb_strlen(trim(wp_strip_all_tags($p))) > 60) { $src = $p; break; } }
 	}
 	$d = sk_trim_desc((string) $src);
+	if ($d === '' && $post->post_type === 'page' && $post->post_name === 'novinky') {
+		$d = 'Novinky zo slovenského trhu online kasín: zmeny zákonov, dane z výhier, výbery, nové kasína so slovenskou licenciou a bonusy.';
+	}
 	if ($post->post_type === 'bonus' && $d !== '' && ($cid = sk_bonus_casino_id($id))) {
 		$name = trim(preg_replace('/\s+recenzia$/iu', '', get_the_title($cid)));
 		if ($name && mb_stripos($d, $name) === false && mb_stripos($post->post_title, $name) === false) $d = sk_trim_desc($name . ': ' . $d);
@@ -130,7 +147,7 @@ function sk_bonus_casino_id(int $id): int {
 
 add_filter('wpseo_metadesc', static fn($d) => (sk_seo_host() && trim((string) $d) === '') ? sk_auto_desc() : $d, 20);
 add_action('wp_head', static function () {
-	if (!sk_seo_host() || defined('WPSEO_VERSION') || !is_singular()) return;
+	if (!sk_seo_host() || defined('WPSEO_VERSION') || !(is_singular() || is_home() || is_category() || is_tag() || is_tax())) return;
 	$d = sk_auto_desc();
 	if ($d !== '') echo '<meta name="description" content="' . esc_attr($d) . '">' . "\n";
 }, 2);

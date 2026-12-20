@@ -69,6 +69,7 @@ foreach (['added_post_meta', 'updated_post_meta', 'deleted_post_meta'] as $h) {
 add_action('pre_get_posts', static function (WP_Query $q) {
 	if (is_admin() || !empty($GLOBALS['sk_bonus_raw']) || $q->get('sk_bonus_vsetky')) return;
 	if (defined('REST_REQUEST') && REST_REQUEST) return; // automatizácia pracuje so všetkými
+	if (defined('WP_CLI') && WP_CLI && empty($GLOBALS['sk_bonus_cli_filter'])) return; // WP-CLI vidí všetky bonusy (test si filter zapne)
 	$pt = (array) $q->get('post_type');
 	if (!in_array('bonus', $pt, true)) return;
 	if ($q->is_main_query() && $q->is_singular()) return; // detail prošlého bonusu ostáva dostupný (noindex + náhrada)

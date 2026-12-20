@@ -53,6 +53,7 @@ $ok(!sk_bonus_is_expired($n) && get_post_meta($n, '_sk_bonus_kontrola', true) ==
 $ok(sk_bonus_end_label($y) === (new DateTimeImmutable($d(-1)))->format('j. n. Y'), 'zobrazený koniec včerajšieho = ' . sk_bonus_end_label($y) . ' (neposkočí o deň)');
 $ok(sk_bonus_is_expired($t, (new DateTimeImmutable($d(1)))->format('Ymd')), 'dnešný bude zajtra prošlý');
 
+$GLOBALS['sk_bonus_cli_filter'] = true; // správanie ako na webe
 // výpis ako v archíve (pôvodné vylúčenie kategórie 266) a bežný shortcode/WP_Query
 $arch = (new WP_Query(['post_type' => 'bonus', 'posts_per_page' => -1, 'fields' => 'ids', 'post__in' => $made,
 	'tax_query' => [['taxonomy' => 'bonus-category', 'field' => 'term_id', 'terms' => [266], 'operator' => 'NOT IN']]]))->posts;
