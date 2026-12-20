@@ -4,14 +4,14 @@
  * Description: Rovnaké HTML pre všetkých návštevníkov (bezpečné pre HTML cache). Google Analytics a OneSignal
  * server nikdy nevypíše – načíta ich až skript v prehliadači podľa platnej voľby. Súhlas je zvlášť pre analytiku
  * a pre upozornenia; odvolanie zastaví ďalšie spracovanie a zmaže dostupné analytické cookies.
- * Zapína sa iba na doménach zo SK_DESIGN_HOSTS (sk_seo_host), nezávisle od vzhľadu (SK_CONSENT_OFF ho vypne).
+ * Beží na vlastnej doméne webu nezávisle od vzhľadu a SEO; vypína ho iba SK_CONSENT_OFF.
  * Mimo produkcie beží v „suchom režime“: externé skripty sa nenačítajú, iba sa zaznamenajú (window.skConsentLog).
  */
 defined('ABSPATH') || exit;
 
 function sk_consent_on(): bool {
 	if (defined('SK_CONSENT_OFF') && SK_CONSENT_OFF) return false;
-	return !is_admin() && function_exists('sk_seo_host') && sk_seo_host();
+	return !is_admin() && function_exists('sk_own_host') && sk_own_host(); // nezávisle od SEO aj vzhľadu
 }
 
 /** Suchý režim: na devu / stagingu sa nič neposiela Googlu ani OneSignalu. */

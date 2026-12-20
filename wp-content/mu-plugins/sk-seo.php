@@ -18,9 +18,12 @@ const SK_DEMO_PAGES = [
 /** Staré adresy → nové (301). */
 const SK_REDIRECTS = ['casinos' => '/online-kasina/', 'novinky/blog' => '/novinky/'];
 
+/**
+ * SEO, súhlas a cache bežia na vlastnej doméne webu (doména z home_url) nezávisle od vzhľadu.
+ * Vypnutie: SK_SEO_OFF (SEO), SK_CONSENT_OFF (súhlas), SK_CACHE_OFF (pravidlá cache), SK_WEBP_OFF (WebP), SK_DESIGN_OFF (vzhľad).
+ */
 function sk_seo_host(): bool {
-	$hosts = defined('SK_DESIGN_HOSTS') ? SK_DESIGN_HOSTS : [];
-	return in_array(strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')), $hosts, true);
+	return !(defined('SK_SEO_OFF') && SK_SEO_OFF) && function_exists('sk_own_host') && sk_own_host();
 }
 
 function sk_demo_ids(): array {

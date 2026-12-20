@@ -12,10 +12,14 @@ if (!defined('SK_DESIGN_HOSTS')) define('SK_DESIGN_HOSTS', ['dev.sk-casina.sk'])
 function sk_design_active(): bool {
 	static $on = null;
 	if ($on !== null) return $on;
-	return $on = !(is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)
+	if (defined('SK_DESIGN_OFF') && SK_DESIGN_OFF) return $on = false;
+	// Pred spracovaním požiadavky ešte nevieme, či ide o REST – výsledok vtedy neukladáme.
+	$v = !(is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)
 		|| !in_array($host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')), SK_DESIGN_HOSTS, true)
 		|| wp_parse_url(home_url('/'), PHP_URL_HOST) !== $host
 		|| isset($_GET['sk_original']) || isset($_GET['elementor-preview']));
+	if (did_action('parse_request') || is_admin()) $on = $v;
+	return $v;
 }
 
 add_action('wp', static function () {
@@ -89,7 +93,8 @@ add_filter('human_time_diff', static function ($since) {
 }, 20);
 
 /** [toc] – obsah článku z nadpisov H2. */
-add_shortcode('toc', static function () { return '<!--sk-toc-->'; });
+// [toc] registrujeme iba pri aktívnom dizajne – inak ostáva pôvodné správanie (napr. shortcode pluginu Fixed TOC).
+add_action('wp', static function () { if (sk_design_active()) add_shortcode('toc', static function () { return '<!--sk-toc-->'; }); });
 add_filter('the_content', static function ($html) {
 	if (!sk_design_active() || strpos($html, '<!--sk-toc-->') === false) return $html;
 	$items = [];
@@ -120,7 +125,7 @@ add_filter('the_content', static function ($html) {
 add_filter('get_post_metadata', static function ($value, $post_id, $key, $single) {
 	static $keys = ['bonus_short_desc' => 1, 'casino_short_desc' => 1, 'game_short_desc' => 1, 'offer_short_desc' => 1];
 	static $busy = false;
-	if ($busy || !isset($keys[$key]) || is_admin()) return $value;
+	if ($busy || !isset($keys[$key]) || is_admin() || !sk_design_active()) return $value;
 	$busy = true;
 	$raw = get_post_meta($post_id, $key, $single);
 	$busy = false;

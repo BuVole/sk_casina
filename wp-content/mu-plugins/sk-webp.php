@@ -8,6 +8,11 @@
 defined('ABSPATH') || exit;
 
 const SK_WEBP_MAX = 900;
+
+/** WebP beží nezávisle od vzhľadu; vypína ho SK_WEBP_OFF (prepis HTML aj tvorbu kópií pri nahrávaní). */
+function sk_webp_on(): bool {
+	return !(defined('SK_WEBP_OFF') && SK_WEBP_OFF);
+}
 const SK_WEBP_Q   = 80;
 
 /** Treba pre súbor vytvoriť WebP kópiu? (WebP do 900 px je už v poriadku.) */
@@ -71,6 +76,7 @@ function sk_webp_make(string $file, bool $force = false): bool {
 
 /** Nové nahrané obrázky: originál aj všetky vygenerované veľkosti. */
 add_filter('wp_generate_attachment_metadata', static function ($meta, $id) {
+	if (!sk_webp_on()) return $meta;
 	$file = get_attached_file($id);
 	if (!$file) return $meta;
 	sk_webp_make($file);
@@ -124,7 +130,8 @@ function sk_webp_rewrite_urls(string $html): string {
 }
 
 add_action('template_redirect', static function () {
-	if (!function_exists('sk_design_active') || !sk_design_active() || is_feed() || is_robots()) return;
+	if (!sk_webp_on() || is_admin() || is_feed() || is_robots() || is_preview() || isset($_GET['elementor-preview'])) return;
+	if (!function_exists('sk_own_host') || !sk_own_host()) return;
 	if (isset($_GET['sk_nowebp']) && !in_array(strtolower((string) ($_SERVER['HTTP_HOST'] ?? '')), ['sk-casina.sk', 'www.sk-casina.sk'], true)) return; // porovnanie na deve
 	ob_start(static fn($out) => (is_string($out) && stripos($out, '<html') !== false) ? sk_webp_rewrite($out) : $out);
 }, 0);
