@@ -144,6 +144,12 @@ function sk_kal_sync(int $id, bool $dry = false): string {
 
 /* ---------- Schválenie: výslovná akcia redaktora ---------- */
 // Zverejnenie redaktorom (administrácia alebo REST) = schválenie. Stiahnutie zo zverejnenia = zrušenie schválenia.
+// Čas poslednej redakčnej úpravy (nie zmeny stavu cronom) – zobrazuje sa ako „Naposledy aktualizované“.
+add_action('save_post_' . SK_KAL_PT, static function ($id, $post, $update) {
+	if (!empty($GLOBALS['sk_kal_internal']) || wp_is_post_revision($id) || wp_is_post_autosave($id) || (defined('DOING_CRON') && DOING_CRON)) return;
+	update_post_meta($id, '_sk_kal_redakcia', time());
+}, 5, 3);
+
 add_action('transition_post_status', static function ($new, $old, $post) {
 	if ($post->post_type !== SK_KAL_PT || !empty($GLOBALS['sk_kal_internal'])) return;
 	if ($new === 'publish' && $old !== 'publish') {

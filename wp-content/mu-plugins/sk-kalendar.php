@@ -39,10 +39,16 @@ function sk_kalendar_items(string $cat): array {
 	return $out;
 }
 
-/** Čas poslednej redakčnej úpravy dnes viditeľných položiek kalendára (0 = žiadne údaje). */
+/**
+ * Čas poslednej redakčnej úpravy dnes viditeľných položiek (0 = žiadne údaje). Zmeny stavu cronom sa nerátajú:
+ * berie sa meta _sk_kal_redakcia (uloženie redaktorom), pri starších položkách dátum vytvorenia.
+ */
 function sk_kalendar_checked(): int {
 	$t = 0;
-	foreach (function_exists('sk_kal_visible_posts') ? sk_kal_visible_posts() : [] as $p) $t = max($t, (int) get_post_modified_time('U', true, $p));
+	foreach (function_exists('sk_kal_visible_posts') ? sk_kal_visible_posts() : [] as $p) {
+		$r = (int) get_post_meta($p->ID, '_sk_kal_redakcia', true);
+		$t = max($t, $r ?: (int) get_post_time('U', true, $p));
+	}
 	return $t;
 }
 
