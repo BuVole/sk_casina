@@ -63,6 +63,24 @@ function sk_kalendar_card(): string {
 	$n = function_exists('sk_kal_visible_posts') ? count(sk_kal_visible_posts()) : 0;
 	$chk = sk_kalendar_checked_today();
 	$word = $n === 1 ? 'ponuka' : ($n >= 2 && $n <= 4 ? 'ponuky' : 'ponúk');
+	// Variant B (tmavá karta s týždňom) – náhľad cez ?kal=b alebo natrvalo konštantou SK_KAL_CARD = 'b'.
+	$b = (defined('SK_KAL_CARD') && SK_KAL_CARD === 'b') || (isset($_GET['kal']) && $_GET['kal'] === 'b');
+	if ($b) {
+		$tz = wp_timezone();
+		$today = new DateTimeImmutable('today', $tz);
+		$mon = $today->modify('-' . ((int) $today->format('N') - 1) . ' days');
+		$week = '';
+		foreach (['Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne'] as $i => $dn) {
+			$d = $mon->modify("+$i day");
+			$on = $d->format('Ymd') === $today->format('Ymd');
+			$week .= '<li' . ($on ? ' class="is-today" aria-current="date"' : '') . '><small>' . $dn . '</small><b>' . $d->format('j') . '</b></li>';
+		}
+		return '<aside class="skk-cal skk-cal-b" aria-label="Dnes ' . esc_attr(wp_date('l j. F Y')) . '">'
+			. '<p class="skk-cal-m">' . esc_html(wp_date('F Y')) . '</p>'
+			. '<p class="skk-cal-d"><time datetime="' . esc_attr(wp_date('Y-m-d')) . '"><b>' . esc_html(wp_date('j')) . '</b><span>' . esc_html(wp_date('l')) . '</span></time></p>'
+			. '<ol class="skk-cal-w" aria-hidden="true">' . $week . '</ol>'
+			. '<p class="skk-cal-n"><b>' . $n . '</b> ' . $word . ' dnes' . ($chk ? ' · ' . esc_html(wp_date('G:i', $chk)) : '') . '</p></aside>';
+	}
 	return '<aside class="skk-cal" aria-label="Dnes ' . esc_attr(wp_date('l j. F Y')) . '">'
 		. '<div class="skk-cal-top"><i></i><i></i><span>' . esc_html(wp_date('F Y')) . '</span></div>'
 		. '<div class="skk-cal-body"><time datetime="' . esc_attr(wp_date('Y-m-d')) . '"><b>' . esc_html(wp_date('j')) . '</b><span>' . esc_html(wp_date('l')) . '</span></time></div>'
