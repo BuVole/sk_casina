@@ -1238,3 +1238,14 @@ body.sk-design .skk-cal-b .skk-cal-d time{flex-direction:column;gap:2px;margin:0
 body.sk-design .skk-cal-b .skk-cal-d b{font-size:52px}
 body.sk-design .skk-cal-b .skk-cal-d span{font-size:13px}
 }
+
+/* Kalendár – mobil: kategórie v paneli Filter, perex na 3 riadky s „Zobraziť viac“ */
+body.sk-design .skk-mcat{display:none!important}
+body.sk-design .skk-pmore{display:none}
+@media (max-width:767px){
+body.sk-design .skk:has(.skk-filters) .skk-bar{display:none!important}
+body.sk-design .skk-flabel.skk-mcat{display:block!important}
+body.sk-design .skk-chips.skk-mcat{display:flex!important;margin-bottom:14px!important}
+body.sk-design .skk-hero-txt h1+p:not(.is-open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden!important;max-height:4.9em;max-height:3lh}
+body.sk-design .skk-pmore{display:inline-flex;align-items:center;min-height:44px;margin:-4px 0 4px;padding:0;border:0;background:none;color:#174ed7;font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+}

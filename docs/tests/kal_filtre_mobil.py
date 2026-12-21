@@ -17,6 +17,18 @@ with sync_playwright() as p:
         ok(sw<=w,'%dpx: bez vodorovného posunu (scrollWidth %d)'%(w,sw))
         if w==320: c.close(); continue
         ok(pg.is_visible('.skk-ftoggle') and not pg.is_visible('.skk-fgroup'),'tlačidlo Filter viditeľné, typy ponúk zbalené')
+        ok(not pg.is_visible('.skk-bar'),'lišta kategórií (Všetko/Free spiny/Súťaže) na mobile skrytá')
+        px=pg.query_selector('.skk-hero-txt h1+p'); ph=px.bounding_box()['height']
+        ok(ph<=110 and pg.is_visible('.skk-pmore'),'perex skrátený na 3 riadky (%dpx) s „Zobraziť viac“'%ph)
+        full=pg.eval_on_selector('.skk-hero-txt h1+p','e=>e.textContent')
+        ok('aktualizovanom' in full,'celý text perexu ostáva v HTML (pre Google)')
+        pg.click('.skk-pmore'); pg.wait_for_timeout(150)
+        ok(px.bounding_box()['height']>ph and pg.get_attribute('.skk-pmore','aria-expanded')=='true','„Zobraziť viac“ rozbalí celý perex')
+        pg.click('.skk-ftoggle'); pg.wait_for_timeout(200)
+        cat=pg.query_selector('.skk-fgroup [data-skk]:not([data-skk="all"])'); ck=cat.get_attribute('data-skk'); cat.click(); pg.wait_for_timeout(250)
+        secs=pg.eval_on_selector_all('[data-skk-sec]','els=>els.filter(e=>!e.hidden).map(e=>e.dataset.skkSec)')
+        ok(secs==[ck] and pg.inner_text('.skk-ftoggle i').strip()=='1' and not pg.is_visible('.skk-fgroup'),'kategória „%s“ z panelu: zobrazená len jej sekcia, štítok 1, panel zbalený'%ck)
+        pg.click('.skk-ftoggle'); pg.click('.skk-fgroup [data-skk="all"]'); pg.wait_for_timeout(200)
         h=pg.eval_on_selector('.skk-filters','e=>Math.round(e.getBoundingClientRect().height)')
         ok(h<=60,'riadok filtrov zaberá %dpx'%h)
         for s in ('.skk-ftoggle','[data-skk-casino]','[data-skk-sort]'):

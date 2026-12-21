@@ -130,7 +130,15 @@ function sk_kalendar_render(): string {
 	asort($allcas, SORT_NATURAL | SORT_FLAG_CASE);
 	if ($total > 1) {
 		echo '<div class="skk-filters"><button type="button" class="skk-ftoggle" aria-expanded="false" aria-controls="skk-fpanel">Filter <i hidden></i></button>'
-			. '<div class="skk-fgroup" id="skk-fpanel"><span class="skk-flabel">Typ ponuky</span><div class="skk-chips" role="group" aria-label="Typ ponuky">';
+			. '<div class="skk-fgroup" id="skk-fpanel">';
+		// Na mobile sú kategórie (inak lišta záložiek) v paneli Filter.
+		echo '<span class="skk-flabel skk-mcat">Kategória</span><div class="skk-chips skk-mcat" role="group" aria-label="Kategória">'
+			. '<button type="button" class="is-on" aria-pressed="true" data-skk="all">Všetko <i>' . (int) $total . '</i></button>';
+		foreach ($sections as $slug => $sct) {
+			if (!$data[$slug]) continue;
+			echo '<button type="button" aria-pressed="false" data-skk="' . esc_attr($slug) . '">' . esc_html($sct[0]) . ' <i>' . count($data[$slug]) . '</i></button>';
+		}
+		echo '</div><span class="skk-flabel">Typ ponuky</span><div class="skk-chips" role="group" aria-label="Typ ponuky">';
 		echo '<button type="button" class="is-on" aria-pressed="true" data-skk-sub="">Všetky</button>';
 		$terms = get_terms(['taxonomy' => 'casino_subcategory', 'hide_empty' => false]);
 		foreach (is_array($terms) ? $terms : [] as $t) if (!isset($allsubs[$t->slug])) $allsubs[$t->slug] = ['n' => $t->name, 'c' => 0];
@@ -199,16 +207,18 @@ function apply(){var filt=!!(st.sub||st.cas),tot=0,cnt={};
  if(none)none.hidden=vis>0;
  say(vis?('Zobrazené ponuky: '+vis):'Pre zvolený filter dnes nemáme žiadnu ponuku.');}
 var live=r.querySelector('.skk-live'),lt;function say(t){if(!live)return;clearTimeout(lt);lt=setTimeout(function(){live.textContent=t;},250);}
-function press(sel,b){r.querySelectorAll(sel).forEach(function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on?'true':'false');});}
-r.querySelectorAll('[data-skk]').forEach(function(b){b.addEventListener('click',function(){st.tab=b.getAttribute('data-skk');press('[data-skk]',b);apply();});});
+function press(sel,b){var a=sel.slice(1,-1),v=b.getAttribute(a);r.querySelectorAll(sel).forEach(function(x){var on=x.getAttribute(a)===v;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on?'true':'false');});}
 var ft=r.querySelector('.skk-ftoggle'),fl=r.querySelector('.skk-filters');
-function ftb(){if(!ft)return;var i=ft.querySelector('i'),on=r.querySelector('[data-skk-sub].is-on');i.hidden=!st.sub;i.textContent=st.sub?'1':'';ft.setAttribute('aria-label',st.sub&&on?'Filter: '+on.firstChild.textContent.trim():'Filter');ft.classList.toggle('is-set',!!st.sub);}
+function fclose(){if(ft&&getComputedStyle(ft).display!=='none'){fl.classList.remove('is-open');ft.setAttribute('aria-expanded','false');}}
+r.querySelectorAll('[data-skk]').forEach(function(b){b.addEventListener('click',function(){st.tab=b.getAttribute('data-skk');press('[data-skk]',b);apply();ftb();if(b.closest('.skk-fgroup'))fclose();});});
+function ftb(){if(!ft)return;var i=ft.querySelector('i'),l=[];[['.skk-fgroup [data-skk].is-on',st.tab!=='all'],['[data-skk-sub].is-on',!!st.sub]].forEach(function(q){var e=q[1]&&r.querySelector(q[0]);if(e)l.push(e.firstChild.textContent.trim());});i.hidden=!l.length;i.textContent=l.length?l.length:'';ft.setAttribute('aria-label',l.length?'Filter: '+l.join(', '):'Filter');ft.classList.toggle('is-set',!!l.length);}
 if(ft)ft.addEventListener('click',function(){var o=!fl.classList.contains('is-open');fl.classList.toggle('is-open',o);ft.setAttribute('aria-expanded',o?'true':'false');});
-r.querySelectorAll('[data-skk-sub]').forEach(function(b){b.addEventListener('click',function(){st.sub=b.getAttribute('data-skk-sub');press('[data-skk-sub]',b);apply();ftb();if(ft&&getComputedStyle(ft).display!=='none'){fl.classList.remove('is-open');ft.setAttribute('aria-expanded','false');}});});
+r.querySelectorAll('[data-skk-sub]').forEach(function(b){b.addEventListener('click',function(){st.sub=b.getAttribute('data-skk-sub');press('[data-skk-sub]',b);apply();ftb();fclose();});});
 var cs=r.querySelector('[data-skk-casino]'),ss=r.querySelector('[data-skk-sort]');
 if(cs)cs.addEventListener('change',function(){st.cas=cs.value;cs.closest('.skk-select').classList.toggle('is-set',!!cs.value);apply();});
 if(ss)ss.addEventListener('change',function(){st.sort=ss.value;ss.closest('.skk-select').classList.toggle('is-set',ss.value!=='top');apply();});
-var rs=r.querySelector('[data-skk-reset]');if(rs)rs.addEventListener('click',function(){st.sub='';st.cas='';if(cs){cs.value='';cs.closest('.skk-select').classList.remove('is-set');}press('[data-skk-sub]',r.querySelector('[data-skk-sub=""]'));apply();ftb();});
+var rs=r.querySelector('[data-skk-reset]');if(rs)rs.addEventListener('click',function(){st.sub='';st.cas='';if(cs){cs.value='';cs.closest('.skk-select').classList.remove('is-set');}press('[data-skk-sub]',r.querySelector('[data-skk-sub=""]'));if(ft&&getComputedStyle(ft).display!=='none'){st.tab='all';press('[data-skk]',r.querySelector('[data-skk="all"]'));}apply();ftb();});
+var px=document.querySelector('.skk-hero-txt h1+p');if(px&&matchMedia('(max-width:767px)').matches&&px.scrollHeight>px.clientHeight+4){var pb=document.createElement('button');pb.type='button';pb.className='skk-pmore';pb.textContent='Zobraziť viac';pb.setAttribute('aria-expanded','false');px.after(pb);pb.addEventListener('click',function(){var o=px.classList.toggle('is-open');pb.textContent=o?'Zobraziť menej':'Zobraziť viac';pb.setAttribute('aria-expanded',o?'true':'false');});}
 r.querySelectorAll('[data-skk-more]').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('.skk-more').forEach(function(i){i.classList.remove('skk-more')});b.remove();});});
 r.querySelectorAll('.skk-code').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-code'),em=b.querySelector('em');
  (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.classList.add('is-copied');em.textContent='Skopírované';say('Promo kód '+c+' je skopírovaný.');setTimeout(function(){b.classList.remove('is-copied');em.textContent='Kopírovať'},1800)})
