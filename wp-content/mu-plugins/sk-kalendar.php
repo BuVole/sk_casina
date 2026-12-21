@@ -52,6 +52,31 @@ function sk_kalendar_checked(): int {
 	return $t;
 }
 
+/** Čas redakčnej úpravy, iba ak bola dnes (inak 0 – nič netvrdíme). */
+function sk_kalendar_checked_today(): int {
+	$t = sk_kalendar_checked();
+	return ($t && wp_date('Ymd', $t) === wp_date('Ymd')) ? $t : 0;
+}
+
+/** Grafika „list z kalendára“ vedľa perexu stránky kalendára. */
+function sk_kalendar_card(): string {
+	$n = function_exists('sk_kal_visible_posts') ? count(sk_kal_visible_posts()) : 0;
+	$chk = sk_kalendar_checked_today();
+	$word = $n === 1 ? 'ponuka' : ($n >= 2 && $n <= 4 ? 'ponuky' : 'ponúk');
+	return '<aside class="skk-cal" aria-label="Dnes ' . esc_attr(wp_date('l j. F Y')) . '">'
+		. '<div class="skk-cal-top"><i></i><i></i><span>' . esc_html(wp_date('F Y')) . '</span></div>'
+		. '<div class="skk-cal-body"><time datetime="' . esc_attr(wp_date('Y-m-d')) . '"><b>' . esc_html(wp_date('j')) . '</b><span>' . esc_html(wp_date('l')) . '</span></time></div>'
+		. '<div class="skk-cal-foot"><b>' . $n . '</b> ' . $word . ' dnes'
+		. ($chk ? '<small>aktualizované o ' . esc_html(wp_date('G:i', $chk)) . '</small>' : '') . '</div></aside>';
+}
+
+// Stránka kalendára: nadpis a perex vedľa grafiky kalendára (iba pri novom vzhľade).
+add_filter('the_content', static function ($html) {
+	if (!function_exists('sk_design_active') || !sk_design_active() || !is_page('kalendar-free-spiny-dnes') || strpos($html, 'skk-cal') !== false) return $html;
+	return preg_replace('~(<h1\b[^>]*>.*?</h1>)\s*(?:<p>(?:&nbsp;|\s)*</p>\s*)?(<p\b[^>]*>.*?</p>)~s',
+		'<div class="skk-hero"><div class="skk-hero-txt">$1$2</div>' . str_replace('$', '\\$', sk_kalendar_card()) . '</div>', $html, 1) ?? $html;
+}, 20);
+
 function sk_kalendar_text(string $excerpt): string {
 	$html = esc_html(trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($excerpt))));
 	// Kód = písmená, číslice, „_“ a „-“; koncová interpunkcia („#ABC123,“) ostáva textom.
@@ -78,10 +103,8 @@ function sk_kalendar_render(): string {
 	$date = wp_date('j. F Y');
 	ob_start();
 	echo '<div class="skk" id="skk">';
-	$chk = sk_kalendar_checked();
-	echo '<p class="skk-checked">' . ($chk ? 'Naposledy aktualizované: <time datetime="' . esc_attr(wp_date('c', $chk)) . '">' . esc_html(wp_date('j. n. Y \o G:i', $chk)) . '</time>' : 'Denný prehľad ponúk slovenských kasín') . '</p>';
 	echo '<div class="skk-live screen-reader-text" role="status" aria-live="polite"></div>';
-	echo '<div class="skk-bar"><div class="skk-date"><b>' . esc_html(wp_date('j')) . '</b><span>' . esc_html(wp_date('F')) . '</span></div>';
+	echo '<div class="skk-bar">';
 	echo '<nav class="skk-tabs" aria-label="Kategórie kalendára"><button type="button" class="is-on" aria-pressed="true" data-skk="all">Všetko <i>' . (int) $total . '</i></button>';
 	foreach ($sections as $slug => $s) {
 		if (!$data[$slug]) continue;

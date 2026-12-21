@@ -68,6 +68,10 @@ Po nahrání: `php -l` každého `.php` (na devu: bez chyb), pak `wp eval 'echo 
 7. [ ] Logo Game World BET: nahradit `uploads/2024/08/Gameworldbet.sk_.png` (soubor z devu), `wp media regenerate 1254 --yes`.
 8. [ ] `robots.txt` (fyzický soubor): doplnit `Sitemap: https://sk-casina.sk/sitemap_index.xml`.
 9. [ ] Pluginy: Elementor 4.4.3, Smart Slider 3.5.1.43 (na devu nešlo – DISALLOW_FILE_MODS).
+       Nepotřebné pluginy (na produkci podle zálohy DB ze 17. 12. neaktivní, na devu 21. 12. přesunuté do
+       `../private/odstranene-pluginy-20261221/`): ACF (zdarma – běží ACF Pro), Affiliate Links (odkazy /go/ obsluhuje
+       „GH odkazy“), iThemeland Alert For VC, Jetpack Boost, WPConsent, WP Crontrol → na produkci smazat.
+       Query Monitor je na produkci aktivní (ladicí nástroj) → vypnout. Complianz smazat až po ověření nové lišty.
 10. [ ] `wp sk-webp convert` (≈3 min; originály zůstávají).
 11. [ ] Do `wp-config.php`: `define('SK_DESIGN_HOSTS', ['sk-casina.sk', 'www.sk-casina.sk']);` – zapne vzhled.
 

@@ -56,7 +56,7 @@ add_action('wp', static function(){
    $date=wp_date('j. F');
    $intro='<section id="skx" lang="sk"><div class="skx-in">'
     .'<div class="skx-copy">'
-    .'<p class="skx-badge">'.(($chk=function_exists('sk_kalendar_checked')?sk_kalendar_checked():0)?'Aktualizované '.esc_html(wp_date('j. n. \o G:i',$chk)):'Denné ponuky slovenských kasín').' · 18+</p>'
+    .'<p class="skx-badge">'.(($chk=function_exists('sk_kalendar_checked_today')?sk_kalendar_checked_today():0)?'Aktualizované dnes o '.esc_html(wp_date('G:i',$chk)):'Denné ponuky slovenských kasín').' · 18+</p>'
     .'<h1>Slovenské online kasína <span>a dnešné free spiny</span></h1>'
     .'<p class="skx-lead">Každý deň prechádzame licencované slovenské kasína a vyberáme free spiny, bonusy a súťaže na jednom mieste.</p>'
     .'<div class="skx-cta"><a class="skx-btn" href="/kalendar-free-spiny-dnes/">Pozrieť kalendár ponúk</a><a class="skx-btn skx-ghost" href="/online-kasina/">Porovnať kasína</a></div>'

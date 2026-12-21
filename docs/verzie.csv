@@ -49,3 +49,4 @@ sk-design,must-use,
 2026-12-19,drobnosti,Odkaz Všetky bonusy kasína pod bonusmi v recenzii, štýl inline kódu, menšia medzera pod nadpisom stránok
 2026-12-19,mobil,Mobilná verzia: menšie medzery na úvode, obrázky max 230 px, text vľavo, oprava rámčeka s odkazom Zodpovedné hranie a avatara, väčšie dotykové plochy štítkov, bez duplicitných noviniek v bočnom paneli; prevádzkovateľ SK Kasína; nové logo Game World BET (dev)
 2026-12-20,opravy-audit,Opravy podľa auditu P0-01 až P1-10 (vetva opravy-audit-2026-12): kalendár so schválením, platnosť bonusov bez mazania väzieb, súhlas cookies bez rozdielu HTML, recenzie bez testovacích údajov, bezpečný skript stránok, SEO, filtre, WebP, prepínače; testy v docs/tests
+2026-12-21,kalendar-karta,Kalendár: grafika dňa vedľa perexu namiesto dátumu v lište; čas aktualizácie iba ak bol dnes; nepotrebné pluginy na deve presunuté mimo web
