@@ -1211,3 +1211,30 @@ body.sk-design .skk-ftoggle.is-set,body.sk-design .skk-select.is-set select{bord
 body.sk-design .skk-filters .skk-fgroup{display:none!important;grid-column:1/-1;order:5;padding:12px 0 4px 12px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3eaf4}
 body.sk-design .skk-filters.is-open .skk-fgroup{display:flex!important}
 }
+
+/* Kalendár – variant B: tmavá karta s týždňom */
+body.sk-design .skk-hero:has(.skk-cal-b):not(#skx *){grid-template-columns:minmax(0,1fr) 236px}
+body.sk-design .skk-cal-b{width:236px;transform:none;background:#101d40;color:#dfe6f5;border-radius:24px;padding:18px 16px 16px;box-shadow:0 18px 40px rgba(16,29,64,.22);text-align:left}
+body.sk-design .skk-cal-b p{margin:0!important;color:inherit!important}
+body.sk-design .skk-cal-b .skk-cal-m{font-size:12px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a7f4d3!important}
+body.sk-design .skk-cal-b .skk-cal-d time{display:flex;align-items:baseline;gap:10px;line-height:1;margin:6px 0 14px}
+body.sk-design .skk-cal-b .skk-cal-d b{font-size:64px;font-weight:800;color:#fff;letter-spacing:-.04em}
+body.sk-design .skk-cal-b .skk-cal-d span{font-size:15px;font-weight:700;color:#aab6d3}
+body.sk-design .skk-cal-w{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;list-style:none;margin:0 0 14px!important;padding:0!important}
+body.sk-design .skk-cal-w li{margin:0!important;padding:5px 0;border-radius:10px;text-align:center;line-height:1.1}
+body.sk-design .skk-cal-w small{display:block;font-size:10px;font-weight:700;color:#7f8db0}
+body.sk-design .skk-cal-w b{display:block;font-size:13px;font-weight:800;color:#dfe6f5}
+body.sk-design .skk-cal-w li.is-today{background:#a7f4d3}
+body.sk-design .skk-cal-w li.is-today small,body.sk-design .skk-cal-w li.is-today b{color:#101d40}
+body.sk-design .skk-cal-b .skk-cal-n{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid rgba(167,244,211,.45);font-size:13px!important;font-weight:700;color:#fff!important}
+body.sk-design .skk-cal-b .skk-cal-n b{color:#a7f4d3}
+@media (max-width:767px){
+body.sk-design .skk-hero:has(.skk-cal-b):not(#skx *){grid-template-columns:1fr}
+body.sk-design .skk-cal-b{width:auto;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"d m" "d n" "w w";column-gap:16px;padding:16px;border-radius:20px}
+body.sk-design .skk-cal-b .skk-cal-d{grid-area:d}body.sk-design .skk-cal-b .skk-cal-m{grid-area:m;align-self:end}
+body.sk-design .skk-cal-b .skk-cal-n{grid-area:n;align-self:start;justify-self:start;margin-top:6px!important}
+body.sk-design .skk-cal-b .skk-cal-w{grid-area:w;margin:12px 0 0!important}
+body.sk-design .skk-cal-b .skk-cal-d time{flex-direction:column;gap:2px;margin:0}
+body.sk-design .skk-cal-b .skk-cal-d b{font-size:52px}
+body.sk-design .skk-cal-b .skk-cal-d span{font-size:13px}
+}
