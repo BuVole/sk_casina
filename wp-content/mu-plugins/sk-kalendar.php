@@ -63,24 +63,6 @@ function sk_kalendar_card(): string {
 	$n = function_exists('sk_kal_visible_posts') ? count(sk_kal_visible_posts()) : 0;
 	$chk = sk_kalendar_checked_today();
 	$word = $n === 1 ? 'ponuka' : ($n >= 2 && $n <= 4 ? 'ponuky' : 'ponúk');
-	// Variant B (tmavá karta s týždňom) – náhľad cez ?kal=b alebo natrvalo konštantou SK_KAL_CARD = 'b'.
-	$b = (defined('SK_KAL_CARD') && SK_KAL_CARD === 'b') || (isset($_GET['kal']) && $_GET['kal'] === 'b');
-	if ($b) {
-		$tz = wp_timezone();
-		$today = new DateTimeImmutable('today', $tz);
-		$mon = $today->modify('-' . ((int) $today->format('N') - 1) . ' days');
-		$week = '';
-		foreach (['Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne'] as $i => $dn) {
-			$d = $mon->modify("+$i day");
-			$on = $d->format('Ymd') === $today->format('Ymd');
-			$week .= '<li' . ($on ? ' class="is-today" aria-current="date"' : '') . '><small>' . $dn . '</small><b>' . $d->format('j') . '</b></li>';
-		}
-		return '<aside class="skk-cal skk-cal-b" aria-label="Dnes ' . esc_attr(wp_date('l j. F Y')) . '">'
-			. '<p class="skk-cal-m">' . esc_html(wp_date('F Y')) . '</p>'
-			. '<p class="skk-cal-d"><time datetime="' . esc_attr(wp_date('Y-m-d')) . '"><b>' . esc_html(wp_date('j')) . '</b><span>' . esc_html(wp_date('l')) . '</span></time></p>'
-			. '<ol class="skk-cal-w" aria-hidden="true">' . $week . '</ol>'
-			. '<p class="skk-cal-n"><b>' . $n . '</b> ' . $word . ' dnes' . ($chk ? ' · ' . esc_html(wp_date('G:i', $chk)) : '') . '</p></aside>';
-	}
 	return '<aside class="skk-cal" aria-label="Dnes ' . esc_attr(wp_date('l j. F Y')) . '">'
 		. '<div class="skk-cal-top"><i></i><i></i><span>' . esc_html(wp_date('F Y')) . '</span></div>'
 		. '<div class="skk-cal-body"><time datetime="' . esc_attr(wp_date('Y-m-d')) . '"><b>' . esc_html(wp_date('j')) . '</b><span>' . esc_html(wp_date('l')) . '</span></time></div>'
@@ -137,7 +119,8 @@ function sk_kalendar_render(): string {
 	}
 	asort($allcas, SORT_NATURAL | SORT_FLAG_CASE);
 	if ($total > 1) {
-		echo '<div class="skk-filters"><div class="skk-fgroup"><span class="skk-flabel">Typ ponuky</span><div class="skk-chips" role="group" aria-label="Typ ponuky">';
+		echo '<div class="skk-filters"><button type="button" class="skk-ftoggle" aria-expanded="false" aria-controls="skk-fpanel">Filter <i hidden></i></button>'
+			. '<div class="skk-fgroup" id="skk-fpanel"><span class="skk-flabel">Typ ponuky</span><div class="skk-chips" role="group" aria-label="Typ ponuky">';
 		echo '<button type="button" class="is-on" aria-pressed="true" data-skk-sub="">Všetky</button>';
 		$terms = get_terms(['taxonomy' => 'casino_subcategory', 'hide_empty' => false]);
 		foreach (is_array($terms) ? $terms : [] as $t) if (!isset($allsubs[$t->slug])) $allsubs[$t->slug] = ['n' => $t->name, 'c' => 0];
@@ -208,11 +191,14 @@ function apply(){var filt=!!(st.sub||st.cas),tot=0,cnt={};
 var live=r.querySelector('.skk-live'),lt;function say(t){if(!live)return;clearTimeout(lt);lt=setTimeout(function(){live.textContent=t;},250);}
 function press(sel,b){r.querySelectorAll(sel).forEach(function(x){var on=x===b;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on?'true':'false');});}
 r.querySelectorAll('[data-skk]').forEach(function(b){b.addEventListener('click',function(){st.tab=b.getAttribute('data-skk');press('[data-skk]',b);apply();});});
-r.querySelectorAll('[data-skk-sub]').forEach(function(b){b.addEventListener('click',function(){st.sub=b.getAttribute('data-skk-sub');press('[data-skk-sub]',b);apply();});});
+var ft=r.querySelector('.skk-ftoggle'),fl=r.querySelector('.skk-filters');
+function ftb(){if(!ft)return;var i=ft.querySelector('i'),on=r.querySelector('[data-skk-sub].is-on');i.hidden=!st.sub;i.textContent=st.sub?'1':'';ft.setAttribute('aria-label',st.sub&&on?'Filter: '+on.firstChild.textContent.trim():'Filter');ft.classList.toggle('is-set',!!st.sub);}
+if(ft)ft.addEventListener('click',function(){var o=!fl.classList.contains('is-open');fl.classList.toggle('is-open',o);ft.setAttribute('aria-expanded',o?'true':'false');});
+r.querySelectorAll('[data-skk-sub]').forEach(function(b){b.addEventListener('click',function(){st.sub=b.getAttribute('data-skk-sub');press('[data-skk-sub]',b);apply();ftb();if(ft&&getComputedStyle(ft).display!=='none'){fl.classList.remove('is-open');ft.setAttribute('aria-expanded','false');}});});
 var cs=r.querySelector('[data-skk-casino]'),ss=r.querySelector('[data-skk-sort]');
 if(cs)cs.addEventListener('change',function(){st.cas=cs.value;cs.closest('.skk-select').classList.toggle('is-set',!!cs.value);apply();});
-if(ss)ss.addEventListener('change',function(){st.sort=ss.value;apply();});
-var rs=r.querySelector('[data-skk-reset]');if(rs)rs.addEventListener('click',function(){st.sub='';st.cas='';if(cs){cs.value='';cs.closest('.skk-select').classList.remove('is-set');}press('[data-skk-sub]',r.querySelector('[data-skk-sub=""]'));apply();});
+if(ss)ss.addEventListener('change',function(){st.sort=ss.value;ss.closest('.skk-select').classList.toggle('is-set',ss.value!=='top');apply();});
+var rs=r.querySelector('[data-skk-reset]');if(rs)rs.addEventListener('click',function(){st.sub='';st.cas='';if(cs){cs.value='';cs.closest('.skk-select').classList.remove('is-set');}press('[data-skk-sub]',r.querySelector('[data-skk-sub=""]'));apply();ftb();});
 r.querySelectorAll('[data-skk-more]').forEach(function(b){b.addEventListener('click',function(){b.parentNode.querySelectorAll('.skk-more').forEach(function(i){i.classList.remove('skk-more')});b.remove();});});
 r.querySelectorAll('.skk-code').forEach(function(b){b.addEventListener('click',function(){var c=b.getAttribute('data-code'),em=b.querySelector('em');
  (navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(c):Promise.reject()).then(function(){b.classList.add('is-copied');em.textContent='Skopírované';say('Promo kód '+c+' je skopírovaný.');setTimeout(function(){b.classList.remove('is-copied');em.textContent='Kopírovať'},1800)})

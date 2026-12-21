@@ -1190,29 +1190,24 @@ body.sk-design .skk-cal-foot{grid-area:foot;margin:2px 12px 12px 0;padding:0;bac
 body.sk-design .skk-cal-foot small{display:inline;margin-left:6px;color:#5b6787}
 }
 
-/* Kalendár – variant B: tmavá karta s týždňom */
-body.sk-design .skk-hero:has(.skk-cal-b):not(#skx *){grid-template-columns:minmax(0,1fr) 236px}
-body.sk-design .skk-cal-b{width:236px;transform:none;background:#101d40;color:#dfe6f5;border-radius:24px;padding:18px 16px 16px;box-shadow:0 18px 40px rgba(16,29,64,.22);text-align:left}
-body.sk-design .skk-cal-b p{margin:0!important;color:inherit!important}
-body.sk-design .skk-cal-b .skk-cal-m{font-size:12px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a7f4d3!important}
-body.sk-design .skk-cal-b .skk-cal-d time{display:flex;align-items:baseline;gap:10px;line-height:1;margin:6px 0 14px}
-body.sk-design .skk-cal-b .skk-cal-d b{font-size:64px;font-weight:800;color:#fff;letter-spacing:-.04em}
-body.sk-design .skk-cal-b .skk-cal-d span{font-size:15px;font-weight:700;color:#aab6d3}
-body.sk-design .skk-cal-w{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;list-style:none;margin:0 0 14px!important;padding:0!important}
-body.sk-design .skk-cal-w li{margin:0!important;padding:5px 0;border-radius:10px;text-align:center;line-height:1.1}
-body.sk-design .skk-cal-w small{display:block;font-size:10px;font-weight:700;color:#7f8db0}
-body.sk-design .skk-cal-w b{display:block;font-size:13px;font-weight:800;color:#dfe6f5}
-body.sk-design .skk-cal-w li.is-today{background:#a7f4d3}
-body.sk-design .skk-cal-w li.is-today small,body.sk-design .skk-cal-w li.is-today b{color:#101d40}
-body.sk-design .skk-cal-b .skk-cal-n{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid rgba(167,244,211,.45);font-size:13px!important;font-weight:700;color:#fff!important}
-body.sk-design .skk-cal-b .skk-cal-n b{color:#a7f4d3}
+
+/* Kalendár – filtre na mobile zbalené: Filter (rozbalí typy ponúk), Kasíno a Zoradiť ako kompaktné rozbaľovacie polia */
+body.sk-design .skk-ftoggle{display:none}
 @media (max-width:767px){
-body.sk-design .skk-hero:has(.skk-cal-b):not(#skx *){grid-template-columns:1fr}
-body.sk-design .skk-cal-b{width:auto;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"d m" "d n" "w w";column-gap:16px;padding:16px;border-radius:20px}
-body.sk-design .skk-cal-b .skk-cal-d{grid-area:d}body.sk-design .skk-cal-b .skk-cal-m{grid-area:m;align-self:end}
-body.sk-design .skk-cal-b .skk-cal-n{grid-area:n;align-self:start;justify-self:start;margin-top:6px!important}
-body.sk-design .skk-cal-b .skk-cal-w{grid-area:w;margin:12px 0 0!important}
-body.sk-design .skk-cal-b .skk-cal-d time{flex-direction:column;gap:2px;margin:0}
-body.sk-design .skk-cal-b .skk-cal-d b{font-size:52px}
-body.sk-design .skk-cal-b .skk-cal-d span{font-size:13px}
+body.sk-design .skk-filters:not(#skx *){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;padding:0!important;margin:-4px 0 22px!important;background:none!important;box-shadow:none!important}
+body.sk-design .skk-selects{display:contents!important}
+body.sk-design .skk-filters>*{margin:0!important;align-self:stretch}
+body.sk-design .skk-select{position:relative;min-width:0!important;gap:0!important;display:block!important}
+body.sk-design .skk-select>span{position:absolute!important;left:13px;top:22px;transform:translateY(-50%);z-index:1;pointer-events:none;margin:0!important;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#101d40!important}
+body.sk-design .skk-filters .skk-select select{color:transparent!important;text-shadow:none!important}
+body.sk-design .skk-filters .skk-select select option{color:#101d40}
+body.sk-design .skk-select.is-set>span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#174ed7;vertical-align:middle}
+body.sk-design .skk-select select,body.sk-design .skk-ftoggle{height:44px!important;min-height:44px;width:100%;padding:0 30px 0 12px!important;border-radius:12px!important;border:1px solid #dfe6f5!important;background-color:#fff!important;font:700 14px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#101d40!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+body.sk-design .skk-ftoggle{display:flex!important;align-items:center;gap:6px;position:relative;cursor:pointer;text-align:left}
+body.sk-design .skk-ftoggle::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border:solid #101d40;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+body.sk-design .skk-filters.is-open .skk-ftoggle::after{transform:translateY(-30%) rotate(-135deg)}
+body.sk-design .skk-ftoggle i{font-style:normal;font-size:11px;font-weight:800;background:#a7f4d3;color:#101d40;border-radius:999px;padding:3px 7px;max-width:70px;overflow:hidden;text-overflow:ellipsis}
+body.sk-design .skk-ftoggle.is-set,body.sk-design .skk-select.is-set select{border-color:#174ed7!important;box-shadow:0 0 0 1px #174ed7}
+body.sk-design .skk-filters .skk-fgroup{display:none!important;grid-column:1/-1;order:5;padding:12px 0 4px 12px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px #e3eaf4}
+body.sk-design .skk-filters.is-open .skk-fgroup{display:flex!important}
 }
