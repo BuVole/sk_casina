@@ -46,3 +46,31 @@
 #skx-more .skx-t2{background:#a7f4d3;color:#101d40}
 #skx-more .skx-t3{background:#fff;color:#101d40;box-shadow:0 0 0 1px #dce5f2}#skx-more .skx-t3 span{color:#174ed7}#skx-more .skx-t3 em{color:#4a5a78}
 @media(max-width:680px){#skx-more{width:calc(100% - 32px)}}
+
+/* Úvod bez Elementoru (obsah zo scripts/uvod-bez-elementoru.php) */
+.skh-sec{width:min(1200px,100%);margin:56px auto 0;box-sizing:border-box}
+.skh-sec *{box-sizing:border-box}
+.skh-center{text-align:center}
+.skh-sec h2{margin:0 0 18px!important;color:var(--ink,#101d40)!important;font-size:clamp(26px,3vw,32px)!important;font-weight:800!important;letter-spacing:-.03em;line-height:1.2!important}
+.skh-sec h3{margin:0 0 12px!important;color:var(--ink,#101d40)!important;font-size:clamp(21px,2.2vw,24px)!important;font-weight:800!important;letter-spacing:-.025em;line-height:1.25!important}
+.skh-lead{max-width:860px;margin:0 auto 28px!important;color:#22304f;font-size:16px;line-height:1.7!important}
+.skh-center>:is(div,ul,section):not(.skh-more){text-align:left}
+.skh-txt{color:#22304f}
+.skh-txt p,.skh-txt li{line-height:1.7!important}
+.skh-txt ol{margin:14px 0 0;padding-left:22px}
+.skh-txt li{margin:0 0 8px}
+.skh-split{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,4vw,56px);align-items:center;padding:0 clamp(0px,2vw,24px)}
+.skh-img{margin:0!important;text-align:center}
+.skh-img img{width:100%;max-width:240px;height:auto;border-radius:20px}
+.skh-more{margin:26px 0 0!important;text-align:inherit}
+.skh-split .skh-more{text-align:left}
+.skh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 24px;border:2px solid var(--blue,#174ed7);border-radius:14px;background:#fff;color:var(--blue,#174ed7)!important;font-weight:720;font-size:16px;line-height:1.2;text-decoration:none!important;transition:background .15s,color .15s}
+.skh-btn:hover,.skh-btn:focus-visible{background:var(--blue,#174ed7);color:#fff!important}
+.skh-sec .space-shortcode-wrap,.skh-sec .space-organizations-4-archive-items,.skh-sec .space-units-archive-items{text-align:left}
+@media (max-width:767px){
+.skh-sec{margin-top:40px}
+.skh-split{grid-template-columns:1fr;padding:0}
+.skh-img{order:-1}
+.skh-img img{max-width:200px}
+.skh-lead{font-size:15.5px}
+}

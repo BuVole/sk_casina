@@ -67,7 +67,12 @@ Po nahrání: `php -l` každého `.php` (na devu: bez chyb), pak `wp eval 'echo 
        Narozeniny → Narodeniny, Čtyřválcové… → Štvorvalcové…, Dobrodružství → Dobrodružstvo, Loterie → Lotérie, Losy → Žreby).
 7. [ ] Logo Game World BET: nahradit `uploads/2024/08/Gameworldbet.sk_.png` (soubor z devu), `wp media regenerate 1254 --yes`.
 8. [ ] `robots.txt` (fyzický soubor): doplnit `Sitemap: https://sk-casina.sk/sitemap_index.xml`.
-9. [ ] Pluginy: Elementor 4.4.3, Smart Slider 3.5.1.43 (na devu nešlo – DISALLOW_FILE_MODS).
+9. [ ] Pluginy: Smart Slider 3.5.1.43 (na devu nešlo – DISALLOW_FILE_MODS).
+       **Elementor pryč:** úvod (stránka 645) převést na běžné HTML – `wp eval-file scripts/uvod-bez-elementoru.php`
+       (náhled) → `… apply` (původní obsah se uloží do `_sk_elementor_zaloha_content`). Zkontrolovat úvod, pak
+       `wp plugin deactivate elementor`, znovu zkontrolovat úvod, kalendář, bonusy, kasína, novinky a až potom
+       Elementor smazat. Na devu ověřeno 21.–25. 12. (úvod vypadá stejně, ostatní stránky Elementor nepoužívají;
+       stránky our-story, contact-us … postavené v Elementoru jsou demo a vracejí 410).
        Nepotřebné pluginy (na produkci podle zálohy DB ze 17. 12. neaktivní, na devu 21. 12. přesunuté do
        `../private/odstranene-pluginy-20261221/`): ACF (zdarma – běží ACF Pro), Affiliate Links (odkazy /go/ obsluhuje
        „GH odkazy“), iThemeland Alert For VC, Jetpack Boost, WPConsent, WP Crontrol → na produkci smazat.
@@ -107,6 +112,7 @@ Po nahrání: `php -l` každého `.php` (na devu: bez chyb), pak `wp eval 'echo 
 | Lišta souhlasu | `SK_CONSENT_OFF` + zapnout zpět Complianz | jinak GA poběží bez souhlasu |
 | WebP | `SK_WEBP_OFF` | kopie `*.sk.webp` mohou zůstat |
 | Kalendář/bonusy (data) | obnovit soubory `functions.php` + smazat `sk-kalendar-stav.php`, `sk-bonus-platnost.php` | stav `sk-archiv` vrátit na `publish`/`trash` ručně; vazby bonusů zůstanou (nic se nemazalo) |
+| Úvod bez Elementoru | nahrát Elementor zpět, aktivovat, `wp eval-file scripts/uvod-bez-elementoru.php spat` | vrátí obsah i příznak Elementoru |
 | Vše | obnovit zálohu z bodu 1 | **pozor na novější redakční změny** – před obnovou vyexportovat položky kalendáře a bonusy změněné po nasazení (`wp post list --post_type=casino-kalendar,bonus --post_status=any --date_query…`) a po obnově je vrátit |
 
 Po každém návratu: vyčistit cache Cloudflare (Purge Everything) a zkontrolovat lištu souhlasu.

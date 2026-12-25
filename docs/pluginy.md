@@ -5,7 +5,7 @@ dev cez `wp plugin list`.
 
 | Plugin | Verzia (dev) | Produkcia (viditeľné v HTML) | Dev pred auditom | Dev teraz | Poznámka |
 |---|---|---|---|---|---|
-| Elementor | 4.4.1 | áno | aktívny | aktívny | aktualizácia na 4.4.3 len na produkcii (dev má DISALLOW_FILE_MODS) |
+| Elementor | 4.4.1 | áno | aktívny | aktívny | na deve od 21. 12. vypnutý a presunutý do `../private/odstranene-pluginy-20261221/`; úvod je bežné HTML (`scripts/uvod-bez-elementoru.php`) – na produkcii po prevode zmazať |
 | Smart Slider 3 | 3.5.1.40 | áno | aktívny | aktívny | |
 | Aces, Mercury Addons, ACF Pro | 3.0.2 / 2.6.1 / 6.8.6 | áno | aktívny | aktívny | |
 | Yoast SEO | 28.9 | áno (v28.9) | neaktívny | **aktívny** | na deve chýbali súbory v priečinkoch `cache` – doplnené z oficiálneho balíka rovnakej verzie |

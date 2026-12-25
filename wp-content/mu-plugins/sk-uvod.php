@@ -1,6 +1,11 @@
 <?php
 /** Plugin Name: SK úvod – pracovná verzia (dizajn A „Nočná modrá“) */
 defined('ABSPATH') || exit;
+// Úvod bez Elementoru: obsah je hotové HTML, bez automatických odsekov (aj bez nového vzhľadu).
+add_action('wp', static function(){
+ if (!is_admin() && is_front_page() && get_queried_object_id() === 645
+     && strpos((string) get_post_field('post_content', 645), '<!--skh-intro-->') !== false) remove_filter('the_content', 'wpautop');
+});
 add_action('wp', static function(){
  if (is_admin() || !is_front_page() || get_queried_object_id() !== 645 || is_feed() || is_preview()
  || !function_exists('sk_design_active') || !sk_design_active() || !class_exists('DOMDocument')) return;
@@ -25,13 +30,19 @@ add_action('wp', static function(){
  add_filter('the_content',static function($html){
   if (get_the_ID()!=645 || strpos($html,'id="skx"')!==false) return $html;
   try {
-   $offsets=[];
-   foreach (['ac97f82','4e9492b3','82325e6','676d595'] as $id) {
-    if (!preg_match('~<div\b[^>]*\bdata-id="'.$id.'"[^>]*>~',$html,$matches,PREG_OFFSET_CAPTURE)) return $html;
-    $offsets[]=$matches[0][1];
+   // Obsah bez Elementoru (scripts/uvod-bez-elementoru.php): úvodný blok medzi značkami.
+   $ma=strpos($html,'<!--skh-intro-->'); $mb=strpos($html,'<!--/skh-intro-->');
+   if ($ma!==false && $mb>$ma) {
+    $first=$ma; $end=$mb+strlen('<!--/skh-intro-->');
+   } else {
+    $offsets=[];
+    foreach (['ac97f82','4e9492b3','82325e6','676d595'] as $id) {
+     if (!preg_match('~<div\b[^>]*\bdata-id="'.$id.'"[^>]*>~',$html,$matches,PREG_OFFSET_CAPTURE)) return $html;
+     $offsets[]=$matches[0][1];
+    }
+    [$first,$title,$calendar,$end]=$offsets;
+    if (!($first<$title && $title<$calendar && $calendar<$end)) return $html;
    }
-   [$first,$title,$calendar,$end]=$offsets;
-   if (!($first<$title && $title<$calendar && $calendar<$end)) return $html;
    $rows=''; $n=0;
    $posts=function_exists('sk_kal_visible_posts')?sk_kal_visible_posts('','date'):[];
    foreach($posts as $p){
