@@ -172,9 +172,12 @@ function sk_kalendar_render(): string {
 			echo '<li class="skk-item' . ($it['top'] ? ' is-top' : '') . $hidden . '" data-i="' . $i . '" data-top="' . ($it['top'] ? 1 : 0) . '" data-date="' . (int) $it['date'] . '" data-casino="' . esc_attr($it['cslug']) . '" data-cname="' . esc_attr(mb_strtolower($it['casino'])) . '" data-title="' . esc_attr(mb_strtolower($it['title'])) . '" data-subs="' . esc_attr(implode(' ', array_keys($it['subs']))) . '">';
 			echo $it['logo'] ? '<img class="skk-logo" width="56" height="56" loading="lazy" alt="' . esc_attr($it['casino']) . '" src="' . esc_url($it['logo']) . '">' : '<span class="skk-logo" aria-hidden="true"></span>';
 			echo '<div class="skk-body"><div class="skk-meta">';
-			if ($it['top']) echo '<span class="skk-top">TOP</span>';
+			if ($it['top']) echo '<span class="skk-top"><i aria-hidden="true">★</i> TOP ponuka</span>';
 			if ($it['casino']) echo '<span class="skk-casino">' . esc_html($it['casino']) . '</span>';
-			foreach ($it['tags'] as $t) echo '<span class="skk-tag">' . esc_html($t) . '</span>';
+			foreach ($it['tags'] as $t) {
+				$nodep = sanitize_title(remove_accents(wp_strip_all_tags($t))) === 'bez-vkladu';
+				echo '<span class="skk-tag' . ($nodep ? ' is-nodep' : '') . '">' . ($nodep ? '<i aria-hidden="true">✓</i> ' : '') . esc_html($t) . '</span>';
+			}
 			echo '</div><h3>' . esc_html($it['title']) . '</h3>';
 			if (trim($it['excerpt']) !== '') echo '<p>' . sk_kalendar_text($it['excerpt']) . '</p>';
 			if (trim(wp_strip_all_tags($it['info'])) !== '') echo '<details class="skk-terms"><summary>Podmienky ponuky</summary><div>' . wp_kses_post($it['info']) . '</div></details>';
@@ -184,7 +187,7 @@ function sk_kalendar_render(): string {
 			$i++;
 		}
 		echo '</ol>';
-		if (count($items) > 6) echo '<button type="button" class="skk-showmore" data-skk-more>Zobraziť ďalšie (' . (count($items) - 6) . ')</button>';
+		if (count($items) > 6) echo '<button type="button" class="skk-showmore" data-skk-more><span>Zobraziť ďalšie ponuky</span><b>+' . (count($items) - 6) . '</b></button>';
 		echo '</section>';
 		if ($first) {
 			$first = false;
