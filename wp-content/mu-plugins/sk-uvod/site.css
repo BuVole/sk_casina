@@ -1363,3 +1363,8 @@ body.sk-design .skk .skk-head h2:not(#skx *){font-size:22px!important}
 body.sk-design .skk .skk-head p:not(#skx *){font-size:13.5px!important}
 body.sk-design .skk-sec .skk-list{gap:10px}
 }
+
+/* Zoznam kasín (štýl 4 – aj v kategóriách): rovnaké medzery medzi kartami ako inde */
+body.sk-design .space-companies-archive-items{gap:14px!important}
+body.sk-design .space-companies-archive-items>.space-organizations-3-archive-item{margin:0!important}
+body.sk-design .space-companies-archive-items .space-organizations-3-archive-item-ins{margin-bottom:0!important}
