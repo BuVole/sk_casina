@@ -1408,3 +1408,27 @@ body.sk-design .skk-sec .skk-showmore::after{content:"";width:8px;height:8px;bor
 body.sk-design .skk-sec .skk-showmore:hover,body.sk-design .skk-sec .skk-showmore:focus-visible{background:var(--acc);color:#fff;box-shadow:0 0 0 1px var(--acc),0 10px 22px -14px var(--acc)}
 body.sk-design .skk-sec .skk-showmore:hover b,body.sk-design .skk-sec .skk-showmore:focus-visible b{background:#fff;color:var(--acc)}
 body.sk-design .skk-sec .skk-item::before{content:none!important;display:none!important}
+
+/* Našepkávač vyhľadávania (sk-hladanie.php) */
+body.sk-design .skhl-form{position:relative}
+body.sk-design .skhl{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:50;max-height:min(62vh,560px);overflow:auto;padding:8px;border-radius:18px;background:#fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.55),0 0 0 1px #e3eaf4;text-align:left}
+body.sk-design .skhl[hidden]{display:none}
+body.sk-design .skhl.is-busy{opacity:.75}
+body.sk-design .skhl-g{padding:10px 12px 4px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a97b5}
+body.sk-design .skhl-i{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;color:#101d40!important;text-decoration:none!important}
+body.sk-design .skhl-i:hover,body.sk-design .skhl-i.is-act{background:#eef3fd}
+body.sk-design .skhl-i img,body.sk-design .skhl-ph{flex:none;width:40px;height:40px;border-radius:10px;object-fit:cover;background:#f1f5fb;box-shadow:0 0 0 1px #e3eaf4}
+body.sk-design .skhl-casino img{object-fit:contain;background:#fff}
+body.sk-design .skhl-ph{display:grid;place-items:center;font-weight:800;color:#174ed7}
+body.sk-design .skhl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+body.sk-design .skhl-t b{font-size:15px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.sk-design .skhl-t b mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
+body.sk-design .skhl-t small{font-size:12.5px;color:#5b6787}
+body.sk-design .skhl-i em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef3fd;color:#21407f}
+body.sk-design .skhl-bonus em{background:#fff1dc;color:#8a5200}
+body.sk-design .skhl-game em{background:#ece5ff;color:#4b2a9b}
+body.sk-design .skhl-casino em{background:#e0f5ea;color:#0b6b45}
+body.sk-design .skhl-empty{margin:0;padding:14px 12px 6px;font-size:15px;color:#3d4a68}
+body.sk-design .skhl-all{display:block;margin:6px 2px 2px;padding:12px;border-radius:12px;background:#f3f6fb;color:#174ed7!important;font-weight:750;font-size:14.5px;text-align:center;text-decoration:none!important}
+body.sk-design .skhl-all:hover{background:#e6edf8}
+@media (max-width:767px){body.sk-design .skhl{max-height:65vh}body.sk-design .skhl-i em{display:none}}
