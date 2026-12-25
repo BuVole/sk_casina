@@ -125,15 +125,31 @@ add_action('wp_footer', static function () {
 	echo "<script>document.querySelectorAll('.space-block-title span,.space-organization-details-title h3').forEach(function(e){if(e.children.length)return;e.textContent=e.textContent.replace(/\\s+recenzia(?=\\s)/i,'');});</script>\n";
 }, 98);
 
-/** Detail bonusu: kasíno s logom nad nadpisom (údaje z bonus_parent_casino). */
+/** Detail bonusu: horný pás s kasínom (logo, hodnotenie, recenzia) a riadok s platnosťou a 18+ pod tlačidlom. */
 add_action('wp_footer', static function () {
 	if (!function_exists('sk_design_active') || !sk_design_active() || !is_singular('bonus')) return;
-	$casinos = array_filter(array_map('intval', (array) get_post_meta(get_the_ID(), 'bonus_parent_casino', true)));
+	$id = get_the_ID();
+	$casinos = array_filter(array_map('intval', (array) get_post_meta($id, 'bonus_parent_casino', true)));
 	$cid = $casinos ? reset($casinos) : 0;
-	if (!$cid || get_post_status($cid) !== 'publish') return;
-	$name = trim(preg_replace('/\s+(casino\s+)?recenzia$/iu', '', html_entity_decode(get_the_title($cid), ENT_QUOTES, 'UTF-8')));
-	$html = '<a class="skbd-casino" href="' . esc_url(get_permalink($cid)) . '">'
-		. (has_post_thumbnail($cid) ? get_the_post_thumbnail($cid, 'mercury-100-100', ['alt' => esc_attr($name)]) : '')
-		. '<span><small>Bonus od kasína</small><b>' . esc_html($name) . '</b></span><em>Recenzia →</em></a>';
-	echo '<script>(function(){var w=document.querySelector(".space-aces-single-offer-info-ins-wrap");if(!w)return;w.insertAdjacentHTML("afterbegin",' . wp_json_encode($html, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . ');})();</script>' . "\n";
+	$band = '';
+	if ($cid && get_post_status($cid) === 'publish') {
+		$name = trim(preg_replace('/\s+(casino\s+)?recenzia$/iu', '', html_entity_decode(get_the_title($cid), ENT_QUOTES, 'UTF-8')));
+		$score = '';
+		if (function_exists('sk_review_data')) {
+			$d = sk_review_data($cid);
+			if (!empty($d['overall'])) $score = '<i class="skbd-score" aria-label="Hodnotenie redakcie ' . esc_attr(number_format_i18n((float) $d['overall'], 1)) . ' z 5">★ ' . esc_html(str_replace('.', ',', number_format((float) $d['overall'], 1))) . '</i>';
+		}
+		$band = '<a class="skbd-casino skbd-band" href="' . esc_url(get_permalink($cid)) . '">'
+			. (has_post_thumbnail($cid) ? get_the_post_thumbnail($cid, 'mercury-100-100', ['alt' => esc_attr($name)]) : '')
+			. '<span><small>Bonus od kasína</small><b>' . esc_html($name) . $score . '</b></span><em>Recenzia kasína →</em></a>';
+	}
+	$meta = '';
+	if (function_exists('sk_bonus_end_label') && ($end = sk_bonus_end_label($id))) {
+		$expired = function_exists('sk_bonus_is_expired') && sk_bonus_is_expired($id);
+		$meta .= '<span class="skbd-chip' . ($expired ? ' is-off' : '') . '">' . ($expired ? 'Platnosť skončila ' : 'Platí do ') . esc_html($end) . '</span>';
+	}
+	$meta .= '<span class="skbd-chip skbd-18">18+ · Hrajte zodpovedne</span>';
+	$meta = '<div class="skbd-meta">' . $meta . '</div>';
+	$js = wp_json_encode(['band' => $band, 'meta' => $meta], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+	echo '<script>(function(d){var w=document.querySelector(".space-aces-single-offer-info-ins");if(!w)return;w.classList.add("skbd");if(d.band)w.insertAdjacentHTML("afterbegin",d.band);var c=w.querySelector(".space-aces-single-offer-info-code-button");if(c)c.insertAdjacentHTML("afterend",d.meta);})(' . $js . ');</script>' . "\n";
 }, 97);

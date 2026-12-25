@@ -38,6 +38,7 @@ Kroky jsou rozdělené na: soubory z Gitu · databáze a administrace · Cloudfl
 | `mu-plugins/sk-consent.php` | lišta souhlasu, GA a OneSignal až v prohlížeči | `SK_CONSENT_OFF` |
 | `mu-plugins/sk-cache.php` | **nový** – hlavičky no-store, čištění výpisů v Cloudflare | `SK_CACHE_OFF` |
 | `mu-plugins/sk-webp.php` | WebP kopie max. 900 px | `SK_WEBP_OFF` |
+| `mu-plugins/sk-ui.php` | **nový** – vlastní obsah článků místo Fixed TOC, zbalený formulář komentářů, kratší seznamy na mobilu | se vzhledem |
 | `mu-plugins/sk-perf.php` | měření `?sk_perf=1` – na produkční doméně nedělá nic | – |
 | `themes/mercury-child/functions.php` | kalendář a cron bonusů už nemažou data | – |
 | `themes/mercury-child/aces/…` | karty bonusů | – |
@@ -77,6 +78,15 @@ Po nahrání: `php -l` každého `.php` (na devu: bez chyb), pak `wp eval 'echo 
        `../private/odstranene-pluginy-20261221/`): ACF (zdarma – běží ACF Pro), Affiliate Links (odkazy /go/ obsluhuje
        „GH odkazy“), iThemeland Alert For VC, Jetpack Boost, WPConsent, WP Crontrol → na produkci smazat.
        Query Monitor je na produkci aktivní (ladicí nástroj) → vypnout. Complianz smazat až po ověření nové lišty.
+9b. [ ] **Chybějící odkazy /go/ (zjištěno 25. 12.):** 7 odkazů vrací i na produkci 404 – mimo jiné hlavní odkaz SYNOT TIP
+       Casino a bonusy Go4Games/Fortuna. `wp eval-file scripts/go-aliasy.php` (náhled) → `… apply` vytvoří chybějící odkazy
+       jako kopie existujících se stejným cílem (synottip, synot-reg → synottip-hp; go4games → go4games-bonus;
+       ifortunahp, fortuna-hp → ifortuna-hp; tipsport-casove-akce → tipsport-cas-akce; eurogoldpartners-2 → eurogold-bonus).
+       Lze i ručně v administraci (Odkazy). Ověřit jedním proklikem – proklik se započítá do statistik.
+9c. [ ] **Dema her:** `wp eval-file scripts/hry-dema.php` (náhled) → `… apply` – nové oficiální adresy dem pro Frutiki Tribe,
+       Happy Nuts, Oldskool Spin 81 (Apollo), Joker 27 Plus (Kajot), Mega Cross 4 (Adell); původní obsah v `_sk_demo_zaloha`,
+       návrat `… spat`. Frog Fortunes, Diamond Fiesta (RTG) a 81 Vegas Multifruits (Synot) nemají funkční veřejné demo –
+       zobrazí se oznámení s odkazem na další hry; až výrobce demo opraví, odebrat server ze seznamu `sk_demo_dead_hosts` v sk-design.php.
 10. [ ] `wp sk-webp convert` (≈3 min; originály zůstávají).
 11. [ ] Do `wp-config.php`: `define('SK_DESIGN_HOSTS', ['sk-casina.sk', 'www.sk-casina.sk']);` – zapne vzhled.
 

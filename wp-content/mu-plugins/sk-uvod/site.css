@@ -655,6 +655,9 @@ body.sk-design .kalendar-nabidka .nabidka-cta a{max-width:none!important;justify
 @media (min-width:1025px){
  body.sk-design .space-sidebar-section.box-25.left{padding-right:24px!important;box-sizing:border-box}
  body.sk-design .space-sidebar-section.box-25.right{padding-left:24px!important;box-sizing:border-box}
+ /* novinky a kategórie: panel je za obsahom (vpravo) – medzera zľava, karty zarovnané s nadpisom */
+ body.sk-design .space-content-section+.space-sidebar-section.box-25{padding:0 15px 0 32px!important;box-sizing:border-box}
+ body.sk-design .space-archive-section-ins>.space-content-section:has(+.space-sidebar-section){padding-left:15px!important;box-sizing:border-box}
 }
 /* dátum v kalendári ako tmavá dlaždica */
 body.sk-design .kalendar .box-sticky{background:#101d40!important;border-radius:18px!important;padding:14px 8px!important;text-align:center;box-shadow:var(--shadow)!important;top:96px!important}
@@ -1249,3 +1252,87 @@ body.sk-design .skk-chips.skk-mcat{display:flex!important;margin-bottom:14px!imp
 body.sk-design .skk-hero-txt h1+p:not(.is-open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden!important;max-height:4.9em;max-height:3lh}
 body.sk-design .skk-pmore{display:inline-flex;align-items:center;min-height:44px;margin:-4px 0 4px;padding:0;border:0;background:none;color:#174ed7;font:700 15px/1.2 "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 }
+
+/* Demo hry nedostupné – oznam namiesto čiernej plochy */
+body.sk-design .sk-demo-off .sk-demo-play{cursor:default;max-width:440px;text-align:center}
+body.sk-design .sk-demo-off .sk-demo-play small{font-size:14px;line-height:1.5;opacity:.9}
+body.sk-design .sk-demo-alt{display:inline-flex;align-items:center;min-height:46px;margin-top:14px;padding:12px 22px;border-radius:14px;background:#a7f4d3;color:#101d40!important;font-weight:760;font-size:15px;text-decoration:none!important}
+body.sk-design .sk-demo-alt:hover{background:#fff}
+
+/* Detail bonusu – uhladená karta (pás s kasínom, väčší CTA, platnosť a 18+) */
+body.sk-design .space-aces-single-offer-info{border-radius:24px!important;box-shadow:0 0 0 1px #e3eaf4,0 18px 40px -18px rgba(16,29,64,.22)!important}
+body.sk-design .space-aces-single-offer-info-ins.skbd{--p:clamp(20px,3.6vw,36px);display:block!important;padding:0 var(--p) var(--p)!important}
+body.sk-design .skbd .space-aces-single-offer-info-ins-wrap{display:block!important;width:100%!important;max-width:none!important;padding:0!important}
+body.sk-design .skbd .skbd-band{display:flex;align-items:center;gap:14px;max-width:none;margin:0 calc(-1*var(--p)) 24px;padding:14px var(--p);border:0;border-bottom:1px solid #e3eaf4;border-radius:0;background:linear-gradient(90deg,#f3f7fd,#fff 70%)}
+body.sk-design .skbd .skbd-band img{width:52px;height:52px;border-radius:14px;box-shadow:0 0 0 1px #e3eaf4;object-fit:contain;background:#fff}
+body.sk-design .skbd .skbd-band b{display:flex;align-items:center;gap:8px;font-size:17px}
+body.sk-design .skbd-score{white-space:nowrap;font-style:normal;font-size:12.5px;font-weight:800;color:#7a5a00;background:#fff4cc;border-radius:999px;padding:3px 8px;line-height:1.2}
+body.sk-design .skbd .skbd-band em{padding:8px 12px;border-radius:10px;transition:background .15s}
+body.sk-design .skbd .skbd-band:hover{border-color:#e3eaf4}
+body.sk-design .skbd .skbd-band:hover em{background:#e8effc}
+body.sk-design .skbd .space-aces-single-offer-info-cat{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+body.sk-design .skbd .space-aces-single-offer-info-cat a{margin:0!important}
+body.sk-design .skbd .space-aces-single-offer-info-title h1{font-size:clamp(28px,3.4vw,40px)!important;line-height:1.12!important;letter-spacing:-.03em;margin:12px 0 4px!important;text-wrap:balance;max-width:30ch}
+body.sk-design .skbd .space-aces-single-offer-info-short-desc{font-size:17.5px!important;color:#3d4a68!important;max-width:62ch;margin-bottom:22px!important}
+body.sk-design .skbd .space-aces-single-offer-info-button-ins a{min-height:56px!important;padding:15px 30px!important;border-radius:14px!important;font-size:17px!important;font-weight:800!important;box-shadow:0 10px 22px -10px rgba(23,78,215,.7)!important;gap:10px}
+body.sk-design .skbd-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+body.sk-design .skbd-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 12px;border-radius:999px;background:#eefaf5;color:#0f4d3c;font-size:13px;font-weight:700;line-height:1.2}
+body.sk-design .skbd-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#1fb47a}
+body.sk-design .skbd-chip.is-off{background:#fdecec;color:#8a1c1c}
+body.sk-design .skbd-chip.is-off::before{background:#d64545}
+body.sk-design .skbd-chip.skbd-18{background:#f1f4f9;color:#3d4a68}
+body.sk-design .skbd-chip.skbd-18::before{background:#8a97b5}
+body.sk-design .skbd .space-organizations-archive-item-detailed-tc{margin-top:18px!important;padding-top:14px!important;border-top:1px dashed #dbe3ef}
+body.sk-design .skbd .space-organizations-archive-item-detailed-tc,body.sk-design .skbd .space-organizations-archive-item-detailed-tc-ins{padding-left:0!important;padding-right:0!important}
+body.sk-design .skbd .space-organizations-archive-item-detailed-tc-ins{font-size:13px!important;line-height:1.55!important;color:#5b6787!important;text-align:left!important}
+@media (max-width:640px){
+body.sk-design .skbd .skbd-band{gap:10px;padding:12px var(--p)}
+body.sk-design .skbd .skbd-band img{width:44px;height:44px}
+body.sk-design .skbd .skbd-band em{font-size:0;padding:8px}
+body.sk-design .skbd .skbd-band em::after{content:"→";font-size:18px}
+body.sk-design .skbd .space-aces-single-offer-info-title h1{font-size:28px!important}
+}
+
+/* ===== UI doladenie 25. 12. ===== */
+/* Novinky a zoznamy článkov: bez počtu komentárov (všade 0) a bez štítku „Nezaradené“ */
+body.sk-design :is(.space-archive-loop-item-meta,.space-news-1-item-meta,.space-news-2-item-meta,.space-title-box-meta) span:has(> .fa-comment){display:none}
+body.sk-design .space-archive-loop-item-img-category a[href*="/category/nezarazene/"],body.sk-design .space-title-box-category a[href*="/category/nezarazene/"]{display:none!important}
+body.sk-design .space-archive-loop-item-img-category:not(:has(a:not([href*="/category/nezarazene/"]))){display:none}
+body.sk-design .space-archive-loop-item{border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #e3eaf4;transition:box-shadow .15s,transform .15s}
+body.sk-design .space-archive-loop-item:hover{box-shadow:0 0 0 1px #cbd7ea,0 14px 30px -16px rgba(16,29,64,.35);transform:translateY(-1px)}
+body.sk-design .space-archive-loop-item .read-more a{color:#174ed7!important}
+/* Obsah článku (Fixed TOC v texte): karta na celú šírku, bez rozbitých ikon */
+body.sk-design .ftwp-in-post#ftwp-container-outer{float:none!important;width:auto!important;margin:8px 0 28px!important;clear:both}
+body.sk-design .ftwp-in-post #ftwp-container,body.sk-design .ftwp-in-post #ftwp-contents{position:static!important;width:auto!important;max-width:none!important;background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 1px #e3eaf4!important}
+body.sk-design .ftwp-in-post #ftwp-contents{padding:18px 22px 14px!important}
+body.sk-design #ftwp-header{display:flex!important;align-items:center;padding:0 0 10px!important;margin:0 0 8px!important;border-bottom:1px solid #eef2f8!important;background:none!important}
+body.sk-design #ftwp-header-title{margin:0!important;font-size:17px!important;font-weight:800!important;color:#101d40!important}
+body.sk-design #ftwp-header .ftwp-icon-menu,body.sk-design #ftwp-header-minimize,body.sk-design #ftwp-list .ftwp-icon-collapse,body.sk-design #ftwp-list .ftwp-icon-expand{display:none!important}
+body.sk-design #ftwp-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin:0!important;padding:0!important;counter-reset:skt}
+body.sk-design #ftwp-list>.ftwp-item{margin:0!important;padding:0!important;list-style:none}
+body.sk-design #ftwp-list .ftwp-sub{display:block!important;margin:0 0 4px 26px!important;padding:0!important}
+body.sk-design #ftwp-list .ftwp-anchor{display:flex!important;gap:8px;padding:6px 0!important;color:#174ed7!important;font-size:14.5px!important;font-weight:650!important;line-height:1.4!important;text-decoration:none!important;background:none!important}
+body.sk-design #ftwp-list .ftwp-sub .ftwp-anchor{font-weight:500!important;color:#3d4a68!important;font-size:14px!important;padding:3px 0!important}
+body.sk-design #ftwp-list .ftwp-anchor::before{color:#8a97b5!important;font-weight:700!important;min-width:auto!important;margin:0!important}
+body.sk-design #ftwp-list .ftwp-anchor:hover .ftwp-text{text-decoration:underline}
+body.sk-design #ftwp-container.ftwp-fixed-to-post #ftwp-trigger{background:#101d40!important;color:#fff!important}
+body.sk-design #ftwp-trigger .ftwp-trigger-icon::before{content:"☰"!important;font-family:system-ui,sans-serif!important;font-size:20px}
+@media (max-width:767px){body.sk-design #ftwp-list{grid-template-columns:1fr}}
+/* Komentáre: zbalené tlačidlo namiesto veľkého formulára */
+body.sk-design .space-comments.sk-cm-closed .space-comments-ins{padding:0!important;background:none!important;box-shadow:none!important}
+body.sk-design .sk-cm-open{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:18px 22px;border:1px dashed #c9d5e8;border-radius:18px;background:#fff;color:#101d40;font:inherit;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+body.sk-design .sk-cm-open span{font-size:15px;color:#3d4a68}
+body.sk-design .sk-cm-open b{flex:none;padding:10px 18px;border-radius:12px;background:#eef3fd;color:#174ed7;font-weight:750;font-size:15px}
+body.sk-design .sk-cm-open:hover{border-color:#174ed7}
+body.sk-design .sk-cm-open:hover b{background:#174ed7;color:#fff}
+@media (max-width:520px){body.sk-design .sk-cm-open{flex-direction:column;align-items:flex-start}}
+/* Mobil: skrátené zoznamy v bočnom paneli a pätičke */
+body.sk-design .sk-more-hidden{display:none!important}
+body.sk-design .sk-list-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:10px 0 0;border:1px solid #d6e0ef;border-radius:14px;background:#fff;color:#174ed7!important;font:700 15px/1.2 inherit;text-decoration:none!important;cursor:pointer}
+body.sk-design .space-footer .sk-list-more{background:transparent;border-color:rgba(255,255,255,.25);color:#a7f4d3!important}
+body.sk-design .ftwp-in-post #ftwp-contents,body.sk-design .ftwp-in-post #ftwp-contents *{visibility:visible!important;opacity:1!important}
+body.sk-design .ftwp-in-post #ftwp-list{display:grid!important;background:none!important}
+body.sk-design #ftwp-list .ftwp-sub{height:auto!important;max-height:none!important;overflow:visible!important}
+body.sk-design #ftwp-list .ftwp-item,body.sk-design #ftwp-list .ftwp-anchor{background:none!important}
+body.sk-design #ftwp-header,body.sk-design #ftwp-header-title{min-height:0!important;height:auto!important;line-height:1.3!important;padding-top:0!important;margin-top:0!important}
+body.sk-design #respond[hidden]{display:none!important}

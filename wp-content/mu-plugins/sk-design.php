@@ -148,10 +148,22 @@ add_action('init', static function () {
 	add_shortcode('mch_game', static function ($atts) {
 		$a = shortcode_atts(['iframe' => '', 'iframe_height' => '600'], $atts, 'mch_game');
 		if (!$a['iframe']) return '';
-		$src = esc_url($a['iframe']);
+		// V obsahu býva URL zakódovaná aj dvakrát („&amp;amp;“) – inak sa demo nespustí.
+		$u = trim((string) $a['iframe']);
+		for ($i = 0; $i < 4 && preg_match('/&(amp|#0?38);/i', $u); $i++) $u = preg_replace('/&(amp|#0?38);/i', '&', $u);
+		$src = esc_url($u);
 		$h = max(300, (int) $a['iframe_height']);
 		$img = get_the_post_thumbnail_url(get_the_ID(), 'mercury-450-450') ?: '';
 		$title = esc_html(get_the_title());
+		// Servery výrobcov, ktorých demo sa nespustí (overené 25. 12. 2026) – namiesto čiernej plochy oznam.
+		$dead = apply_filters('sk_demo_dead_hosts', ['cdk.spinfinity.casino', 'neocz01pffbe.syngamtech.com', 'games-promo.apollogames.com', 'static.pre.kajotgames.cz', 'gamelauncher-uu-pop.ifortuna.cz']);
+		if (in_array(strtolower((string) wp_parse_url($u, PHP_URL_HOST)), $dead, true)) {
+			return '<div class="game-iframe-wrapper sk-demo sk-demo-off" style="--h:' . min($h, 420) . 'px">'
+				. ($img ? '<img class="sk-demo-bg" src="' . esc_url($img) . '" alt="" loading="lazy">' : '')
+				. '<div class="sk-demo-play" role="note"><b>Demo ' . $title . ' je dočasne nedostupné</b>'
+				. '<small>Server výrobcu hru momentálne nespustí. Vyskúšajte iné automaty zadarmo.</small>'
+				. '<a class="sk-demo-alt" href="/automaty-zadarmo/">Ďalšie hry zadarmo</a></div></div>';
+		}
 		return '<div class="game-iframe-wrapper sk-demo" data-src="' . $src . '" data-h="' . $h . '" style="--h:' . $h . 'px">'
 			. ($img ? '<img class="sk-demo-bg" src="' . esc_url($img) . '" alt="" loading="lazy">' : '')
 			. '<button type="button" class="sk-demo-play"><span class="sk-demo-ico" aria-hidden="true">▶</span><b>Spustiť demo ' . $title . '</b><small>Zadarmo, bez registrácie · 18+</small></button>'
