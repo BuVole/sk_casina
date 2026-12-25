@@ -157,7 +157,15 @@ function sk_kalendar_render(): string {
 		$items = $data[$slug];
 		if (!$items) continue;
 		echo '<section class="skk-sec skk-' . esc_attr($slug) . '" data-skk-sec="' . esc_attr($slug) . '">';
-		echo '<header class="skk-head"><h2>' . esc_html($s[0]) . '</h2><p>' . esc_html($s[1]) . ' · ' . esc_html($date) . '</p></header><ol class="skk-list">';
+		$ico = [
+			'free-spiny' => '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/><circle cx="12" cy="12" r="3"/>',
+			'sutaze' => '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h3v1a4 4 0 0 1-3 3.87M7 6H4v1a4 4 0 0 0 3 3.87"/>',
+			'bonus' => '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 4.5 9 8 12 8Zm0 0s1.5-5 4.5-3.5S15 8 12 8Z"/>',
+			'opakujuce-sa-bonusy' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9.5 15.5a2.5 2.5 0 1 0 2.5-2.5h-1"/>',
+		][$slug] ?? '<circle cx="12" cy="12" r="8"/>';
+		$cnt = count($data[$slug]);
+		echo '<header class="skk-head"><span class="skk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' . $ico . '</svg></span>'
+			. '<div class="skk-ht"><h2>' . esc_html($s[0]) . ' <span class="skk-cnt" aria-label="Počet ponúk">' . (int) $cnt . '</span></h2><p>' . esc_html($s[1]) . '</p></div></header><ol class="skk-list">';
 		$i = 0;
 		foreach ($items as $it) {
 			$hidden = $i >= 6 ? ' skk-more' : '';
@@ -200,7 +208,7 @@ function apply(){var filt=!!(st.sub||st.cas),tot=0,cnt={};
  r.classList.toggle('is-filtering',filt||st.sort!=='top');
  secs.forEach(function(s){var k=s.getAttribute('data-skk-sec'),ol=s.querySelector('.skk-list'),its=[].slice.call(ol.children),n=0;
   its.sort(cmp).forEach(function(li){ol.appendChild(li);var ok=(!st.sub||(' '+li.dataset.subs+' ').indexOf(' '+st.sub+' ')>-1)&&(!st.cas||li.dataset.casino===st.cas);li.hidden=!ok;if(ok)n++;});
-  cnt[k]=n;tot+=n;s.hidden=!n||(st.tab!=='all'&&st.tab!==k);});
+  cnt[k]=n;tot+=n;var sc=s.querySelector('.skk-cnt');if(sc)sc.textContent=n;s.hidden=!n||(st.tab!=='all'&&st.tab!==k);});
  r.querySelectorAll('[data-skk]').forEach(function(b){var k=b.getAttribute('data-skk'),i=b.querySelector('i');if(i)i.textContent=k==='all'?tot:(cnt[k]||0);b.classList.toggle('is-off',k!=='all'&&!cnt[k]);});
  if(bn)bn.hidden=filt||st.tab!=='all';
  var vis=st.tab==='all'?tot:(cnt[st.tab]||0);
